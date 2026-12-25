@@ -17,6 +17,18 @@ extension `Qdrant.Description Tests` {
     }
 
     @Test
+    func `the largest unsigned 64-bit point id reads and writes back`() throws {
+        let text = "18446744073709551615"
+        let input = text.utf8.map(Byte.init(bitPattern:))
+        let id = try Qdrant.ExtendedPointId.coder.parse(input.span)
+
+        #expect(id == .integer(UInt64.max))
+        var bytes: [UInt8] = []
+        try Qdrant.ExtendedPointId.coder.serialize(id, into: &bytes)
+        #expect(Swift.String(decoding: bytes, as: UTF8.self) == text)
+    }
+
+    @Test
     func `the collections example reads and writes back`() throws {
         let text = #"{"collections":[{"name":"arxiv-title"},{"name":"arxiv-abstract"}]}"#
         let input = text.utf8.map(Byte.init(bitPattern:))

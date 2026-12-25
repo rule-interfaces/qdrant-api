@@ -246,7 +246,3 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 ## Laws
 
 - `Qdrant.API.Laws.reads(_:)`
-
-## Left out
-
-- Unsigned 64-bit values above `Int64.max` (a point ID can be one): the generator types every integer as `Int64`, and the JSON coder has no `UInt64` coding yet.

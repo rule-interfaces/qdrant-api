@@ -30,7 +30,7 @@
 
             _ = try await qdrant.collection("books").points.replace(
                 .init(wait: true),
-                .pointsList(.init(points: [.init(id: .integer(42), vector: .list([0.5, 0.25]))]))
+                .pointsList(.init(points: [.init(id: .integer(42), vector: .numberList([0.5, 0.25]))]))
             )
 
             let request = try #require(asked.withLock { $0.first })
