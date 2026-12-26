@@ -16,7 +16,6 @@
             }
             let origin = IETF.RFC.`3986`.URI(unchecked: "https://qdrant.example")
             let key: Qdrant.APIKey = "secret"
-            // The client is a value of closures and texts: the origin and each header build theirs once.
             Self.record("Qdrant.client(origin:key:over:)", expected: 8) {
                 do throws(IETF.RFC.`9110`.Field.Error) {
                     Benchmark.consume(try Qdrant.client(origin: origin, key: key, over: network))
