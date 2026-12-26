@@ -3,11 +3,11 @@ public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GpuDeviceTelemetry: Hashable, Sendable, JSON.Coded {
-        public var name: String
+    public struct StrictModeMultivectorOutput: Hashable, Sendable, JSON.Coded {
+        public var maxVectors: UInt?
 
-        public init(name: String) {
-            self.name = name
+        public init(maxVectors: UInt? = nil) {
+            self.maxVectors = maxVectors
         }
     }
 }

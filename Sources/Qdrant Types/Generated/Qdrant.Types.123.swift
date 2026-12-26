@@ -3,24 +3,15 @@ public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DeleteAlias: Hashable, Sendable, JSON.Coded {
-        public var aliasName: String
+    public struct PeerQuotaUsage: Hashable, Sendable, JSON.Coded {
+        public var exceeded: Bool
+        public var residentMemoryPercent: Int64?
+        public var diskUsagePercent: Int64?
 
-        public init(aliasName: String) {
-            self.aliasName = aliasName
-        }
-    }
-}
-
-extension Qdrant {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct RenameAlias: Hashable, Sendable, JSON.Coded {
-        public var oldAliasName: String
-        public var newAliasName: String
-
-        public init(oldAliasName: String, newAliasName: String) {
-            self.oldAliasName = oldAliasName
-            self.newAliasName = newAliasName
+        public init(exceeded: Bool, residentMemoryPercent: Int64? = nil, diskUsagePercent: Int64? = nil) {
+            self.exceeded = exceeded
+            self.residentMemoryPercent = residentMemoryPercent
+            self.diskUsagePercent = diskUsagePercent
         }
     }
 }

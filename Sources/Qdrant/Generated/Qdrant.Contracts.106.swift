@@ -2,10 +2,14 @@ public import Qdrant_Types
 
 extension Qdrant.Path.Collection {
     public struct Vector: Sendable {
-        let contract: QdrantContracts.API
-        let collectionName: String
-        let vectorName: String
+        package let contract: QdrantContracts.API
+        package let collectionName: String
+        package let vectorName: String
     }
+}
+
+extension Qdrant.Path.Collection {
+    public func vector(_ vectorName: String) -> Qdrant.Path.Collection.Vector { .init(contract: contract, collectionName: collectionName, vectorName: vectorName) }
 }
 
 extension Qdrant.Path.Collection.Vector {

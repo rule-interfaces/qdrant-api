@@ -1,29 +1,25 @@
 public import JSON
 
 extension Qdrant {
-    public enum RangeInterface: Hashable, Sendable, JSON.Coded {
-        indirect case range(Qdrant.Range)
-        indirect case datetimeRange(Qdrant.DatetimeRange)
+    public enum TextScoringInterface: Hashable, Sendable, JSON.Coded {
+        indirect case flag(Bool)
+        indirect case textScoringParams(Qdrant.TextScoringParams)
         case other(JSON)
     }
 }
 
-extension Qdrant.RangeInterface {
+extension Qdrant.TextScoringInterface {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject {
-                    do throws(JSON.Error) {
-                        return .range(try Qdrant.Range.coder.parse(json: json))
-                    } catch {}
-                }
-                if json.isObject { return .datetimeRange(try Qdrant.DatetimeRange.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("bm25") { return .textScoringParams(try Qdrant.TextScoringParams.coder.parse(json: json)) }
+                if json.isBool { return .flag(try Bool.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
-                case .range(let value): try Qdrant.Range.coder.json(value)
-                case .datetimeRange(let value): try Qdrant.DatetimeRange.coder.json(value)
+                case .flag(let value): try Bool.coder.json(value)
+                case .textScoringParams(let value): try Qdrant.TextScoringParams.coder.json(value)
                 case .other(let value): value
                 }
             }

@@ -3,15 +3,13 @@ public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OptimizerTelemetry: Hashable, Sendable, JSON.Coded {
-        public var status: Qdrant.OptimizersStatus
-        public var optimizations: Qdrant.OperationDurationStatistics
-        public var log: [Qdrant.TrackerTelemetry]?
+    public struct Bm25Params: Hashable, Sendable, JSON.Coded {
+        public var k: Double?
+        public var b: Double?
 
-        public init(status: Qdrant.OptimizersStatus, optimizations: Qdrant.OperationDurationStatistics, log: [Qdrant.TrackerTelemetry]? = nil) {
-            self.status = status
-            self.optimizations = optimizations
-            self.log = log
+        public init(k: Double? = nil, b: Double? = nil) {
+            self.k = k
+            self.b = b
         }
     }
 }

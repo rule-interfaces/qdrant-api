@@ -3,37 +3,28 @@ public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct VectorParamsDiff: Hashable, Sendable, JSON.Coded {
-        public var hnswConfig: Qdrant.VectorParamsDiff.HnswConfig?
-        public var quantizationConfig: Qdrant.VectorParamsDiff.QuantizationConfig?
-        public var onDisk: Bool?
-        public var memory: Qdrant.VectorParamsDiff.Memory?
+    public struct SparseVectorParams: Hashable, Sendable, JSON.Coded {
+        public var index: Qdrant.SparseVectorParams.Index?
+        public var modifier: Qdrant.SparseVectorParams.Modifier?
 
-        public init(
-            hnswConfig: Qdrant.VectorParamsDiff.HnswConfig? = nil,
-            quantizationConfig: Qdrant.VectorParamsDiff.QuantizationConfig? = nil,
-            onDisk: Bool? = nil,
-            memory: Qdrant.VectorParamsDiff.Memory? = nil
-        ) {
-            self.hnswConfig = hnswConfig
-            self.quantizationConfig = quantizationConfig
-            self.onDisk = onDisk
-            self.memory = memory
+        public init(index: Qdrant.SparseVectorParams.Index? = nil, modifier: Qdrant.SparseVectorParams.Modifier? = nil) {
+            self.index = index
+            self.modifier = modifier
         }
     }
 }
 
-extension Qdrant.VectorParamsDiff.HnswConfig {
+extension Qdrant.SparseVectorParams.Index {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject { return .hnswConfigDiff(try Qdrant.HnswConfigDiff.coder.parse(json: json)) }
+                if json.isObject { return .sparseIndexParams(try Qdrant.SparseIndexParams.coder.parse(json: json)) }
                 if true { return .any(try JSON.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
-                case .hnswConfigDiff(let value): try Qdrant.HnswConfigDiff.coder.json(value)
+                case .sparseIndexParams(let value): try Qdrant.SparseIndexParams.coder.json(value)
                 case .any(let value): try JSON.coder.json(value)
                 case .other(let value): value
                 }
@@ -42,36 +33,12 @@ extension Qdrant.VectorParamsDiff.HnswConfig {
     }
 }
 
-extension Qdrant.VectorParamsDiff.QuantizationConfig {
-    public static var coder: Qdrant.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if true {
-                    do throws(JSON.Error) {
-                        return .quantizationConfigDiff(try Qdrant.QuantizationConfigDiff.coder.parse(json: json))
-                    } catch {}
-                }
-                if true { return .any(try JSON.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .quantizationConfigDiff(let value): try Qdrant.QuantizationConfigDiff.coder.json(value)
-                case .any(let value): try JSON.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension Qdrant.VectorParamsDiff.Memory.Choice {
+extension Qdrant.SparseVectorParams.Modifier.Choice {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "cold": .cold
-            case "cached": .cached
-            case "pinned": .pinned
+            case "none": .none
+            case "idf": .idf
             default: .other(rawValue)
             }
     }
@@ -80,25 +47,24 @@ extension Qdrant.VectorParamsDiff.Memory.Choice {
 
     public var description: String {
         switch self {
-        case .cold: "cold"
-        case .cached: "cached"
-        case .pinned: "pinned"
+        case .none: "none"
+        case .idf: "idf"
         case .other(let value): value
         }
     }
 }
 
-extension Qdrant.VectorParamsDiff.Memory {
+extension Qdrant.SparseVectorParams.Modifier {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isString && [.string("cold"), .string("cached"), .string("pinned")].contains(json) { return .choice(try Qdrant.VectorParamsDiff.Memory.Choice.coder.parse(json: json)) }
+                if json.isString && [.string("none"), .string("idf")].contains(json) { return .choice(try Qdrant.SparseVectorParams.Modifier.Choice.coder.parse(json: json)) }
                 if true { return .any(try JSON.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
-                case .choice(let value): try Qdrant.VectorParamsDiff.Memory.Choice.coder.json(value)
+                case .choice(let value): try Qdrant.SparseVectorParams.Modifier.Choice.coder.json(value)
                 case .any(let value): try JSON.coder.json(value)
                 case .other(let value): value
                 }
@@ -107,34 +73,25 @@ extension Qdrant.VectorParamsDiff.Memory {
     }
 }
 
-extension Qdrant.VectorParamsDiff.Memory {
+extension Qdrant.SparseVectorParams.Modifier {
     public enum Choice: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case cold
-        case cached
-        case pinned
+        case none
+        case idf
         case other(String)
     }
 }
 
-extension Qdrant.VectorParamsDiff {
-    public enum HnswConfig: Hashable, Sendable, JSON.Coded {
-        indirect case hnswConfigDiff(Qdrant.HnswConfigDiff)
+extension Qdrant.SparseVectorParams {
+    public enum Index: Hashable, Sendable, JSON.Coded {
+        indirect case sparseIndexParams(Qdrant.SparseIndexParams)
         indirect case any(JSON)
         case other(JSON)
     }
 }
 
-extension Qdrant.VectorParamsDiff {
-    public enum QuantizationConfig: Hashable, Sendable, JSON.Coded {
-        indirect case quantizationConfigDiff(Qdrant.QuantizationConfigDiff)
-        indirect case any(JSON)
-        case other(JSON)
-    }
-}
-
-extension Qdrant.VectorParamsDiff {
-    public enum Memory: Hashable, Sendable, JSON.Coded {
-        indirect case choice(Qdrant.VectorParamsDiff.Memory.Choice)
+extension Qdrant.SparseVectorParams {
+    public enum Modifier: Hashable, Sendable, JSON.Coded {
+        indirect case choice(Qdrant.SparseVectorParams.Modifier.Choice)
         indirect case any(JSON)
         case other(JSON)
     }

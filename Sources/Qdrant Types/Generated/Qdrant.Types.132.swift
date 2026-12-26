@@ -3,29 +3,45 @@ public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DenseVectorConfig: Hashable, Sendable, JSON.Coded {
-        public var size: UInt
-        public var distance: Qdrant.DenseVectorConfig.Distance
-        public var multivectorConfig: Qdrant.DenseVectorConfig.MultivectorConfig?
-        public var datatype: Qdrant.DenseVectorConfig.Datatype?
+    public struct DatetimeIndexParams: Hashable, Sendable, JSON.Coded {
+        public let type: Qdrant.DatetimeIndexParams.TypeValue
+        public var isPrincipal: Bool?
+        public var onDisk: Bool?
+        public var memory: Qdrant.DatetimeIndexParams.Memory?
+        public var enableHnsw: Bool?
+        public var nested: String?
 
-        public init(size: UInt, distance: Qdrant.DenseVectorConfig.Distance, multivectorConfig: Qdrant.DenseVectorConfig.MultivectorConfig? = nil, datatype: Qdrant.DenseVectorConfig.Datatype? = nil) {
-            self.size = size
-            self.distance = distance
-            self.multivectorConfig = multivectorConfig
-            self.datatype = datatype
+        public init(isPrincipal: Bool? = nil, onDisk: Bool? = nil, memory: Qdrant.DatetimeIndexParams.Memory? = nil, enableHnsw: Bool? = nil, nested: String? = nil) {
+            self.isPrincipal = isPrincipal
+            self.onDisk = onDisk
+            self.memory = memory
+            self.enableHnsw = enableHnsw
+            self.nested = nested
+            self.type = .datetime
+        }
+
+        private init(type: Qdrant.DatetimeIndexParams.TypeValue, isPrincipal: Bool?, onDisk: Bool?, memory: Qdrant.DatetimeIndexParams.Memory?, enableHnsw: Bool?, nested: String?) {
+            self.type = type
+            self.isPrincipal = isPrincipal
+            self.onDisk = onDisk
+            self.memory = memory
+            self.enableHnsw = enableHnsw
+            self.nested = nested
         }
     }
 }
 
-extension Qdrant.DenseVectorConfig.Distance {
+extension Qdrant.DatetimeIndexParams.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension Qdrant.DatetimeIndexParams.Memory.Choice {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "Cosine": .cosine
-            case "Euclid": .euclid
-            case "Dot": .dot
-            case "Manhattan": .manhattan
+            case "cold": .cold
+            case "cached": .cached
+            case "pinned": .pinned
             default: .other(rawValue)
             }
     }
@@ -34,26 +50,25 @@ extension Qdrant.DenseVectorConfig.Distance {
 
     public var description: String {
         switch self {
-        case .cosine: "Cosine"
-        case .euclid: "Euclid"
-        case .dot: "Dot"
-        case .manhattan: "Manhattan"
+        case .cold: "cold"
+        case .cached: "cached"
+        case .pinned: "pinned"
         case .other(let value): value
         }
     }
 }
 
-extension Qdrant.DenseVectorConfig.MultivectorConfig {
+extension Qdrant.DatetimeIndexParams.Memory {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["comparator"] == .string("max_sim") { return .multiVectorConfig(try Qdrant.MultiVectorConfig.coder.parse(json: json)) }
+                if json.isString && [.string("cold"), .string("cached"), .string("pinned")].contains(json) { return .choice(try Qdrant.DatetimeIndexParams.Memory.Choice.coder.parse(json: json)) }
                 if true { return .any(try JSON.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
-                case .multiVectorConfig(let value): try Qdrant.MultiVectorConfig.coder.json(value)
+                case .choice(let value): try Qdrant.DatetimeIndexParams.Memory.Choice.coder.json(value)
                 case .any(let value): try JSON.coder.json(value)
                 case .other(let value): value
                 }
@@ -62,89 +77,24 @@ extension Qdrant.DenseVectorConfig.MultivectorConfig {
     }
 }
 
-extension Qdrant.DenseVectorConfig.Datatype.Choice {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "float32": .float32
-            case "float16": .float16
-            case "uint8": .uint8
-            case "turbo4": .turbo4
-            case "turbo8": .turbo8
-            case "turbo16": .turbo16
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .float32: "float32"
-        case .float16: "float16"
-        case .uint8: "uint8"
-        case .turbo4: "turbo4"
-        case .turbo8: "turbo8"
-        case .turbo16: "turbo16"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Qdrant.DenseVectorConfig.Datatype {
-    public static var coder: Qdrant.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isString && [.string("float32"), .string("float16"), .string("uint8"), .string("turbo4"), .string("turbo8"), .string("turbo16")].contains(json) {
-                    return .choice(try Qdrant.DenseVectorConfig.Datatype.Choice.coder.parse(json: json))
-                }
-                if true { return .any(try JSON.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .choice(let value): try Qdrant.DenseVectorConfig.Datatype.Choice.coder.json(value)
-                case .any(let value): try JSON.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension Qdrant.DenseVectorConfig.Datatype {
+extension Qdrant.DatetimeIndexParams.Memory {
     public enum Choice: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case float32
-        case float16
-        case uint8
-        case turbo4
-        case turbo8
-        case turbo16
+        case cold
+        case cached
+        case pinned
         case other(String)
     }
 }
 
-extension Qdrant.DenseVectorConfig {
-    public enum Distance: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case cosine
-        case euclid
-        case dot
-        case manhattan
-        case other(String)
+extension Qdrant.DatetimeIndexParams {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case datetime
     }
 }
 
-extension Qdrant.DenseVectorConfig {
-    public enum MultivectorConfig: Hashable, Sendable, JSON.Coded {
-        indirect case multiVectorConfig(Qdrant.MultiVectorConfig)
-        indirect case any(JSON)
-        case other(JSON)
-    }
-}
-
-extension Qdrant.DenseVectorConfig {
-    public enum Datatype: Hashable, Sendable, JSON.Coded {
-        indirect case choice(Qdrant.DenseVectorConfig.Datatype.Choice)
+extension Qdrant.DatetimeIndexParams {
+    public enum Memory: Hashable, Sendable, JSON.Coded {
+        indirect case choice(Qdrant.DatetimeIndexParams.Memory.Choice)
         indirect case any(JSON)
         case other(JSON)
     }

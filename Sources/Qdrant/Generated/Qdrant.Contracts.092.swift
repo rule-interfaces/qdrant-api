@@ -2,9 +2,13 @@ public import Qdrant_Types
 
 extension Qdrant.Path.Collection.Points.Query {
     public struct Batch: Sendable {
-        let contract: QdrantContracts.API
-        let collectionName: String
+        package let contract: QdrantContracts.API
+        package let collectionName: String
     }
+}
+
+extension Qdrant.Path.Collection.Points.Query {
+    public var batch: Qdrant.Path.Collection.Points.Query.Batch { .init(contract: contract, collectionName: collectionName) }
 }
 
 extension Qdrant.Path.Collection.Points.Query.Batch {

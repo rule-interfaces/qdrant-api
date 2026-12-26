@@ -3,25 +3,126 @@ public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DisabledStemmerParams: Hashable, Sendable, JSON.Coded {
-        public let type: Qdrant.DisabledStemmerParams.TypeValue
+    public struct StopwordsSet: Hashable, Sendable, JSON.Coded {
+        public var languages: [Qdrant.StopwordsSet.Languages]?
+        public var custom: [String]?
 
-        public init() {
-            self.type = .none
-        }
-
-        private init(type: Qdrant.DisabledStemmerParams.TypeValue) {
-            self.type = type
+        public init(languages: [Qdrant.StopwordsSet.Languages]? = nil, custom: [String]? = nil) {
+            self.languages = languages
+            self.custom = custom
         }
     }
 }
 
-extension Qdrant.DisabledStemmerParams.TypeValue {
-    public var description: String { rawValue }
+extension Qdrant.StopwordsSet.Languages {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "arabic": .arabic
+            case "azerbaijani": .azerbaijani
+            case "basque": .basque
+            case "bengali": .bengali
+            case "catalan": .catalan
+            case "chinese": .chinese
+            case "danish": .danish
+            case "dutch": .dutch
+            case "english": .english
+            case "finnish": .finnish
+            case "french": .french
+            case "german": .german
+            case "greek": .greek
+            case "hebrew": .hebrew
+            case "hinglish": .hinglish
+            case "hungarian": .hungarian
+            case "indonesian": .indonesian
+            case "italian": .italian
+            case "japanese": .japanese
+            case "kazakh": .kazakh
+            case "nepali": .nepali
+            case "norwegian": .norwegian
+            case "portuguese": .portuguese
+            case "romanian": .romanian
+            case "russian": .russian
+            case "slovene": .slovene
+            case "spanish": .spanish
+            case "swedish": .swedish
+            case "tajik": .tajik
+            case "turkish": .turkish
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .arabic: "arabic"
+        case .azerbaijani: "azerbaijani"
+        case .basque: "basque"
+        case .bengali: "bengali"
+        case .catalan: "catalan"
+        case .chinese: "chinese"
+        case .danish: "danish"
+        case .dutch: "dutch"
+        case .english: "english"
+        case .finnish: "finnish"
+        case .french: "french"
+        case .german: "german"
+        case .greek: "greek"
+        case .hebrew: "hebrew"
+        case .hinglish: "hinglish"
+        case .hungarian: "hungarian"
+        case .indonesian: "indonesian"
+        case .italian: "italian"
+        case .japanese: "japanese"
+        case .kazakh: "kazakh"
+        case .nepali: "nepali"
+        case .norwegian: "norwegian"
+        case .portuguese: "portuguese"
+        case .romanian: "romanian"
+        case .russian: "russian"
+        case .slovene: "slovene"
+        case .spanish: "spanish"
+        case .swedish: "swedish"
+        case .tajik: "tajik"
+        case .turkish: "turkish"
+        case .other(let value): value
+        }
+    }
 }
 
-extension Qdrant.DisabledStemmerParams {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case none
+extension Qdrant.StopwordsSet {
+    public enum Languages: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case arabic
+        case azerbaijani
+        case basque
+        case bengali
+        case catalan
+        case chinese
+        case danish
+        case dutch
+        case english
+        case finnish
+        case french
+        case german
+        case greek
+        case hebrew
+        case hinglish
+        case hungarian
+        case indonesian
+        case italian
+        case japanese
+        case kazakh
+        case nepali
+        case norwegian
+        case portuguese
+        case romanian
+        case russian
+        case slovene
+        case spanish
+        case swedish
+        case tajik
+        case turkish
+        case other(String)
     }
 }

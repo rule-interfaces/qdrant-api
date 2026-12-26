@@ -3,22 +3,22 @@ public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BoolIndexParams: Hashable, Sendable, JSON.Coded {
-        public let type: Qdrant.BoolIndexParams.TypeValue
+    public struct GeoIndexParams: Hashable, Sendable, JSON.Coded {
+        public let type: Qdrant.GeoIndexParams.TypeValue
         public var onDisk: Bool?
-        public var memory: Qdrant.BoolIndexParams.Memory?
+        public var memory: Qdrant.GeoIndexParams.Memory?
         public var enableHnsw: Bool?
         public var nested: String?
 
-        public init(onDisk: Bool? = nil, memory: Qdrant.BoolIndexParams.Memory? = nil, enableHnsw: Bool? = nil, nested: String? = nil) {
+        public init(onDisk: Bool? = nil, memory: Qdrant.GeoIndexParams.Memory? = nil, enableHnsw: Bool? = nil, nested: String? = nil) {
             self.onDisk = onDisk
             self.memory = memory
             self.enableHnsw = enableHnsw
             self.nested = nested
-            self.type = .bool
+            self.type = .geo
         }
 
-        private init(type: Qdrant.BoolIndexParams.TypeValue, onDisk: Bool?, memory: Qdrant.BoolIndexParams.Memory?, enableHnsw: Bool?, nested: String?) {
+        private init(type: Qdrant.GeoIndexParams.TypeValue, onDisk: Bool?, memory: Qdrant.GeoIndexParams.Memory?, enableHnsw: Bool?, nested: String?) {
             self.type = type
             self.onDisk = onDisk
             self.memory = memory
@@ -28,11 +28,11 @@ extension Qdrant {
     }
 }
 
-extension Qdrant.BoolIndexParams.TypeValue {
+extension Qdrant.GeoIndexParams.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Qdrant.BoolIndexParams.Memory.Choice {
+extension Qdrant.GeoIndexParams.Memory.Choice {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -55,17 +55,17 @@ extension Qdrant.BoolIndexParams.Memory.Choice {
     }
 }
 
-extension Qdrant.BoolIndexParams.Memory {
+extension Qdrant.GeoIndexParams.Memory {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isString && [.string("cold"), .string("cached"), .string("pinned")].contains(json) { return .choice(try Qdrant.BoolIndexParams.Memory.Choice.coder.parse(json: json)) }
+                if json.isString && [.string("cold"), .string("cached"), .string("pinned")].contains(json) { return .choice(try Qdrant.GeoIndexParams.Memory.Choice.coder.parse(json: json)) }
                 if true { return .any(try JSON.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
-                case .choice(let value): try Qdrant.BoolIndexParams.Memory.Choice.coder.json(value)
+                case .choice(let value): try Qdrant.GeoIndexParams.Memory.Choice.coder.json(value)
                 case .any(let value): try JSON.coder.json(value)
                 case .other(let value): value
                 }
@@ -74,7 +74,7 @@ extension Qdrant.BoolIndexParams.Memory {
     }
 }
 
-extension Qdrant.BoolIndexParams.Memory {
+extension Qdrant.GeoIndexParams.Memory {
     public enum Choice: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case cold
         case cached
@@ -83,15 +83,15 @@ extension Qdrant.BoolIndexParams.Memory {
     }
 }
 
-extension Qdrant.BoolIndexParams {
+extension Qdrant.GeoIndexParams {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case bool
+        case geo
     }
 }
 
-extension Qdrant.BoolIndexParams {
+extension Qdrant.GeoIndexParams {
     public enum Memory: Hashable, Sendable, JSON.Coded {
-        indirect case choice(Qdrant.BoolIndexParams.Memory.Choice)
+        indirect case choice(Qdrant.GeoIndexParams.Memory.Choice)
         indirect case any(JSON)
         case other(JSON)
     }

@@ -1,30 +1,35 @@
+public import Coder
+public import IETF_RFC_3986
 public import JSON
-public import JSON_Macros
+import JSON_IETF_RFC_3986
 
 extension Qdrant {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct SnapshotDescription: Hashable, Sendable, JSON.Coded {
-        public var name: String
-        public var size: UInt64
-        public var creationTime: String?
-        public var checksum: String?
-
-        public init(name: String, size: UInt64, creationTime: String? = nil, checksum: String? = nil) {
-            self.name = name
-            self.size = size
-            self.creationTime = creationTime
-            self.checksum = checksum
-        }
+    public enum ShardSnapshotLocation: Hashable, Sendable, JSON.Coded {
+        indirect case uri(Coder::Coder.Text<IETF.RFC.`3986`.URI>)
+        indirect case text(String)
+        case other(JSON)
     }
 }
 
-extension Qdrant {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct ShardKeysResponse: Hashable, Sendable, JSON.Coded {
-        public var shardKeys: [Qdrant.ShardKeyDescription]?
-
-        public init(shardKeys: [Qdrant.ShardKeyDescription]? = nil) {
-            self.shardKeys = shardKeys
-        }
+extension Qdrant.ShardSnapshotLocation {
+    public static var coder: Qdrant.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString {
+                    do throws(JSON.Error) {
+                        return .uri(try Coder::Coder.Text<IETF.RFC.`3986`.URI>.coder.parse(json: json))
+                    } catch {}
+                }
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .uri(let value): try Coder::Coder.Text<IETF.RFC.`3986`.URI>.coder.json(value)
+                case .text(let value): try String.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }

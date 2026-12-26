@@ -1,44 +1,35 @@
 public import JSON
-public import JSON_Macros
 
 extension Qdrant {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct PointStruct: Hashable, Sendable, JSON.Coded {
-        public var id: Qdrant.ExtendedPointId
-        public var vector: Qdrant.VectorStruct
-        public var payload: Qdrant.PointStruct.Payload?
-
-        public init(id: Qdrant.ExtendedPointId, vector: Qdrant.VectorStruct, payload: Qdrant.PointStruct.Payload? = nil) {
-            self.id = id
-            self.vector = vector
-            self.payload = payload
-        }
+    public enum VectorOutput: Hashable, Sendable, JSON.Coded {
+        indirect case numberList([Double])
+        indirect case sparseVector(Qdrant.SparseVector)
+        indirect case numberLists([[Double]])
+        case other(JSON)
     }
 }
 
-extension Qdrant.PointStruct.Payload {
+extension Qdrant.VectorOutput {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject { return .payload(try JSON.coder.parse(json: json)) }
-                if true { return .any(try JSON.coder.parse(json: json)) }
+                if json.isObject && Qdrant.has(json, ["indices", "values"]) { return .sparseVector(try Qdrant.SparseVector.coder.parse(json: json)) }
+                if json.isArray {
+                    do throws(JSON.Error) {
+                        return .numberList(try JSON.Array(Double.coder).parse(json: json))
+                    } catch {}
+                }
+                if json.isArray { return .numberLists(try JSON.Array(JSON.Array(Double.coder)).parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
-                case .payload(let value): try JSON.coder.json(value)
-                case .any(let value): try JSON.coder.json(value)
+                case .numberList(let value): try JSON.Array(Double.coder).json(value)
+                case .sparseVector(let value): try Qdrant.SparseVector.coder.json(value)
+                case .numberLists(let value): try JSON.Array(JSON.Array(Double.coder)).json(value)
                 case .other(let value): value
                 }
             }
         )
-    }
-}
-
-extension Qdrant.PointStruct {
-    public enum Payload: Hashable, Sendable, JSON.Coded {
-        indirect case payload(JSON)
-        indirect case any(JSON)
-        case other(JSON)
     }
 }

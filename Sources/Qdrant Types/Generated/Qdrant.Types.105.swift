@@ -3,22 +3,22 @@ public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct StrictModeMultivector: Hashable, Sendable, JSON.Coded {
-        public var maxVectors: UInt?
+    public struct BinaryQuantization: Hashable, Sendable, JSON.Coded {
+        public var binary: Qdrant.BinaryQuantizationConfig
 
-        public init(maxVectors: UInt? = nil) {
-            self.maxVectors = maxVectors
+        public init(binary: Qdrant.BinaryQuantizationConfig) {
+            self.binary = binary
         }
     }
 }
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct StrictModeSparse: Hashable, Sendable, JSON.Coded {
-        public var maxLength: UInt?
+    public struct TurboQuantization: Hashable, Sendable, JSON.Coded {
+        public var turbo: Qdrant.TurboQuantQuantizationConfig
 
-        public init(maxLength: UInt? = nil) {
-            self.maxLength = maxLength
+        public init(turbo: Qdrant.TurboQuantQuantizationConfig) {
+            self.turbo = turbo
         }
     }
 }

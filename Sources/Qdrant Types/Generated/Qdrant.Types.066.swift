@@ -3,22 +3,22 @@ public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct StartReshardingOperation: Hashable, Sendable, JSON.Coded {
-        public var startResharding: Qdrant.StartResharding
+    public struct DropReplicaOperation: Hashable, Sendable, JSON.Coded {
+        public var dropReplica: Qdrant.Replica
 
-        public init(startResharding: Qdrant.StartResharding) {
-            self.startResharding = startResharding
+        public init(dropReplica: Qdrant.Replica) {
+            self.dropReplica = dropReplica
         }
     }
 }
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AbortReshardingOperation: Hashable, Sendable, JSON.Coded {
-        public var abortResharding: JSON
+    public struct CreateShardingKeyOperation: Hashable, Sendable, JSON.Coded {
+        public var createShardingKey: Qdrant.CreateShardingKey
 
-        public init(abortResharding: JSON) {
-            self.abortResharding = abortResharding
+        public init(createShardingKey: Qdrant.CreateShardingKey) {
+            self.createShardingKey = createShardingKey
         }
     }
 }

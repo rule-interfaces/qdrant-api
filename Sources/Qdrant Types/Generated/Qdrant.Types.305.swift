@@ -2,45 +2,77 @@ public import JSON
 public import JSON_Macros
 
 extension Qdrant {
-    public enum PayloadStorageType: Hashable, Sendable, JSON.Coded {
-        indirect case object(Qdrant.PayloadStorageType.Object)
-        indirect case objectValue(Qdrant.PayloadStorageType.ObjectValue)
-        case other(JSON)
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct VectorDataConfig: Hashable, Sendable, JSON.Coded {
+        public var size: UInt
+        public var distance: Qdrant.VectorDataConfig.Distance
+        public var storageType: Qdrant.VectorStorageType
+        public var index: Qdrant.Indexes
+        public var quantizationConfig: Qdrant.VectorDataConfig.QuantizationConfig?
+        public var multivectorConfig: Qdrant.VectorDataConfig.MultivectorConfig?
+        public var datatype: Qdrant.VectorDataConfig.Datatype?
+
+        public init(
+            size: UInt,
+            distance: Qdrant.VectorDataConfig.Distance,
+            storageType: Qdrant.VectorStorageType,
+            index: Qdrant.Indexes,
+            quantizationConfig: Qdrant.VectorDataConfig.QuantizationConfig? = nil,
+            multivectorConfig: Qdrant.VectorDataConfig.MultivectorConfig? = nil,
+            datatype: Qdrant.VectorDataConfig.Datatype? = nil
+        ) {
+            self.size = size
+            self.distance = distance
+            self.storageType = storageType
+            self.index = index
+            self.quantizationConfig = quantizationConfig
+            self.multivectorConfig = multivectorConfig
+            self.datatype = datatype
+        }
     }
 }
 
-extension Qdrant.PayloadStorageType.Object.TypeValue {
-    public var description: String { rawValue }
-}
+extension Qdrant.VectorDataConfig.Distance {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "Cosine": .cosine
+            case "Euclid": .euclid
+            case "Dot": .dot
+            case "Manhattan": .manhattan
+            default: .other(rawValue)
+            }
+    }
 
-extension Qdrant.PayloadStorageType.Object {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case mmap
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .cosine: "Cosine"
+        case .euclid: "Euclid"
+        case .dot: "Dot"
+        case .manhattan: "Manhattan"
+        case .other(let value): value
+        }
     }
 }
 
-extension Qdrant.PayloadStorageType.ObjectValue.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension Qdrant.PayloadStorageType.ObjectValue {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case inRamMmap = "in_ram_mmap"
-    }
-}
-
-extension Qdrant.PayloadStorageType {
+extension Qdrant.VectorDataConfig.QuantizationConfig {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("mmap") { return .object(try Qdrant.PayloadStorageType.Object.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("in_ram_mmap") { return .objectValue(try Qdrant.PayloadStorageType.ObjectValue.coder.parse(json: json)) }
+                if true {
+                    do throws(JSON.Error) {
+                        return .quantizationConfig(try Qdrant.QuantizationConfig.coder.parse(json: json))
+                    } catch {}
+                }
+                if true { return .any(try JSON.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
-                case .object(let value): try Qdrant.PayloadStorageType.Object.coder.json(value)
-                case .objectValue(let value): try Qdrant.PayloadStorageType.ObjectValue.coder.json(value)
+                case .quantizationConfig(let value): try Qdrant.QuantizationConfig.coder.json(value)
+                case .any(let value): try JSON.coder.json(value)
                 case .other(let value): value
                 }
             }
@@ -48,32 +80,117 @@ extension Qdrant.PayloadStorageType {
     }
 }
 
-extension Qdrant.PayloadStorageType {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Object: Hashable, Sendable, JSON.Coded {
-        public let type: Qdrant.PayloadStorageType.Object.TypeValue
+extension Qdrant.VectorDataConfig.MultivectorConfig {
+    public static var coder: Qdrant.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["comparator"] == .string("max_sim") { return .multiVectorConfig(try Qdrant.MultiVectorConfig.coder.parse(json: json)) }
+                if true { return .any(try JSON.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .multiVectorConfig(let value): try Qdrant.MultiVectorConfig.coder.json(value)
+                case .any(let value): try JSON.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
 
-        public init() {
-            self.type = .mmap
-        }
+extension Qdrant.VectorDataConfig.Datatype.Choice {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "float32": .float32
+            case "float16": .float16
+            case "uint8": .uint8
+            case "turbo4": .turbo4
+            case "turbo8": .turbo8
+            case "turbo16": .turbo16
+            default: .other(rawValue)
+            }
+    }
 
-        private init(type: Qdrant.PayloadStorageType.Object.TypeValue) {
-            self.type = type
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .float32: "float32"
+        case .float16: "float16"
+        case .uint8: "uint8"
+        case .turbo4: "turbo4"
+        case .turbo8: "turbo8"
+        case .turbo16: "turbo16"
+        case .other(let value): value
         }
     }
 }
 
-extension Qdrant.PayloadStorageType {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct ObjectValue: Hashable, Sendable, JSON.Coded {
-        public let type: Qdrant.PayloadStorageType.ObjectValue.TypeValue
+extension Qdrant.VectorDataConfig.Datatype {
+    public static var coder: Qdrant.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString && [.string("float32"), .string("float16"), .string("uint8"), .string("turbo4"), .string("turbo8"), .string("turbo16")].contains(json) {
+                    return .choice(try Qdrant.VectorDataConfig.Datatype.Choice.coder.parse(json: json))
+                }
+                if true { return .any(try JSON.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .choice(let value): try Qdrant.VectorDataConfig.Datatype.Choice.coder.json(value)
+                case .any(let value): try JSON.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
 
-        public init() {
-            self.type = .inRamMmap
-        }
+extension Qdrant.VectorDataConfig.Datatype {
+    public enum Choice: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case float32
+        case float16
+        case uint8
+        case turbo4
+        case turbo8
+        case turbo16
+        case other(String)
+    }
+}
 
-        private init(type: Qdrant.PayloadStorageType.ObjectValue.TypeValue) {
-            self.type = type
-        }
+extension Qdrant.VectorDataConfig {
+    public enum Distance: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case cosine
+        case euclid
+        case dot
+        case manhattan
+        case other(String)
+    }
+}
+
+extension Qdrant.VectorDataConfig {
+    public enum QuantizationConfig: Hashable, Sendable, JSON.Coded {
+        indirect case quantizationConfig(Qdrant.QuantizationConfig)
+        indirect case any(JSON)
+        case other(JSON)
+    }
+}
+
+extension Qdrant.VectorDataConfig {
+    public enum MultivectorConfig: Hashable, Sendable, JSON.Coded {
+        indirect case multiVectorConfig(Qdrant.MultiVectorConfig)
+        indirect case any(JSON)
+        case other(JSON)
+    }
+}
+
+extension Qdrant.VectorDataConfig {
+    public enum Datatype: Hashable, Sendable, JSON.Coded {
+        indirect case choice(Qdrant.VectorDataConfig.Datatype.Choice)
+        indirect case any(JSON)
+        case other(JSON)
     }
 }

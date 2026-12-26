@@ -1,15 +1,31 @@
 public import JSON
-public import JSON_Macros
 
 extension Qdrant {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct GeoDistanceParams: Hashable, Sendable, JSON.Coded {
-        public var origin: Qdrant.GeoPoint
-        public var to: String
+    public enum ValueVariants: Hashable, Sendable, JSON.Coded {
+        indirect case text(String)
+        indirect case integer(Int64)
+        indirect case flag(Bool)
+        case other(JSON)
+    }
+}
 
-        public init(origin: Qdrant.GeoPoint, to: String) {
-            self.origin = origin
-            self.to = to
-        }
+extension Qdrant.ValueVariants {
+    public static var coder: Qdrant.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                if json.isNumber { return .integer(try Int64.coder.parse(json: json)) }
+                if json.isBool { return .flag(try Bool.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .text(let value): try String.coder.json(value)
+                case .integer(let value): try Int64.coder.json(value)
+                case .flag(let value): try Bool.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }

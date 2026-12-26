@@ -3,13 +3,13 @@ public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Mmr: Hashable, Sendable, JSON.Coded {
-        public var diversity: Double?
-        public var candidatesLimit: UInt?
+    public struct Nested: Hashable, Sendable, JSON.Coded {
+        public var key: String
+        public var filter: Qdrant.Filter
 
-        public init(diversity: Double? = nil, candidatesLimit: UInt? = nil) {
-            self.diversity = diversity
-            self.candidatesLimit = candidatesLimit
+        public init(key: String, filter: Qdrant.Filter) {
+            self.key = key
+            self.filter = filter
         }
     }
 }

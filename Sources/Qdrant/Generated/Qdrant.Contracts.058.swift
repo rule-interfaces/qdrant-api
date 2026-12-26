@@ -3,8 +3,12 @@ public import Qdrant_Types
 
 extension Qdrant.Path {
     public struct Issues: Sendable {
-        let contract: QdrantContracts.API
+        package let contract: QdrantContracts.API
     }
+}
+
+extension Qdrant.Path {
+    public var issues: Qdrant.Path.Issues { .init(contract: contract) }
 }
 
 extension Qdrant.Path.Issues {

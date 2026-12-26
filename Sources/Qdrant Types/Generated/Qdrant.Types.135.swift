@@ -3,29 +3,23 @@ public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ReplicateShard: Hashable, Sendable, JSON.Coded {
-        public var shardId: UInt32
-        public var toPeerId: UInt64
-        public var fromPeerId: UInt64
-        public var method: Qdrant.ReplicateShard.Method?
+    public struct SparseVectorConfig: Hashable, Sendable, JSON.Coded {
+        public var modifier: Qdrant.SparseVectorConfig.Modifier?
+        public var datatype: Qdrant.SparseVectorConfig.Datatype?
 
-        public init(shardId: UInt32, toPeerId: UInt64, fromPeerId: UInt64, method: Qdrant.ReplicateShard.Method? = nil) {
-            self.shardId = shardId
-            self.toPeerId = toPeerId
-            self.fromPeerId = fromPeerId
-            self.method = method
+        public init(modifier: Qdrant.SparseVectorConfig.Modifier? = nil, datatype: Qdrant.SparseVectorConfig.Datatype? = nil) {
+            self.modifier = modifier
+            self.datatype = datatype
         }
     }
 }
 
-extension Qdrant.ReplicateShard.Method.Choice {
+extension Qdrant.SparseVectorConfig.Modifier.Choice {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "stream_records": .streamRecords
-            case "snapshot": .snapshot
-            case "wal_delta": .walDelta
-            case "resharding_stream_records": .reshardingStreamRecords
+            case "none": .none
+            case "idf": .idf
             default: .other(rawValue)
             }
     }
@@ -34,28 +28,24 @@ extension Qdrant.ReplicateShard.Method.Choice {
 
     public var description: String {
         switch self {
-        case .streamRecords: "stream_records"
-        case .snapshot: "snapshot"
-        case .walDelta: "wal_delta"
-        case .reshardingStreamRecords: "resharding_stream_records"
+        case .none: "none"
+        case .idf: "idf"
         case .other(let value): value
         }
     }
 }
 
-extension Qdrant.ReplicateShard.Method {
+extension Qdrant.SparseVectorConfig.Modifier {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isString && [.string("stream_records"), .string("snapshot"), .string("wal_delta"), .string("resharding_stream_records")].contains(json) {
-                    return .choice(try Qdrant.ReplicateShard.Method.Choice.coder.parse(json: json))
-                }
+                if json.isString && [.string("none"), .string("idf")].contains(json) { return .choice(try Qdrant.SparseVectorConfig.Modifier.Choice.coder.parse(json: json)) }
                 if true { return .any(try JSON.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
-                case .choice(let value): try Qdrant.ReplicateShard.Method.Choice.coder.json(value)
+                case .choice(let value): try Qdrant.SparseVectorConfig.Modifier.Choice.coder.json(value)
                 case .any(let value): try JSON.coder.json(value)
                 case .other(let value): value
                 }
@@ -64,19 +54,87 @@ extension Qdrant.ReplicateShard.Method {
     }
 }
 
-extension Qdrant.ReplicateShard.Method {
+extension Qdrant.SparseVectorConfig.Modifier {
     public enum Choice: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case streamRecords
-        case snapshot
-        case walDelta
-        case reshardingStreamRecords
+        case none
+        case idf
         case other(String)
     }
 }
 
-extension Qdrant.ReplicateShard {
-    public enum Method: Hashable, Sendable, JSON.Coded {
-        indirect case choice(Qdrant.ReplicateShard.Method.Choice)
+extension Qdrant.SparseVectorConfig.Datatype.Choice {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "float32": .float32
+            case "float16": .float16
+            case "uint8": .uint8
+            case "turbo4": .turbo4
+            case "turbo8": .turbo8
+            case "turbo16": .turbo16
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .float32: "float32"
+        case .float16: "float16"
+        case .uint8: "uint8"
+        case .turbo4: "turbo4"
+        case .turbo8: "turbo8"
+        case .turbo16: "turbo16"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Qdrant.SparseVectorConfig.Datatype {
+    public static var coder: Qdrant.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString && [.string("float32"), .string("float16"), .string("uint8"), .string("turbo4"), .string("turbo8"), .string("turbo16")].contains(json) {
+                    return .choice(try Qdrant.SparseVectorConfig.Datatype.Choice.coder.parse(json: json))
+                }
+                if true { return .any(try JSON.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .choice(let value): try Qdrant.SparseVectorConfig.Datatype.Choice.coder.json(value)
+                case .any(let value): try JSON.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension Qdrant.SparseVectorConfig.Datatype {
+    public enum Choice: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case float32
+        case float16
+        case uint8
+        case turbo4
+        case turbo8
+        case turbo16
+        case other(String)
+    }
+}
+
+extension Qdrant.SparseVectorConfig {
+    public enum Modifier: Hashable, Sendable, JSON.Coded {
+        indirect case choice(Qdrant.SparseVectorConfig.Modifier.Choice)
+        indirect case any(JSON)
+        case other(JSON)
+    }
+}
+
+extension Qdrant.SparseVectorConfig {
+    public enum Datatype: Hashable, Sendable, JSON.Coded {
+        indirect case choice(Qdrant.SparseVectorConfig.Datatype.Choice)
         indirect case any(JSON)
         case other(JSON)
     }

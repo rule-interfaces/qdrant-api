@@ -3,11 +3,71 @@ public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ShardCleanStatusFailedTelemetry: Hashable, Sendable, JSON.Coded {
-        public var reason: String
+    public struct RemoteShardTelemetry: Hashable, Sendable, JSON.Coded {
+        public var shardId: UInt32
+        public var peerId: UInt64
+        public var searches: Qdrant.RemoteShardTelemetry.Searches?
+        public var updates: Qdrant.RemoteShardTelemetry.Updates?
 
-        public init(reason: String) {
-            self.reason = reason
+        public init(shardId: UInt32, peerId: UInt64, searches: Qdrant.RemoteShardTelemetry.Searches? = nil, updates: Qdrant.RemoteShardTelemetry.Updates? = nil) {
+            self.shardId = shardId
+            self.peerId = peerId
+            self.searches = searches
+            self.updates = updates
         }
+    }
+}
+
+extension Qdrant.RemoteShardTelemetry.Searches {
+    public static var coder: Qdrant.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && Qdrant.has(json, ["count"]) { return .operationDurationStatistics(try Qdrant.OperationDurationStatistics.coder.parse(json: json)) }
+                if true { return .any(try JSON.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .operationDurationStatistics(let value): try Qdrant.OperationDurationStatistics.coder.json(value)
+                case .any(let value): try JSON.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension Qdrant.RemoteShardTelemetry.Updates {
+    public static var coder: Qdrant.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && Qdrant.has(json, ["count"]) { return .operationDurationStatistics(try Qdrant.OperationDurationStatistics.coder.parse(json: json)) }
+                if true { return .any(try JSON.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .operationDurationStatistics(let value): try Qdrant.OperationDurationStatistics.coder.json(value)
+                case .any(let value): try JSON.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension Qdrant.RemoteShardTelemetry {
+    public enum Searches: Hashable, Sendable, JSON.Coded {
+        indirect case operationDurationStatistics(Qdrant.OperationDurationStatistics)
+        indirect case any(JSON)
+        case other(JSON)
+    }
+}
+
+extension Qdrant.RemoteShardTelemetry {
+    public enum Updates: Hashable, Sendable, JSON.Coded {
+        indirect case operationDurationStatistics(Qdrant.OperationDurationStatistics)
+        indirect case any(JSON)
+        case other(JSON)
     }
 }

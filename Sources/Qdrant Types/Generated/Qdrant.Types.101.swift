@@ -1,28 +1,15 @@
 public import JSON
+public import JSON_Macros
 
 extension Qdrant {
-    public enum MaxOptimizationThreads: Hashable, Sendable, JSON.Coded {
-        indirect case auto(String)
-        indirect case integer(UInt)
-        case other(JSON)
-    }
-}
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct UpdateQueueInfo: Hashable, Sendable, JSON.Coded {
+        public var length: UInt
+        public var deferredPoints: UInt?
 
-extension Qdrant.MaxOptimizationThreads {
-    public static var coder: Qdrant.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isString && [.string("auto")].contains(json) { return .auto(try String.coder.parse(json: json)) }
-                if json.isNumber { return .integer(try UInt.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .auto(let value): try String.coder.json(value)
-                case .integer(let value): try UInt.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
+        public init(length: UInt, deferredPoints: UInt? = nil) {
+            self.length = length
+            self.deferredPoints = deferredPoints
+        }
     }
 }

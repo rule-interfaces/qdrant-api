@@ -2,9 +2,13 @@ public import Qdrant_Types
 
 extension Qdrant.Path.Collection {
     public struct Index: Sendable {
-        let contract: QdrantContracts.API
-        let collectionName: String
+        package let contract: QdrantContracts.API
+        package let collectionName: String
     }
+}
+
+extension Qdrant.Path.Collection {
+    public var index: Qdrant.Path.Collection.Index { .init(contract: contract, collectionName: collectionName) }
 }
 
 extension Qdrant.Path.Collection.Index {

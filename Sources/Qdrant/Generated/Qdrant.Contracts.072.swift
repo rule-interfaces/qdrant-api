@@ -2,9 +2,13 @@ public import Qdrant_Types
 
 extension Qdrant.Path.Collection {
     public struct Aliases: Sendable {
-        let contract: QdrantContracts.API
-        let collectionName: String
+        package let contract: QdrantContracts.API
+        package let collectionName: String
     }
+}
+
+extension Qdrant.Path.Collection {
+    public var aliases: Qdrant.Path.Collection.Aliases { .init(contract: contract, collectionName: collectionName) }
 }
 
 extension Qdrant.Path.Collection.Aliases {

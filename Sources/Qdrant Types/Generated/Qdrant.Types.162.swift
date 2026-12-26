@@ -3,22 +3,13 @@ public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RecommendQuery: Hashable, Sendable, JSON.Coded {
-        public var recommend: Qdrant.RecommendInput
+    public struct SparseVector: Hashable, Sendable, JSON.Coded {
+        public var indices: [UInt32]
+        public var values: [Double]
 
-        public init(recommend: Qdrant.RecommendInput) {
-            self.recommend = recommend
-        }
-    }
-}
-
-extension Qdrant {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct DiscoverQuery: Hashable, Sendable, JSON.Coded {
-        public var discover: Qdrant.DiscoverInput
-
-        public init(discover: Qdrant.DiscoverInput) {
-            self.discover = discover
+        public init(indices: [UInt32], values: [Double]) {
+            self.indices = indices
+            self.values = values
         }
     }
 }

@@ -2,14 +2,16 @@ public import Qdrant_Types
 
 extension Qdrant.Path.Collection {
     public struct Shards: Sendable {
-        let contract: QdrantContracts.API
-        let collectionName: String
+        package let contract: QdrantContracts.API
+        package let collectionName: String
     }
 }
 
-extension Qdrant.Path.Collection.Shards {
-    public var delete: Qdrant.Path.Collection.Shards.Delete { .init(contract: contract, collectionName: collectionName) }
+extension Qdrant.Path.Collection {
+    public var shards: Qdrant.Path.Collection.Shards { .init(contract: contract, collectionName: collectionName) }
+}
 
+extension Qdrant.Path.Collection.Shards {
     public func get() async throws(Qdrant.Failure) -> QdrantContracts.API.Collections.Shards.Reply.Get { try await self.contract.collections.shards.get(collectionName: self.collectionName) }
 
     public func replace(

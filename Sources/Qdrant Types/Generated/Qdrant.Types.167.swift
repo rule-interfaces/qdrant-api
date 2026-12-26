@@ -3,25 +3,22 @@ public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SampleQuery: Hashable, Sendable, JSON.Coded {
-        public let sample: Qdrant.SampleQuery.Sample
+    public struct RrfQuery: Hashable, Sendable, JSON.Coded {
+        public var rrf: Qdrant.Rrf
 
-        public init() {
-            self.sample = .random
-        }
-
-        private init(sample: Qdrant.SampleQuery.Sample) {
-            self.sample = sample
+        public init(rrf: Qdrant.Rrf) {
+            self.rrf = rrf
         }
     }
 }
 
-extension Qdrant.SampleQuery.Sample {
-    public var description: String { rawValue }
-}
+extension Qdrant {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct DbsfQuery: Hashable, Sendable, JSON.Coded {
+        public var dbsf: Qdrant.Dbsf
 
-extension Qdrant.SampleQuery {
-    public enum Sample: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case random
+        public init(dbsf: Qdrant.Dbsf) {
+            self.dbsf = dbsf
+        }
     }
 }

@@ -2,20 +2,26 @@ public import JSON
 public import JSON_Macros
 
 extension Qdrant {
-    public enum TrackerStatus: Hashable, Sendable, JSON.Coded {
-        indirect case choice(Qdrant.TrackerStatus.Choice)
-        indirect case object(Qdrant.TrackerStatus.Object)
-        indirect case objectValue(Qdrant.TrackerStatus.ObjectValue)
-        case other(JSON)
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct StartResharding: Hashable, Sendable, JSON.Coded {
+        public var direction: Qdrant.StartResharding.Direction
+        public var peerId: UInt64?
+        public var shardKey: Qdrant.StartResharding.ShardKey?
+
+        public init(direction: Qdrant.StartResharding.Direction, peerId: UInt64? = nil, shardKey: Qdrant.StartResharding.ShardKey? = nil) {
+            self.direction = direction
+            self.peerId = peerId
+            self.shardKey = shardKey
+        }
     }
 }
 
-extension Qdrant.TrackerStatus.Choice {
+extension Qdrant.StartResharding.Direction {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "optimizing": .optimizing
-            case "done": .done
+            case "up": .up
+            case "down": .down
             default: .other(rawValue)
             }
     }
@@ -24,27 +30,29 @@ extension Qdrant.TrackerStatus.Choice {
 
     public var description: String {
         switch self {
-        case .optimizing: "optimizing"
-        case .done: "done"
+        case .up: "up"
+        case .down: "down"
         case .other(let value): value
         }
     }
 }
 
-extension Qdrant.TrackerStatus {
+extension Qdrant.StartResharding.ShardKey {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && Qdrant.has(json, ["cancelled"]) { return .object(try Qdrant.TrackerStatus.Object.coder.parse(json: json)) }
-                if json.isObject && Qdrant.has(json, ["error"]) { return .objectValue(try Qdrant.TrackerStatus.ObjectValue.coder.parse(json: json)) }
-                if json.isString && [.string("optimizing"), .string("done")].contains(json) { return .choice(try Qdrant.TrackerStatus.Choice.coder.parse(json: json)) }
+                if true {
+                    do throws(JSON.Error) {
+                        return .shardKey(try Qdrant.ShardKey.coder.parse(json: json))
+                    } catch {}
+                }
+                if true { return .any(try JSON.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
-                case .choice(let value): try Qdrant.TrackerStatus.Choice.coder.json(value)
-                case .object(let value): try Qdrant.TrackerStatus.Object.coder.json(value)
-                case .objectValue(let value): try Qdrant.TrackerStatus.ObjectValue.coder.json(value)
+                case .shardKey(let value): try Qdrant.ShardKey.coder.json(value)
+                case .any(let value): try JSON.coder.json(value)
                 case .other(let value): value
                 }
             }
@@ -52,32 +60,18 @@ extension Qdrant.TrackerStatus {
     }
 }
 
-extension Qdrant.TrackerStatus {
-    public enum Choice: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case optimizing
-        case done
+extension Qdrant.StartResharding {
+    public enum Direction: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case up
+        case down
         case other(String)
     }
 }
 
-extension Qdrant.TrackerStatus {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Object: Hashable, Sendable, JSON.Coded {
-        public var cancelled: String
-
-        public init(cancelled: String) {
-            self.cancelled = cancelled
-        }
-    }
-}
-
-extension Qdrant.TrackerStatus {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct ObjectValue: Hashable, Sendable, JSON.Coded {
-        public var error: String
-
-        public init(error: String) {
-            self.error = error
-        }
+extension Qdrant.StartResharding {
+    public enum ShardKey: Hashable, Sendable, JSON.Coded {
+        indirect case shardKey(Qdrant.ShardKey)
+        indirect case any(JSON)
+        case other(JSON)
     }
 }

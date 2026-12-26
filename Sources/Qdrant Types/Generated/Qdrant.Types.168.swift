@@ -3,22 +3,13 @@ public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RelevanceFeedbackQuery: Hashable, Sendable, JSON.Coded {
-        public var relevanceFeedback: Qdrant.RelevanceFeedbackInput
+    public struct FormulaQuery: Hashable, Sendable, JSON.Coded {
+        public var formula: Qdrant.Expression
+        public var defaults: JSON?
 
-        public init(relevanceFeedback: Qdrant.RelevanceFeedbackInput) {
-            self.relevanceFeedback = relevanceFeedback
-        }
-    }
-}
-
-extension Qdrant {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct TextQuery: Hashable, Sendable, JSON.Coded {
-        public var text: Qdrant.TextInterface
-
-        public init(text: Qdrant.TextInterface) {
-            self.text = text
+        public init(formula: Qdrant.Expression, defaults: JSON? = nil) {
+            self.formula = formula
+            self.defaults = defaults
         }
     }
 }

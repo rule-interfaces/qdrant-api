@@ -3,29 +3,29 @@ public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MoveShard: Hashable, Sendable, JSON.Coded {
-        public var shardId: UInt32
-        public var toPeerId: UInt64
-        public var fromPeerId: UInt64
-        public var method: Qdrant.MoveShard.Method?
+    public struct DenseVectorConfig: Hashable, Sendable, JSON.Coded {
+        public var size: UInt
+        public var distance: Qdrant.DenseVectorConfig.Distance
+        public var multivectorConfig: Qdrant.DenseVectorConfig.MultivectorConfig?
+        public var datatype: Qdrant.DenseVectorConfig.Datatype?
 
-        public init(shardId: UInt32, toPeerId: UInt64, fromPeerId: UInt64, method: Qdrant.MoveShard.Method? = nil) {
-            self.shardId = shardId
-            self.toPeerId = toPeerId
-            self.fromPeerId = fromPeerId
-            self.method = method
+        public init(size: UInt, distance: Qdrant.DenseVectorConfig.Distance, multivectorConfig: Qdrant.DenseVectorConfig.MultivectorConfig? = nil, datatype: Qdrant.DenseVectorConfig.Datatype? = nil) {
+            self.size = size
+            self.distance = distance
+            self.multivectorConfig = multivectorConfig
+            self.datatype = datatype
         }
     }
 }
 
-extension Qdrant.MoveShard.Method.Choice {
+extension Qdrant.DenseVectorConfig.Distance {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "stream_records": .streamRecords
-            case "snapshot": .snapshot
-            case "wal_delta": .walDelta
-            case "resharding_stream_records": .reshardingStreamRecords
+            case "Cosine": .cosine
+            case "Euclid": .euclid
+            case "Dot": .dot
+            case "Manhattan": .manhattan
             default: .other(rawValue)
             }
     }
@@ -34,28 +34,26 @@ extension Qdrant.MoveShard.Method.Choice {
 
     public var description: String {
         switch self {
-        case .streamRecords: "stream_records"
-        case .snapshot: "snapshot"
-        case .walDelta: "wal_delta"
-        case .reshardingStreamRecords: "resharding_stream_records"
+        case .cosine: "Cosine"
+        case .euclid: "Euclid"
+        case .dot: "Dot"
+        case .manhattan: "Manhattan"
         case .other(let value): value
         }
     }
 }
 
-extension Qdrant.MoveShard.Method {
+extension Qdrant.DenseVectorConfig.MultivectorConfig {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isString && [.string("stream_records"), .string("snapshot"), .string("wal_delta"), .string("resharding_stream_records")].contains(json) {
-                    return .choice(try Qdrant.MoveShard.Method.Choice.coder.parse(json: json))
-                }
+                if json.isObject && json["comparator"] == .string("max_sim") { return .multiVectorConfig(try Qdrant.MultiVectorConfig.coder.parse(json: json)) }
                 if true { return .any(try JSON.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
-                case .choice(let value): try Qdrant.MoveShard.Method.Choice.coder.json(value)
+                case .multiVectorConfig(let value): try Qdrant.MultiVectorConfig.coder.json(value)
                 case .any(let value): try JSON.coder.json(value)
                 case .other(let value): value
                 }
@@ -64,19 +62,89 @@ extension Qdrant.MoveShard.Method {
     }
 }
 
-extension Qdrant.MoveShard.Method {
+extension Qdrant.DenseVectorConfig.Datatype.Choice {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "float32": .float32
+            case "float16": .float16
+            case "uint8": .uint8
+            case "turbo4": .turbo4
+            case "turbo8": .turbo8
+            case "turbo16": .turbo16
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .float32: "float32"
+        case .float16: "float16"
+        case .uint8: "uint8"
+        case .turbo4: "turbo4"
+        case .turbo8: "turbo8"
+        case .turbo16: "turbo16"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Qdrant.DenseVectorConfig.Datatype {
+    public static var coder: Qdrant.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString && [.string("float32"), .string("float16"), .string("uint8"), .string("turbo4"), .string("turbo8"), .string("turbo16")].contains(json) {
+                    return .choice(try Qdrant.DenseVectorConfig.Datatype.Choice.coder.parse(json: json))
+                }
+                if true { return .any(try JSON.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .choice(let value): try Qdrant.DenseVectorConfig.Datatype.Choice.coder.json(value)
+                case .any(let value): try JSON.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension Qdrant.DenseVectorConfig.Datatype {
     public enum Choice: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case streamRecords
-        case snapshot
-        case walDelta
-        case reshardingStreamRecords
+        case float32
+        case float16
+        case uint8
+        case turbo4
+        case turbo8
+        case turbo16
         case other(String)
     }
 }
 
-extension Qdrant.MoveShard {
-    public enum Method: Hashable, Sendable, JSON.Coded {
-        indirect case choice(Qdrant.MoveShard.Method.Choice)
+extension Qdrant.DenseVectorConfig {
+    public enum Distance: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case cosine
+        case euclid
+        case dot
+        case manhattan
+        case other(String)
+    }
+}
+
+extension Qdrant.DenseVectorConfig {
+    public enum MultivectorConfig: Hashable, Sendable, JSON.Coded {
+        indirect case multiVectorConfig(Qdrant.MultiVectorConfig)
+        indirect case any(JSON)
+        case other(JSON)
+    }
+}
+
+extension Qdrant.DenseVectorConfig {
+    public enum Datatype: Hashable, Sendable, JSON.Coded {
+        indirect case choice(Qdrant.DenseVectorConfig.Datatype.Choice)
         indirect case any(JSON)
         case other(JSON)
     }

@@ -2,9 +2,13 @@ public import Qdrant_Types
 
 extension Qdrant.Path.Collection.Points.Search.Matrix {
     public struct Pairs: Sendable {
-        let contract: QdrantContracts.API
-        let collectionName: String
+        package let contract: QdrantContracts.API
+        package let collectionName: String
     }
+}
+
+extension Qdrant.Path.Collection.Points.Search.Matrix {
+    public var pairs: Qdrant.Path.Collection.Points.Search.Matrix.Pairs { .init(contract: contract, collectionName: collectionName) }
 }
 
 extension Qdrant.Path.Collection.Points.Search.Matrix.Pairs {

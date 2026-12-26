@@ -1,35 +1,24 @@
 public import JSON
+public import JSON_Macros
 
 extension Qdrant {
-    public enum GroupId: Hashable, Sendable, JSON.Coded {
-        indirect case text(String)
-        indirect case integer(UInt64)
-        indirect case integerValue(Int64)
-        case other(JSON)
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct RelevanceFeedbackQuery: Hashable, Sendable, JSON.Coded {
+        public var relevanceFeedback: Qdrant.RelevanceFeedbackInput
+
+        public init(relevanceFeedback: Qdrant.RelevanceFeedbackInput) {
+            self.relevanceFeedback = relevanceFeedback
+        }
     }
 }
 
-extension Qdrant.GroupId {
-    public static var coder: Qdrant.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                if json.isNumber {
-                    do throws(JSON.Error) {
-                        return .integer(try UInt64.coder.parse(json: json))
-                    } catch {}
-                }
-                if json.isNumber { return .integerValue(try Int64.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .text(let value): try String.coder.json(value)
-                case .integer(let value): try UInt64.coder.json(value)
-                case .integerValue(let value): try Int64.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
+extension Qdrant {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct TextQuery: Hashable, Sendable, JSON.Coded {
+        public var text: Qdrant.TextInterface
+
+        public init(text: Qdrant.TextInterface) {
+            self.text = text
+        }
     }
 }

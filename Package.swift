@@ -24,7 +24,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
         .package(url: "https://github.com/rule-codes/http", branch: "main"),
         .package(url: "https://github.com/rule-codes/http-router", branch: "main", traits: ["Either", "Form", "Interface", "JSON", "Multipart"]),
-        .package(url: "https://github.com/rule-codes/form", branch: "main", traits: ["IETF_RFC_3986", "Macros"]),
+        .package(url: "https://github.com/rule-codes/form", branch: "main", traits: ["IETF_RFC_3986", "Macros", "IETF_RFC_9562"]),
         .package(url: "https://github.com/rule-codes/openapi", branch: "main", traits: [.trait(name: "Command", condition: .when(traits: ["Generator"]))]),
         .package(url: "https://github.com/rule-codes/http-client", branch: "main", traits: [.trait(name: "Interface", condition: .when(traits: ["HTTPClient"]))]),
         .package(url: "https://github.com/rule-codes/json", branch: "main", traits: ["IETF_RFC_3339", "IETF_RFC_3986", "IETF_RFC_9562", "Macros"]),
@@ -50,6 +50,11 @@ let package = Package(
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "IETF RFC 9562", package: "ietf-rfc-9562"),
+                .product(name: "Byte", package: "byte"),
+                .product(name: "Form IETF RFC 4122", package: "form"),
+                .product(name: "HTTP", package: "http"),
+                .product(name: "HTTP Router", package: "http-router"),
+                .product(name: "HTTP Router Interface", package: "http-router"),
             ]
         ),
         .target(
@@ -90,8 +95,7 @@ let package = Package(
         .target(
             name: "Qdrant Test Support",
             dependencies: [
-                .target(name: "Qdrant"),
-                .product(name: "Interface Test Support", package: "interface"),
+                .target(name: "Qdrant")
             ]
         ),
         .executableTarget(

@@ -4,16 +4,16 @@ public import Qdrant_Types
 
 extension Qdrant.Path.Collection {
     public struct Snapshots: Sendable {
-        let contract: QdrantContracts.API
-        let collectionName: String
+        package let contract: QdrantContracts.API
+        package let collectionName: String
     }
 }
 
+extension Qdrant.Path.Collection {
+    public var snapshots: Qdrant.Path.Collection.Snapshots { .init(contract: contract, collectionName: collectionName) }
+}
+
 extension Qdrant.Path.Collection.Snapshots {
-    public var upload: Qdrant.Path.Collection.Snapshots.Upload { .init(contract: contract, collectionName: collectionName) }
-
-    public var recover: Qdrant.Path.Collection.Snapshots.Recover { .init(contract: contract, collectionName: collectionName) }
-
     public func get() async throws(Qdrant.Failure) -> QdrantContracts.API.Collections.Snapshots.Reply.GetCollectionName {
         try await self.contract.collections.snapshots.get(collectionName: self.collectionName)
     }

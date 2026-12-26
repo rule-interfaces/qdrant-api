@@ -3,23 +3,45 @@ public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SparseVectorConfig: Hashable, Sendable, JSON.Coded {
-        public var modifier: Qdrant.SparseVectorConfig.Modifier?
-        public var datatype: Qdrant.SparseVectorConfig.Datatype?
+    public struct UuidIndexParams: Hashable, Sendable, JSON.Coded {
+        public let type: Qdrant.UuidIndexParams.TypeValue
+        public var isTenant: Bool?
+        public var onDisk: Bool?
+        public var memory: Qdrant.UuidIndexParams.Memory?
+        public var enableHnsw: Bool?
+        public var nested: String?
 
-        public init(modifier: Qdrant.SparseVectorConfig.Modifier? = nil, datatype: Qdrant.SparseVectorConfig.Datatype? = nil) {
-            self.modifier = modifier
-            self.datatype = datatype
+        public init(isTenant: Bool? = nil, onDisk: Bool? = nil, memory: Qdrant.UuidIndexParams.Memory? = nil, enableHnsw: Bool? = nil, nested: String? = nil) {
+            self.isTenant = isTenant
+            self.onDisk = onDisk
+            self.memory = memory
+            self.enableHnsw = enableHnsw
+            self.nested = nested
+            self.type = .uuid
+        }
+
+        private init(type: Qdrant.UuidIndexParams.TypeValue, isTenant: Bool?, onDisk: Bool?, memory: Qdrant.UuidIndexParams.Memory?, enableHnsw: Bool?, nested: String?) {
+            self.type = type
+            self.isTenant = isTenant
+            self.onDisk = onDisk
+            self.memory = memory
+            self.enableHnsw = enableHnsw
+            self.nested = nested
         }
     }
 }
 
-extension Qdrant.SparseVectorConfig.Modifier.Choice {
+extension Qdrant.UuidIndexParams.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension Qdrant.UuidIndexParams.Memory.Choice {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "none": .none
-            case "idf": .idf
+            case "cold": .cold
+            case "cached": .cached
+            case "pinned": .pinned
             default: .other(rawValue)
             }
     }
@@ -28,24 +50,25 @@ extension Qdrant.SparseVectorConfig.Modifier.Choice {
 
     public var description: String {
         switch self {
-        case .none: "none"
-        case .idf: "idf"
+        case .cold: "cold"
+        case .cached: "cached"
+        case .pinned: "pinned"
         case .other(let value): value
         }
     }
 }
 
-extension Qdrant.SparseVectorConfig.Modifier {
+extension Qdrant.UuidIndexParams.Memory {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isString && [.string("none"), .string("idf")].contains(json) { return .choice(try Qdrant.SparseVectorConfig.Modifier.Choice.coder.parse(json: json)) }
+                if json.isString && [.string("cold"), .string("cached"), .string("pinned")].contains(json) { return .choice(try Qdrant.UuidIndexParams.Memory.Choice.coder.parse(json: json)) }
                 if true { return .any(try JSON.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
-                case .choice(let value): try Qdrant.SparseVectorConfig.Modifier.Choice.coder.json(value)
+                case .choice(let value): try Qdrant.UuidIndexParams.Memory.Choice.coder.json(value)
                 case .any(let value): try JSON.coder.json(value)
                 case .other(let value): value
                 }
@@ -54,87 +77,24 @@ extension Qdrant.SparseVectorConfig.Modifier {
     }
 }
 
-extension Qdrant.SparseVectorConfig.Modifier {
+extension Qdrant.UuidIndexParams.Memory {
     public enum Choice: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case none
-        case idf
+        case cold
+        case cached
+        case pinned
         case other(String)
     }
 }
 
-extension Qdrant.SparseVectorConfig.Datatype.Choice {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "float32": .float32
-            case "float16": .float16
-            case "uint8": .uint8
-            case "turbo4": .turbo4
-            case "turbo8": .turbo8
-            case "turbo16": .turbo16
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .float32: "float32"
-        case .float16: "float16"
-        case .uint8: "uint8"
-        case .turbo4: "turbo4"
-        case .turbo8: "turbo8"
-        case .turbo16: "turbo16"
-        case .other(let value): value
-        }
+extension Qdrant.UuidIndexParams {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case uuid
     }
 }
 
-extension Qdrant.SparseVectorConfig.Datatype {
-    public static var coder: Qdrant.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isString && [.string("float32"), .string("float16"), .string("uint8"), .string("turbo4"), .string("turbo8"), .string("turbo16")].contains(json) {
-                    return .choice(try Qdrant.SparseVectorConfig.Datatype.Choice.coder.parse(json: json))
-                }
-                if true { return .any(try JSON.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .choice(let value): try Qdrant.SparseVectorConfig.Datatype.Choice.coder.json(value)
-                case .any(let value): try JSON.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension Qdrant.SparseVectorConfig.Datatype {
-    public enum Choice: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case float32
-        case float16
-        case uint8
-        case turbo4
-        case turbo8
-        case turbo16
-        case other(String)
-    }
-}
-
-extension Qdrant.SparseVectorConfig {
-    public enum Modifier: Hashable, Sendable, JSON.Coded {
-        indirect case choice(Qdrant.SparseVectorConfig.Modifier.Choice)
-        indirect case any(JSON)
-        case other(JSON)
-    }
-}
-
-extension Qdrant.SparseVectorConfig {
-    public enum Datatype: Hashable, Sendable, JSON.Coded {
-        indirect case choice(Qdrant.SparseVectorConfig.Datatype.Choice)
+extension Qdrant.UuidIndexParams {
+    public enum Memory: Hashable, Sendable, JSON.Coded {
+        indirect case choice(Qdrant.UuidIndexParams.Memory.Choice)
         indirect case any(JSON)
         case other(JSON)
     }

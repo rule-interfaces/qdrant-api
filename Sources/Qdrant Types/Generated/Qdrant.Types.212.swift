@@ -3,13 +3,11 @@ public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct NestedValue: Hashable, Sendable, JSON.Coded {
+    public struct PayloadField: Hashable, Sendable, JSON.Coded {
         public var key: String
-        public var filter: Qdrant.Filter
 
-        public init(key: String, filter: Qdrant.Filter) {
+        public init(key: String) {
             self.key = key
-            self.filter = filter
         }
     }
 }

@@ -3,26 +3,37 @@ public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Prefetch: Hashable, Sendable, JSON.Coded {
-        public var prefetch: Qdrant.Prefetch.PrefetchValue?
-        public var query: Qdrant.Prefetch.Query?
+    public struct QueryRequest: Hashable, Sendable, JSON.Coded {
+        public var shardKey: Qdrant.QueryRequest.ShardKey?
+        public var prefetch: Qdrant.QueryRequest.Prefetch?
+        public var query: Qdrant.QueryRequest.Query?
         public var using: String?
-        public var filter: Qdrant.Prefetch.Filter?
-        public var params: Qdrant.Prefetch.Params?
+        public var filter: Qdrant.QueryRequest.Filter?
+        public var params: Qdrant.QueryRequest.Params?
         public var scoreThreshold: Double?
         public var limit: UInt?
-        public var lookupFrom: Qdrant.Prefetch.LookupFrom?
+        public var offset: UInt?
+        public var withVector: Qdrant.QueryRequest.WithVector?
+        public var withPayload: Qdrant.QueryRequest.WithPayload?
+        public var lookupFrom: Qdrant.QueryRequest.LookupFrom?
+        public var withPrefetchScores: Qdrant.QueryRequest.WithPrefetchScores?
 
         public init(
-            prefetch: Qdrant.Prefetch.PrefetchValue? = nil,
-            query: Qdrant.Prefetch.Query? = nil,
+            shardKey: Qdrant.QueryRequest.ShardKey? = nil,
+            prefetch: Qdrant.QueryRequest.Prefetch? = nil,
+            query: Qdrant.QueryRequest.Query? = nil,
             using: String? = nil,
-            filter: Qdrant.Prefetch.Filter? = nil,
-            params: Qdrant.Prefetch.Params? = nil,
+            filter: Qdrant.QueryRequest.Filter? = nil,
+            params: Qdrant.QueryRequest.Params? = nil,
             scoreThreshold: Double? = nil,
             limit: UInt? = nil,
-            lookupFrom: Qdrant.Prefetch.LookupFrom? = nil
+            offset: UInt? = nil,
+            withVector: Qdrant.QueryRequest.WithVector? = nil,
+            withPayload: Qdrant.QueryRequest.WithPayload? = nil,
+            lookupFrom: Qdrant.QueryRequest.LookupFrom? = nil,
+            withPrefetchScores: Qdrant.QueryRequest.WithPrefetchScores? = nil
         ) {
+            self.shardKey = shardKey
             self.prefetch = prefetch
             self.query = query
             self.using = using
@@ -30,12 +41,39 @@ extension Qdrant {
             self.params = params
             self.scoreThreshold = scoreThreshold
             self.limit = limit
+            self.offset = offset
+            self.withVector = withVector
+            self.withPayload = withPayload
             self.lookupFrom = lookupFrom
+            self.withPrefetchScores = withPrefetchScores
         }
     }
 }
 
-extension Qdrant.Prefetch.PrefetchValue {
+extension Qdrant.QueryRequest.ShardKey {
+    public static var coder: Qdrant.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if true {
+                    do throws(JSON.Error) {
+                        return .shardKeySelector(try Qdrant.ShardKeySelector.coder.parse(json: json))
+                    } catch {}
+                }
+                if true { return .any(try JSON.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .shardKeySelector(let value): try Qdrant.ShardKeySelector.coder.json(value)
+                case .any(let value): try JSON.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension Qdrant.QueryRequest.Prefetch {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
@@ -56,7 +94,7 @@ extension Qdrant.Prefetch.PrefetchValue {
     }
 }
 
-extension Qdrant.Prefetch.Query {
+extension Qdrant.QueryRequest.Query {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
@@ -79,7 +117,7 @@ extension Qdrant.Prefetch.Query {
     }
 }
 
-extension Qdrant.Prefetch.Filter {
+extension Qdrant.QueryRequest.Filter {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
@@ -98,7 +136,7 @@ extension Qdrant.Prefetch.Filter {
     }
 }
 
-extension Qdrant.Prefetch.Params {
+extension Qdrant.QueryRequest.Params {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
@@ -117,7 +155,53 @@ extension Qdrant.Prefetch.Params {
     }
 }
 
-extension Qdrant.Prefetch.LookupFrom {
+extension Qdrant.QueryRequest.WithVector {
+    public static var coder: Qdrant.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if true {
+                    do throws(JSON.Error) {
+                        return .withVector(try Qdrant.WithVector.coder.parse(json: json))
+                    } catch {}
+                }
+                if true { return .any(try JSON.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .withVector(let value): try Qdrant.WithVector.coder.json(value)
+                case .any(let value): try JSON.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension Qdrant.QueryRequest.WithPayload {
+    public static var coder: Qdrant.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if true {
+                    do throws(JSON.Error) {
+                        return .withPayloadInterface(try Qdrant.WithPayloadInterface.coder.parse(json: json))
+                    } catch {}
+                }
+                if true { return .any(try JSON.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .withPayloadInterface(let value): try Qdrant.WithPayloadInterface.coder.json(value)
+                case .any(let value): try JSON.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension Qdrant.QueryRequest.LookupFrom {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
@@ -136,8 +220,39 @@ extension Qdrant.Prefetch.LookupFrom {
     }
 }
 
-extension Qdrant.Prefetch {
-    public enum PrefetchValue: Hashable, Sendable, JSON.Coded {
+extension Qdrant.QueryRequest.WithPrefetchScores {
+    public static var coder: Qdrant.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if true {
+                    do throws(JSON.Error) {
+                        return .withPrefetchScores(try Bool.coder.parse(json: json))
+                    } catch {}
+                }
+                if true { return .any(try JSON.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .withPrefetchScores(let value): try Bool.coder.json(value)
+                case .any(let value): try JSON.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension Qdrant.QueryRequest {
+    public enum ShardKey: Hashable, Sendable, JSON.Coded {
+        indirect case shardKeySelector(Qdrant.ShardKeySelector)
+        indirect case any(JSON)
+        case other(JSON)
+    }
+}
+
+extension Qdrant.QueryRequest {
+    public enum Prefetch: Hashable, Sendable, JSON.Coded {
         indirect case prefetch(Qdrant.Prefetch)
         indirect case list([Qdrant.Prefetch])
         indirect case any(JSON)
@@ -145,7 +260,7 @@ extension Qdrant.Prefetch {
     }
 }
 
-extension Qdrant.Prefetch {
+extension Qdrant.QueryRequest {
     public enum Query: Hashable, Sendable, JSON.Coded {
         indirect case queryInterface(Qdrant.QueryInterface)
         indirect case any(JSON)
@@ -153,7 +268,7 @@ extension Qdrant.Prefetch {
     }
 }
 
-extension Qdrant.Prefetch {
+extension Qdrant.QueryRequest {
     public enum Filter: Hashable, Sendable, JSON.Coded {
         indirect case filter(Qdrant.Filter)
         indirect case any(JSON)
@@ -161,7 +276,7 @@ extension Qdrant.Prefetch {
     }
 }
 
-extension Qdrant.Prefetch {
+extension Qdrant.QueryRequest {
     public enum Params: Hashable, Sendable, JSON.Coded {
         indirect case searchParams(Qdrant.SearchParams)
         indirect case any(JSON)
@@ -169,9 +284,33 @@ extension Qdrant.Prefetch {
     }
 }
 
-extension Qdrant.Prefetch {
+extension Qdrant.QueryRequest {
+    public enum WithVector: Hashable, Sendable, JSON.Coded {
+        indirect case withVector(Qdrant.WithVector)
+        indirect case any(JSON)
+        case other(JSON)
+    }
+}
+
+extension Qdrant.QueryRequest {
+    public enum WithPayload: Hashable, Sendable, JSON.Coded {
+        indirect case withPayloadInterface(Qdrant.WithPayloadInterface)
+        indirect case any(JSON)
+        case other(JSON)
+    }
+}
+
+extension Qdrant.QueryRequest {
     public enum LookupFrom: Hashable, Sendable, JSON.Coded {
         indirect case lookupLocation(Qdrant.LookupLocation)
+        indirect case any(JSON)
+        case other(JSON)
+    }
+}
+
+extension Qdrant.QueryRequest {
+    public enum WithPrefetchScores: Hashable, Sendable, JSON.Coded {
+        indirect case withPrefetchScores(Bool)
         indirect case any(JSON)
         case other(JSON)
     }

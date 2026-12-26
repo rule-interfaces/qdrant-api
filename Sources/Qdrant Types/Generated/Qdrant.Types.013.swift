@@ -1,28 +1,27 @@
 public import JSON
+public import JSON_Macros
 
 extension Qdrant {
-    public enum PointsSelector: Hashable, Sendable, JSON.Coded {
-        indirect case pointIdsList(Qdrant.PointIdsList)
-        indirect case filterSelector(Qdrant.FilterSelector)
-        case other(JSON)
-    }
-}
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct OptimizationsResponse: Hashable, Sendable, JSON.Coded {
+        public var summary: Qdrant.OptimizationsSummary
+        public var running: [Qdrant.Optimization]
+        public var queued: [Qdrant.PendingOptimization]?
+        public var completed: [Qdrant.Optimization]?
+        public var idleSegments: [Qdrant.OptimizationSegmentInfo]?
 
-extension Qdrant.PointsSelector {
-    public static var coder: Qdrant.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && Qdrant.has(json, ["points"]) { return .pointIdsList(try Qdrant.PointIdsList.coder.parse(json: json)) }
-                if json.isObject && Qdrant.has(json, ["filter"]) { return .filterSelector(try Qdrant.FilterSelector.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .pointIdsList(let value): try Qdrant.PointIdsList.coder.json(value)
-                case .filterSelector(let value): try Qdrant.FilterSelector.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
+        public init(
+            summary: Qdrant.OptimizationsSummary,
+            running: [Qdrant.Optimization],
+            queued: [Qdrant.PendingOptimization]? = nil,
+            completed: [Qdrant.Optimization]? = nil,
+            idleSegments: [Qdrant.OptimizationSegmentInfo]? = nil
+        ) {
+            self.summary = summary
+            self.running = running
+            self.queued = queued
+            self.completed = completed
+            self.idleSegments = idleSegments
+        }
     }
 }

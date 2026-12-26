@@ -2,9 +2,13 @@ public import Qdrant_Types
 
 extension Qdrant.Path.Collection.Points.Payload {
     public struct Clear: Sendable {
-        let contract: QdrantContracts.API
-        let collectionName: String
+        package let contract: QdrantContracts.API
+        package let collectionName: String
     }
+}
+
+extension Qdrant.Path.Collection.Points.Payload {
+    public var clear: Qdrant.Path.Collection.Points.Payload.Clear { .init(contract: contract, collectionName: collectionName) }
 }
 
 extension Qdrant.Path.Collection.Points.Payload.Clear {

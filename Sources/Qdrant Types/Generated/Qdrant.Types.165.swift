@@ -3,22 +3,22 @@ public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RrfQuery: Hashable, Sendable, JSON.Coded {
-        public var rrf: Qdrant.Rrf
+    public struct ContextQuery: Hashable, Sendable, JSON.Coded {
+        public var context: Qdrant.ContextInput
 
-        public init(rrf: Qdrant.Rrf) {
-            self.rrf = rrf
+        public init(context: Qdrant.ContextInput) {
+            self.context = context
         }
     }
 }
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DbsfQuery: Hashable, Sendable, JSON.Coded {
-        public var dbsf: Qdrant.Dbsf
+    public struct OrderByQuery: Hashable, Sendable, JSON.Coded {
+        public var orderBy: Qdrant.OrderByInterface
 
-        public init(dbsf: Qdrant.Dbsf) {
-            self.dbsf = dbsf
+        public init(orderBy: Qdrant.OrderByInterface) {
+            self.orderBy = orderBy
         }
     }
 }

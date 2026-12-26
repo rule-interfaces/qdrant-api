@@ -3,33 +3,30 @@ public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct InferenceUsage: Hashable, Sendable, JSON.Coded {
-        public var models: [String: Qdrant.ModelUsage]
+    public struct QuotaStatus: Hashable, Sendable, JSON.Coded {
+        public var config: Qdrant.QuotaConfig
+        public var usage: Qdrant.QuotaUsage
+        public var peers: [String: Qdrant.PeerQuotaUsage]?
 
-        public init(models: [String: Qdrant.ModelUsage]) {
-            self.models = models
+        public init(config: Qdrant.QuotaConfig, usage: Qdrant.QuotaUsage, peers: [String: Qdrant.PeerQuotaUsage]? = nil) {
+            self.config = config
+            self.usage = usage
+            self.peers = peers
         }
     }
 }
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ShardKeyDescription: Hashable, Sendable, JSON.Coded {
-        public var key: Qdrant.ShardKey
+    public struct VersionInfo: Hashable, Sendable, JSON.Coded {
+        public var title: String
+        public var version: String
+        public var commit: String?
 
-        public init(key: Qdrant.ShardKey) {
-            self.key = key
-        }
-    }
-}
-
-extension Qdrant {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct CreateAliasOperation: Hashable, Sendable, JSON.Coded {
-        public var createAlias: Qdrant.CreateAlias
-
-        public init(createAlias: Qdrant.CreateAlias) {
-            self.createAlias = createAlias
+        public init(title: String, version: String, commit: String? = nil) {
+            self.title = title
+            self.version = version
+            self.commit = commit
         }
     }
 }

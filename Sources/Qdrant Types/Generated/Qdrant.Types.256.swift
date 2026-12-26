@@ -3,11 +3,11 @@ public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SumExpression: Hashable, Sendable, JSON.Coded {
-        public var sum: [Qdrant.Expression]
+    public struct DatetimeKeyExpression: Hashable, Sendable, JSON.Coded {
+        public var datetimeKey: String
 
-        public init(sum: [Qdrant.Expression]) {
-            self.sum = sum
+        public init(datetimeKey: String) {
+            self.datetimeKey = datetimeKey
         }
     }
 }

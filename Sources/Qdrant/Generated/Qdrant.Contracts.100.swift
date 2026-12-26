@@ -3,10 +3,14 @@ public import Qdrant_Types
 
 extension Qdrant.Path.Collection.Shard {
     public struct Snapshot: Sendable {
-        let contract: QdrantContracts.API
-        let collectionName: String
-        let shardId: Int64
+        package let contract: QdrantContracts.API
+        package let collectionName: String
+        package let shardId: Int64
     }
+}
+
+extension Qdrant.Path.Collection.Shard {
+    public var snapshot: Qdrant.Path.Collection.Shard.Snapshot { .init(contract: contract, collectionName: collectionName, shardId: shardId) }
 }
 
 extension Qdrant.Path.Collection.Shard.Snapshot {

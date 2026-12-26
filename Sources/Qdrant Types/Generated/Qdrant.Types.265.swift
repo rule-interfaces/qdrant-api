@@ -3,11 +3,11 @@ public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Log10Expression: Hashable, Sendable, JSON.Coded {
-        public var log10: Qdrant.Expression
+    public struct PowExpression: Hashable, Sendable, JSON.Coded {
+        public var pow: Qdrant.PowParams
 
-        public init(log10: Qdrant.Expression) {
-            self.log10 = log10
+        public init(pow: Qdrant.PowParams) {
+            self.pow = pow
         }
     }
 }

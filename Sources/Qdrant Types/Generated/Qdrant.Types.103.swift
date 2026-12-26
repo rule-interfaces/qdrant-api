@@ -1,24 +1,28 @@
 public import JSON
-public import JSON_Macros
 
 extension Qdrant {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct BinaryQuantization: Hashable, Sendable, JSON.Coded {
-        public var binary: Qdrant.BinaryQuantizationConfig
-
-        public init(binary: Qdrant.BinaryQuantizationConfig) {
-            self.binary = binary
-        }
+    public enum MaxOptimizationThreads: Hashable, Sendable, JSON.Coded {
+        indirect case auto(String)
+        indirect case integer(UInt)
+        case other(JSON)
     }
 }
 
-extension Qdrant {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct TurboQuantization: Hashable, Sendable, JSON.Coded {
-        public var turbo: Qdrant.TurboQuantQuantizationConfig
-
-        public init(turbo: Qdrant.TurboQuantQuantizationConfig) {
-            self.turbo = turbo
-        }
+extension Qdrant.MaxOptimizationThreads {
+    public static var coder: Qdrant.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString && [.string("auto")].contains(json) { return .auto(try String.coder.parse(json: json)) }
+                if json.isNumber { return .integer(try UInt.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .auto(let value): try String.coder.json(value)
+                case .integer(let value): try UInt.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }

@@ -72,6 +72,2391 @@
     "PUT /collections/{collection_name}/vectors/{vector_name}": "collection(_:).vector(_:).replace",
     "PUT /quotas": "quotas.replace"
   },
+  "cases": {
+    "Qdrant.API.Aliases.Reply.Get.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.API.Cluster.Peer.Reply.Delete.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.API.Cluster.Recover.Reply.Create.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.API.Cluster.Reply.Get.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.API.Cluster.Settings.SharedIndexing.Reply.Get.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.API.Cluster.Settings.SharedIndexing.Reply.Replace.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.API.Cluster.Telemetry.Reply.Get.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Aliases.Reply.Create.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Aliases.Reply.Get.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Cluster.Reply.Create.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Cluster.Reply.Get.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Exists.Reply.Get.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Index.Reply.Delete.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Index.Reply.Replace.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Index.Request.DeleteQuery.Ordering": {
+      "medium": "medium",
+      "strong": "strong",
+      "weak": "weak"
+    },
+    "Qdrant.API.Collections.Index.Request.Replace.FieldSchema": {
+      "PayloadFieldSchema": "payloadFieldSchema",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Index.Request.ReplaceQuery.Ordering": {
+      "medium": "medium",
+      "strong": "strong",
+      "weak": "weak"
+    },
+    "Qdrant.API.Collections.Optimizations.Reply.Get.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Batch.Reply.Create.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Batch.Request.CreateQuery.Ordering": {
+      "medium": "medium",
+      "strong": "strong",
+      "weak": "weak"
+    },
+    "Qdrant.API.Collections.Points.Count.Reply.Create.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Count.Request.Create.Filter": {
+      "Filter": "filter",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Count.Request.Create.ShardKey": {
+      "ShardKeySelector": "shardKeySelector",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Delete.Reply.Create.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Delete.Request.CreateQuery.Ordering": {
+      "medium": "medium",
+      "strong": "strong",
+      "weak": "weak"
+    },
+    "Qdrant.API.Collections.Points.Payload.Clear.Reply.Create.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Payload.Clear.Request.CreateQuery.Ordering": {
+      "medium": "medium",
+      "strong": "strong",
+      "weak": "weak"
+    },
+    "Qdrant.API.Collections.Points.Payload.Delete.Reply.Create.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Payload.Delete.Request.Create.Filter": {
+      "Filter": "filter",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Payload.Delete.Request.Create.ShardKey": {
+      "ShardKeySelector": "shardKeySelector",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Payload.Delete.Request.CreateQuery.Ordering": {
+      "medium": "medium",
+      "strong": "strong",
+      "weak": "weak"
+    },
+    "Qdrant.API.Collections.Points.Payload.Reply.Create.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Payload.Reply.Replace.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Payload.Request.Create.Filter": {
+      "Filter": "filter",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Payload.Request.Create.ShardKey": {
+      "ShardKeySelector": "shardKeySelector",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Payload.Request.CreateQuery.Ordering": {
+      "medium": "medium",
+      "strong": "strong",
+      "weak": "weak"
+    },
+    "Qdrant.API.Collections.Points.Payload.Request.Replace.Filter": {
+      "Filter": "filter",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Payload.Request.Replace.ShardKey": {
+      "ShardKeySelector": "shardKeySelector",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Payload.Request.ReplaceQuery.Ordering": {
+      "medium": "medium",
+      "strong": "strong",
+      "weak": "weak"
+    },
+    "Qdrant.API.Collections.Points.Query.Batch.Reply.Create.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Query.Batch.Request.Create.OnError": {
+      "BatchErrorMode": "choice",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Query.Batch.Request.Create.OnError.Choice": {
+      "fail_batch": "failBatch",
+      "fail_query": "failQuery"
+    },
+    "Qdrant.API.Collections.Points.Query.Groups.Reply.Create.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Query.Groups.Request.Create.Filter": {
+      "Filter": "filter",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Query.Groups.Request.Create.LookupFrom": {
+      "LookupLocation": "lookupLocation",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Query.Groups.Request.Create.Params": {
+      "SearchParams": "searchParams",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Query.Groups.Request.Create.Prefetch": {
+      "Prefetch": "prefetch",
+      "Prefetch[]": "list",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Query.Groups.Request.Create.Query": {
+      "QueryInterface": "queryInterface",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Query.Groups.Request.Create.ShardKey": {
+      "ShardKeySelector": "shardKeySelector",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Query.Groups.Request.Create.WithLookup": {
+      "WithLookupInterface": "withLookupInterface",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Query.Groups.Request.Create.WithPayload": {
+      "WithPayloadInterface": "withPayloadInterface",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Query.Groups.Request.Create.WithVector": {
+      "WithVector": "withVector",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Query.Reply.Create.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Query.Request.Create.Filter": {
+      "Filter": "filter",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Query.Request.Create.LookupFrom": {
+      "LookupLocation": "lookupLocation",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Query.Request.Create.Params": {
+      "SearchParams": "searchParams",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Query.Request.Create.Prefetch": {
+      "Prefetch": "prefetch",
+      "Prefetch[]": "list",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Query.Request.Create.Query": {
+      "QueryInterface": "queryInterface",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Query.Request.Create.ShardKey": {
+      "ShardKeySelector": "shardKeySelector",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Query.Request.Create.WithPayload": {
+      "WithPayloadInterface": "withPayloadInterface",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Query.Request.Create.WithPrefetchScores": {
+      "WithPrefetchScores": "withPrefetchScores",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Query.Request.Create.WithVector": {
+      "WithVector": "withVector",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Reply.Create.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Reply.Get.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Reply.Replace.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Request.Create.ShardKey": {
+      "ShardKeySelector": "shardKeySelector",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Request.Create.WithPayload": {
+      "WithPayloadInterface": "withPayloadInterface",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Request.ReplaceQuery.Ordering": {
+      "medium": "medium",
+      "strong": "strong",
+      "weak": "weak"
+    },
+    "Qdrant.API.Collections.Points.Scroll.Reply.Create.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Scroll.Request.Create.Filter": {
+      "Filter": "filter",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Scroll.Request.Create.Offset": {
+      "ExtendedPointId": "extendedPointId",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Scroll.Request.Create.OrderBy": {
+      "OrderByInterface": "orderByInterface",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Scroll.Request.Create.ShardKey": {
+      "ShardKeySelector": "shardKeySelector",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Scroll.Request.Create.WithPayload": {
+      "WithPayloadInterface": "withPayloadInterface",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Search.Matrix.Offsets.Reply.Create.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Search.Matrix.Offsets.Request.Create.Filter": {
+      "Filter": "filter",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Search.Matrix.Offsets.Request.Create.ShardKey": {
+      "ShardKeySelector": "shardKeySelector",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Search.Matrix.Pairs.Reply.Create.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Search.Matrix.Pairs.Request.Create.Filter": {
+      "Filter": "filter",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Search.Matrix.Pairs.Request.Create.ShardKey": {
+      "ShardKeySelector": "shardKeySelector",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Vectors.Delete.Reply.Create.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Vectors.Delete.Request.Create.Filter": {
+      "Filter": "filter",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Vectors.Delete.Request.Create.ShardKey": {
+      "ShardKeySelector": "shardKeySelector",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Vectors.Delete.Request.CreateQuery.Ordering": {
+      "medium": "medium",
+      "strong": "strong",
+      "weak": "weak"
+    },
+    "Qdrant.API.Collections.Points.Vectors.Reply.Replace.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Vectors.Request.Replace.ShardKey": {
+      "ShardKeySelector": "shardKeySelector",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Vectors.Request.Replace.UpdateFilter": {
+      "Filter": "filter",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Points.Vectors.Request.ReplaceQuery.Ordering": {
+      "medium": "medium",
+      "strong": "strong",
+      "weak": "weak"
+    },
+    "Qdrant.API.Collections.Reply.Delete.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Reply.Facet.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Reply.Get.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Reply.GetCollectionName.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Reply.Replace.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Reply.Update.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Request.Facet.Filter": {
+      "Filter": "filter",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Request.Facet.ShardKey": {
+      "ShardKeySelector": "shardKeySelector",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Request.Replace.HnswConfig": {
+      "HnswConfigDiff": "hnswConfigDiff",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Request.Replace.IdTracker": {
+      "IdTrackerParams": "idTrackerParams",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Request.Replace.Metadata": {
+      "Payload": "payload",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Request.Replace.OptimizersConfig": {
+      "OptimizersConfigDiff": "optimizersConfigDiff",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Request.Replace.Payload": {
+      "PayloadStorageParams": "payloadStorageParams",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Request.Replace.QuantizationConfig": {
+      "QuantizationConfig": "quantizationConfig",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Request.Replace.RescoringStrategy": {
+      "RescoringStrategy": "choice",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Request.Replace.RescoringStrategy.Choice": {
+      "auto": "auto",
+      "by_segment": "bySegment",
+      "by_shard": "byShard"
+    },
+    "Qdrant.API.Collections.Request.Replace.ShardingMethod": {
+      "ShardingMethod": "choice",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Request.Replace.ShardingMethod.Choice": {
+      "auto": "auto",
+      "custom": "custom"
+    },
+    "Qdrant.API.Collections.Request.Replace.StrictModeConfig": {
+      "StrictModeConfig": "strictModeConfig",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Request.Replace.WalConfig": {
+      "WalConfigDiff": "walConfigDiff",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Request.Update.HnswConfig": {
+      "HnswConfigDiff": "hnswConfigDiff",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Request.Update.Metadata": {
+      "Payload": "payload",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Request.Update.OptimizersConfig": {
+      "OptimizersConfigDiff": "optimizersConfigDiff",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Request.Update.Params": {
+      "CollectionParamsDiff": "collectionParamsDiff",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Request.Update.QuantizationConfig": {
+      "QuantizationConfigDiff": "quantizationConfigDiff",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Request.Update.RescoringStrategy": {
+      "RescoringStrategy": "choice",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Request.Update.RescoringStrategy.Choice": {
+      "auto": "auto",
+      "by_segment": "bySegment",
+      "by_shard": "byShard"
+    },
+    "Qdrant.API.Collections.Request.Update.SparseVectors": {
+      "SparseVectorsConfig": "sparseVectorsConfig",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Request.Update.StrictModeConfig": {
+      "StrictModeConfig": "strictModeConfig",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Request.Update.Vectors": {
+      "VectorsConfigDiff": "vectorsConfigDiff",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Shards.Delete.Reply.Create.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Shards.Reply.Get.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Shards.Reply.Replace.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Shards.Request.Replace.InitialState": {
+      "ReplicaState": "choice",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Shards.Request.Replace.InitialState.Choice": {
+      "Active": "active",
+      "ActiveRead": "activeRead",
+      "Dead": "dead",
+      "Initializing": "initializing",
+      "Listener": "listener",
+      "ManualRecovery": "manualRecovery",
+      "Partial": "partial",
+      "PartialSnapshot": "partialSnapshot",
+      "Recovery": "recovery",
+      "Resharding": "resharding",
+      "ReshardingScaleDown": "reshardingScaleDown"
+    },
+    "Qdrant.API.Collections.Shards.Snapshots.Recover.Reply.ReplaceReply": {
+      "200": "ok",
+      "202": "accepted"
+    },
+    "Qdrant.API.Collections.Shards.Snapshots.Recover.Request.Replace.Priority": {
+      "SnapshotPriority": "choice",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Shards.Snapshots.Recover.Request.Replace.Priority.Choice": {
+      "no_sync": "noSync",
+      "replica": "replica",
+      "snapshot": "snapshot"
+    },
+    "Qdrant.API.Collections.Shards.Snapshots.Reply.CreateReply": {
+      "200": "ok",
+      "202": "accepted"
+    },
+    "Qdrant.API.Collections.Shards.Snapshots.Reply.DeleteReply": {
+      "200": "ok",
+      "202": "accepted"
+    },
+    "Qdrant.API.Collections.Shards.Snapshots.Reply.GetCollectionNameShardId.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Shards.Snapshots.Upload.Reply.CreateReply": {
+      "200": "ok",
+      "202": "accepted"
+    },
+    "Qdrant.API.Collections.Shards.Snapshots.Upload.Request.CreateQuery.Priority": {
+      "no_sync": "noSync",
+      "replica": "replica",
+      "snapshot": "snapshot"
+    },
+    "Qdrant.API.Collections.Snapshots.Recover.Reply.ReplaceReply": {
+      "200": "ok",
+      "202": "accepted"
+    },
+    "Qdrant.API.Collections.Snapshots.Recover.Request.Replace.Priority": {
+      "SnapshotPriority": "choice",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Snapshots.Recover.Request.Replace.Priority.Choice": {
+      "no_sync": "noSync",
+      "replica": "replica",
+      "snapshot": "snapshot"
+    },
+    "Qdrant.API.Collections.Snapshots.Reply.CreateReply": {
+      "200": "ok",
+      "202": "accepted"
+    },
+    "Qdrant.API.Collections.Snapshots.Reply.DeleteReply": {
+      "200": "ok",
+      "202": "accepted"
+    },
+    "Qdrant.API.Collections.Snapshots.Reply.GetCollectionName.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Snapshots.Upload.Reply.CreateReply": {
+      "200": "ok",
+      "202": "accepted"
+    },
+    "Qdrant.API.Collections.Snapshots.Upload.Request.CreateQuery.Priority": {
+      "no_sync": "noSync",
+      "replica": "replica",
+      "snapshot": "snapshot"
+    },
+    "Qdrant.API.Collections.Vectors.Reply.Delete.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Vectors.Reply.Replace.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.API.Collections.Vectors.Request.DeleteQuery.Ordering": {
+      "medium": "medium",
+      "strong": "strong",
+      "weak": "weak"
+    },
+    "Qdrant.API.Collections.Vectors.Request.ReplaceQuery.Ordering": {
+      "medium": "medium",
+      "strong": "strong",
+      "weak": "weak"
+    },
+    "Qdrant.API.Issues.Reply.Delete.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.API.Quotas.Reply.Get.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.API.Quotas.Reply.Replace.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.API.Snapshots.Reply.CreateReply": {
+      "200": "ok",
+      "202": "accepted"
+    },
+    "Qdrant.API.Snapshots.Reply.DeleteReply": {
+      "200": "ok",
+      "202": "accepted"
+    },
+    "Qdrant.API.Snapshots.Reply.Get.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.API.Telemetry.Reply.Get.Usage": {
+      "Usage": "usage",
+      "any": "any"
+    },
+    "Qdrant.AliasOperations": {
+      "CreateAliasOperation": "createAliasOperation",
+      "DeleteAliasOperation": "deleteAliasOperation",
+      "RenameAliasOperation": "renameAliasOperation"
+    },
+    "Qdrant.AnyVariants": {
+      "integer[]": "integerList",
+      "string[]": "textList"
+    },
+    "Qdrant.AppBuildTelemetry.Audit": {
+      "AuditTelemetry": "auditTelemetry",
+      "any": "any"
+    },
+    "Qdrant.AppBuildTelemetry.Features": {
+      "AppFeaturesTelemetry": "appFeaturesTelemetry",
+      "any": "any"
+    },
+    "Qdrant.AppBuildTelemetry.HnswGlobalConfig": {
+      "HnswGlobalConfig": "hnswGlobalConfig",
+      "any": "any"
+    },
+    "Qdrant.AppBuildTelemetry.LowMemoryMode": {
+      "LowMemoryMode": "lowMemoryMode",
+      "any": "any"
+    },
+    "Qdrant.AppBuildTelemetry.RuntimeFeatures": {
+      "FeatureFlags": "featureFlags",
+      "any": "any"
+    },
+    "Qdrant.AppBuildTelemetry.System": {
+      "RunningEnvironmentTelemetry": "runningEnvironmentTelemetry",
+      "any": "any"
+    },
+    "Qdrant.Batch.Payloads": {
+      "Payload": "payload",
+      "any": "any"
+    },
+    "Qdrant.BatchVectorStruct": {
+      "Document[]": "documentList",
+      "Image[]": "imageList",
+      "InferenceObject[]": "inferenceObjectList",
+      "number[][]": "numberLists",
+      "number[][][]": "numberListsList",
+      "object": "object"
+    },
+    "Qdrant.BinaryQuantizationConfig.Encoding": {
+      "BinaryQuantizationEncoding": "choice",
+      "any": "any"
+    },
+    "Qdrant.BinaryQuantizationConfig.Encoding.Choice": {
+      "one_and_half_bits": "oneAndHalfBits",
+      "one_bit": "oneBit",
+      "two_bits": "twoBits"
+    },
+    "Qdrant.BinaryQuantizationConfig.Memory": {
+      "Memory": "choice",
+      "any": "any"
+    },
+    "Qdrant.BinaryQuantizationConfig.Memory.Choice": {
+      "cached": "cached",
+      "cold": "cold",
+      "pinned": "pinned"
+    },
+    "Qdrant.BinaryQuantizationConfig.QueryEncoding": {
+      "BinaryQuantizationQueryEncoding": "choice",
+      "any": "any"
+    },
+    "Qdrant.BinaryQuantizationConfig.QueryEncoding.Choice": {
+      "binary": "binary",
+      "default": "default",
+      "scalar4bits": "scalar4bits",
+      "scalar8bits": "scalar8bits"
+    },
+    "Qdrant.Bm25Config.Stemmer": {
+      "StemmingAlgorithm": "stemmingAlgorithm",
+      "any": "any"
+    },
+    "Qdrant.Bm25Config.Stopwords": {
+      "StopwordsInterface": "stopwordsInterface",
+      "any": "any"
+    },
+    "Qdrant.Bm25Config.Tokenizer": {
+      "code": "code",
+      "multilingual": "multilingual",
+      "prefix": "prefix",
+      "whitespace": "whitespace",
+      "word": "word"
+    },
+    "Qdrant.BoolIndexParams.Memory": {
+      "Memory": "choice",
+      "any": "any"
+    },
+    "Qdrant.BoolIndexParams.Memory.Choice": {
+      "cached": "cached",
+      "cold": "cold",
+      "pinned": "pinned"
+    },
+    "Qdrant.BoolIndexParams.TypeValue": {
+      "bool": "bool"
+    },
+    "Qdrant.ClusterOperations": {
+      "AbortReshardingOperation": "abortReshardingOperation",
+      "AbortTransferOperation": "abortTransferOperation",
+      "CreateShardingKeyOperation": "createShardingKeyOperation",
+      "DropReplicaOperation": "dropReplicaOperation",
+      "DropShardingKeyOperation": "dropShardingKeyOperation",
+      "MoveShardOperation": "moveShardOperation",
+      "ReplicatePointsOperation": "replicatePointsOperation",
+      "ReplicateShardOperation": "replicateShardOperation",
+      "RestartTransferOperation": "restartTransferOperation",
+      "StartReshardingOperation": "startReshardingOperation"
+    },
+    "Qdrant.ClusterStatus": {
+      "object(status=disabled)": "disabled",
+      "object(status=enabled)": "enabled"
+    },
+    "Qdrant.ClusterStatus.Disabled.Status": {
+      "disabled": "disabled"
+    },
+    "Qdrant.ClusterStatus.Enabled.Status": {
+      "enabled": "enabled"
+    },
+    "Qdrant.ClusterStatusTelemetry.Role": {
+      "StateRole": "choice",
+      "any": "any"
+    },
+    "Qdrant.ClusterStatusTelemetry.Role.Choice": {
+      "Candidate": "candidate",
+      "Follower": "follower",
+      "Leader": "leader",
+      "PreCandidate": "preCandidate"
+    },
+    "Qdrant.ClusterTelemetry.Config": {
+      "ClusterConfigTelemetry": "clusterConfigTelemetry",
+      "any": "any"
+    },
+    "Qdrant.ClusterTelemetry.Status": {
+      "ClusterStatusTelemetry": "clusterStatusTelemetry",
+      "any": "any"
+    },
+    "Qdrant.CollectionConfig.Metadata": {
+      "Payload": "payload",
+      "any": "any"
+    },
+    "Qdrant.CollectionConfig.QuantizationConfig": {
+      "QuantizationConfig": "quantizationConfig",
+      "any": "any"
+    },
+    "Qdrant.CollectionConfig.RescoringStrategy": {
+      "RescoringStrategy": "choice",
+      "any": "any"
+    },
+    "Qdrant.CollectionConfig.RescoringStrategy.Choice": {
+      "auto": "auto",
+      "by_segment": "bySegment",
+      "by_shard": "byShard"
+    },
+    "Qdrant.CollectionConfig.StrictModeConfig": {
+      "StrictModeConfigOutput": "strictModeConfigOutput",
+      "any": "any"
+    },
+    "Qdrant.CollectionConfig.WalConfig": {
+      "WalConfig": "walConfig",
+      "any": "any"
+    },
+    "Qdrant.CollectionConfigTelemetry.Metadata": {
+      "Payload": "payload",
+      "any": "any"
+    },
+    "Qdrant.CollectionConfigTelemetry.QuantizationConfig": {
+      "QuantizationConfig": "quantizationConfig",
+      "any": "any"
+    },
+    "Qdrant.CollectionConfigTelemetry.RescoringStrategy": {
+      "auto": "auto",
+      "by_segment": "bySegment",
+      "by_shard": "byShard"
+    },
+    "Qdrant.CollectionConfigTelemetry.StrictModeConfig": {
+      "StrictModeConfigOutput": "strictModeConfigOutput",
+      "any": "any"
+    },
+    "Qdrant.CollectionInfo.Status": {
+      "green": "green",
+      "grey": "grey",
+      "red": "red",
+      "yellow": "yellow"
+    },
+    "Qdrant.CollectionInfo.UpdateQueue": {
+      "UpdateQueueInfo": "updateQueueInfo",
+      "any": "any"
+    },
+    "Qdrant.CollectionParams.IdTracker": {
+      "IdTrackerParams": "idTrackerParams",
+      "any": "any"
+    },
+    "Qdrant.CollectionParams.Payload": {
+      "PayloadStorageParams": "payloadStorageParams",
+      "any": "any"
+    },
+    "Qdrant.CollectionParams.ShardingMethod": {
+      "ShardingMethod": "choice",
+      "any": "any"
+    },
+    "Qdrant.CollectionParams.ShardingMethod.Choice": {
+      "auto": "auto",
+      "custom": "custom"
+    },
+    "Qdrant.CollectionParamsDiff.IdTracker": {
+      "IdTrackerParams": "idTrackerParams",
+      "any": "any"
+    },
+    "Qdrant.CollectionParamsDiff.Payload": {
+      "PayloadStorageParams": "payloadStorageParams",
+      "any": "any"
+    },
+    "Qdrant.CollectionTelemetry.Config": {
+      "CollectionConfigTelemetry": "collectionConfigTelemetry",
+      "any": "any"
+    },
+    "Qdrant.CollectionTelemetryEnum": {
+      "CollectionTelemetry": "collectionTelemetry",
+      "CollectionsAggregatedTelemetry": "collectionsAggregatedTelemetry"
+    },
+    "Qdrant.Condition": {
+      "FieldCondition": "fieldCondition",
+      "Filter": "filter",
+      "HasIdCondition": "hasIdCondition",
+      "HasVectorCondition": "hasVectorCondition",
+      "IsEmptyCondition": "isEmptyCondition",
+      "IsNullCondition": "isNullCondition",
+      "NestedCondition": "nestedCondition",
+      "SliceCondition": "sliceCondition"
+    },
+    "Qdrant.ConsensusThreadStatus": {
+      "object(consensus_thread_status=stopped)": "stopped",
+      "object(consensus_thread_status=stopped_with_err)": "stoppedWithErr",
+      "object(consensus_thread_status=working)": "working"
+    },
+    "Qdrant.ConsensusThreadStatus.Stopped.ConsensusThreadStatus": {
+      "stopped": "stopped"
+    },
+    "Qdrant.ConsensusThreadStatus.StoppedWithErr.ConsensusThreadStatus": {
+      "stopped_with_err": "stoppedWithErr"
+    },
+    "Qdrant.ConsensusThreadStatus.Working.ConsensusThreadStatus": {
+      "working": "working"
+    },
+    "Qdrant.ContextInput": {
+      "ContextPair": "contextPair",
+      "ContextPair[]": "list",
+      "any": "any"
+    },
+    "Qdrant.CreateShardingKey.InitialState": {
+      "ReplicaState": "choice",
+      "any": "any"
+    },
+    "Qdrant.CreateShardingKey.InitialState.Choice": {
+      "Active": "active",
+      "ActiveRead": "activeRead",
+      "Dead": "dead",
+      "Initializing": "initializing",
+      "Listener": "listener",
+      "ManualRecovery": "manualRecovery",
+      "Partial": "partial",
+      "PartialSnapshot": "partialSnapshot",
+      "Recovery": "recovery",
+      "Resharding": "resharding",
+      "ReshardingScaleDown": "reshardingScaleDown"
+    },
+    "Qdrant.DatetimeIndexParams.Memory": {
+      "Memory": "choice",
+      "any": "any"
+    },
+    "Qdrant.DatetimeIndexParams.Memory.Choice": {
+      "cached": "cached",
+      "cold": "cold",
+      "pinned": "pinned"
+    },
+    "Qdrant.DatetimeIndexParams.TypeValue": {
+      "datetime": "datetime"
+    },
+    "Qdrant.DecayParamsExpression.Target": {
+      "Expression": "expression",
+      "any": "any"
+    },
+    "Qdrant.DeletePayload.Filter": {
+      "Filter": "filter",
+      "any": "any"
+    },
+    "Qdrant.DeletePayload.ShardKey": {
+      "ShardKeySelector": "shardKeySelector",
+      "any": "any"
+    },
+    "Qdrant.DeleteVectors.Filter": {
+      "Filter": "filter",
+      "any": "any"
+    },
+    "Qdrant.DeleteVectors.ShardKey": {
+      "ShardKeySelector": "shardKeySelector",
+      "any": "any"
+    },
+    "Qdrant.DenseVectorConfig.Datatype": {
+      "VectorStorageDatatype": "choice",
+      "any": "any"
+    },
+    "Qdrant.DenseVectorConfig.Datatype.Choice": {
+      "float16": "float16",
+      "float32": "float32",
+      "turbo16": "turbo16",
+      "turbo4": "turbo4",
+      "turbo8": "turbo8",
+      "uint8": "uint8"
+    },
+    "Qdrant.DenseVectorConfig.Distance": {
+      "Cosine": "cosine",
+      "Dot": "dot",
+      "Euclid": "euclid",
+      "Manhattan": "manhattan"
+    },
+    "Qdrant.DenseVectorConfig.MultivectorConfig": {
+      "MultiVectorConfig": "multiVectorConfig",
+      "any": "any"
+    },
+    "Qdrant.DisabledStemmerParams.TypeValue": {
+      "none": "none"
+    },
+    "Qdrant.DiscoverInput.Context": {
+      "ContextPair": "contextPair",
+      "ContextPair[]": "list",
+      "any": "any"
+    },
+    "Qdrant.DistributedPeerDetails.Role": {
+      "StateRole": "choice",
+      "any": "any"
+    },
+    "Qdrant.DistributedPeerDetails.Role.Choice": {
+      "Candidate": "candidate",
+      "Follower": "follower",
+      "Leader": "leader",
+      "PreCandidate": "preCandidate"
+    },
+    "Qdrant.DistributedPeerInfo.Details": {
+      "DistributedPeerDetails": "distributedPeerDetails",
+      "any": "any"
+    },
+    "Qdrant.DistributedReplicaTelemetry.History": {
+      "ShardHistory": "shardHistory",
+      "any": "any"
+    },
+    "Qdrant.DistributedReplicaTelemetry.PartialSnapshot": {
+      "PartialSnapshotTelemetry": "partialSnapshotTelemetry",
+      "any": "any"
+    },
+    "Qdrant.DistributedReplicaTelemetry.ShardCleaningStatus": {
+      "ShardCleanStatusTelemetry": "shardCleanStatusTelemetry",
+      "any": "any"
+    },
+    "Qdrant.DistributedReplicaTelemetry.State": {
+      "Active": "active",
+      "ActiveRead": "activeRead",
+      "Dead": "dead",
+      "Initializing": "initializing",
+      "Listener": "listener",
+      "ManualRecovery": "manualRecovery",
+      "Partial": "partial",
+      "PartialSnapshot": "partialSnapshot",
+      "Recovery": "recovery",
+      "Resharding": "resharding",
+      "ReshardingScaleDown": "reshardingScaleDown"
+    },
+    "Qdrant.DistributedReplicaTelemetry.Status": {
+      "ShardStatus": "choice",
+      "any": "any"
+    },
+    "Qdrant.DistributedReplicaTelemetry.Status.Choice": {
+      "green": "green",
+      "grey": "grey",
+      "red": "red",
+      "yellow": "yellow"
+    },
+    "Qdrant.DistributedShardTelemetry.Key": {
+      "ShardKey": "shardKey",
+      "any": "any"
+    },
+    "Qdrant.DistributedTelemetryData.Cluster": {
+      "DistributedClusterTelemetry": "distributedClusterTelemetry",
+      "any": "any"
+    },
+    "Qdrant.Document.Options": {
+      "DocumentOptions": "documentOptions",
+      "any": "any"
+    },
+    "Qdrant.DocumentOptions": {
+      "Bm25Config": "bm25Config",
+      "object": "object"
+    },
+    "Qdrant.Expression": {
+      "AbsExpression": "absExpression",
+      "AcoshExpression": "acoshExpression",
+      "Condition": "any",
+      "DatetimeExpression": "datetimeExpression",
+      "DatetimeKeyExpression": "datetimeKeyExpression",
+      "DivExpression": "divExpression",
+      "ExpDecayExpression": "expDecayExpression",
+      "ExpExpression": "expExpression",
+      "GaussDecayExpression": "gaussDecayExpression",
+      "GeoDistance": "geoDistance",
+      "LinDecayExpression": "linDecayExpression",
+      "LnExpression": "lnExpression",
+      "Log10Expression": "log10Expression",
+      "MaxExpression": "maxExpression",
+      "MinExpression": "minExpression",
+      "MultExpression": "multExpression",
+      "NegExpression": "negExpression",
+      "PowExpression": "powExpression",
+      "SqrtExpression": "sqrtExpression",
+      "SumExpression": "sumExpression",
+      "number": "number",
+      "string": "text"
+    },
+    "Qdrant.ExtendedPointId": {
+      "integer": "integer",
+      "string(uuid)": "text"
+    },
+    "Qdrant.ExtendedPointIdForm": {
+      "integer": "integer",
+      "string(uuid)": "text"
+    },
+    "Qdrant.FacetValue": {
+      "boolean": "flag",
+      "integer": "integer",
+      "string": "text"
+    },
+    "Qdrant.FieldCondition.GeoBoundingBox": {
+      "GeoBoundingBox": "geoBoundingBox",
+      "any": "any"
+    },
+    "Qdrant.FieldCondition.GeoPolygon": {
+      "GeoPolygon": "geoPolygon",
+      "any": "any"
+    },
+    "Qdrant.FieldCondition.GeoRadius": {
+      "GeoRadius": "geoRadius",
+      "any": "any"
+    },
+    "Qdrant.FieldCondition.Match": {
+      "Match": "match",
+      "any": "any"
+    },
+    "Qdrant.FieldCondition.Range": {
+      "RangeInterface": "rangeInterface",
+      "any": "any"
+    },
+    "Qdrant.FieldCondition.ValuesCount": {
+      "ValuesCount": "valuesCount",
+      "any": "any"
+    },
+    "Qdrant.Filter.MinShould": {
+      "MinShould": "minShould",
+      "any": "any"
+    },
+    "Qdrant.Filter.Must": {
+      "Condition": "condition",
+      "Condition[]": "list",
+      "any": "any"
+    },
+    "Qdrant.Filter.MustNot": {
+      "Condition": "condition",
+      "Condition[]": "list",
+      "any": "any"
+    },
+    "Qdrant.Filter.Should": {
+      "Condition": "condition",
+      "Condition[]": "list",
+      "any": "any"
+    },
+    "Qdrant.FilterSelector.ShardKey": {
+      "ShardKeySelector": "shardKeySelector",
+      "any": "any"
+    },
+    "Qdrant.FloatIndexParams.Memory": {
+      "Memory": "choice",
+      "any": "any"
+    },
+    "Qdrant.FloatIndexParams.Memory.Choice": {
+      "cached": "cached",
+      "cold": "cold",
+      "pinned": "pinned"
+    },
+    "Qdrant.FloatIndexParams.TypeValue": {
+      "float": "float"
+    },
+    "Qdrant.FusionQuery.Fusion": {
+      "dbsf": "dbsf",
+      "rrf": "rrf"
+    },
+    "Qdrant.GeoIndexParams.Memory": {
+      "Memory": "choice",
+      "any": "any"
+    },
+    "Qdrant.GeoIndexParams.Memory.Choice": {
+      "cached": "cached",
+      "cold": "cold",
+      "pinned": "pinned"
+    },
+    "Qdrant.GeoIndexParams.TypeValue": {
+      "geo": "geo"
+    },
+    "Qdrant.GroupId": {
+      "integer": "integer",
+      "integer 2": "integer2",
+      "string": "text"
+    },
+    "Qdrant.HnswConfig.IndexingAlgorithm": {
+      "IndexingAlgorithm": "choice",
+      "any": "any"
+    },
+    "Qdrant.HnswConfig.IndexingAlgorithm.Choice": {
+      "auto": "auto",
+      "hnsw": "hnsw"
+    },
+    "Qdrant.HnswConfig.IndexingEffort": {
+      "IndexingEffort": "choice",
+      "any": "any"
+    },
+    "Qdrant.HnswConfig.IndexingEffort.Choice": {
+      "high": "high",
+      "low": "low",
+      "medium": "medium",
+      "xhigh": "xhigh"
+    },
+    "Qdrant.HnswConfig.Memory": {
+      "Memory": "choice",
+      "any": "any"
+    },
+    "Qdrant.HnswConfig.Memory.Choice": {
+      "cached": "cached",
+      "cold": "cold",
+      "pinned": "pinned"
+    },
+    "Qdrant.HnswConfigDiff.IndexingAlgorithm": {
+      "IndexingAlgorithm": "choice",
+      "any": "any"
+    },
+    "Qdrant.HnswConfigDiff.IndexingAlgorithm.Choice": {
+      "auto": "auto",
+      "hnsw": "hnsw"
+    },
+    "Qdrant.HnswConfigDiff.IndexingEffort": {
+      "IndexingEffort": "choice",
+      "any": "any"
+    },
+    "Qdrant.HnswConfigDiff.IndexingEffort.Choice": {
+      "high": "high",
+      "low": "low",
+      "medium": "medium",
+      "xhigh": "xhigh"
+    },
+    "Qdrant.HnswConfigDiff.Memory": {
+      "Memory": "choice",
+      "any": "any"
+    },
+    "Qdrant.HnswConfigDiff.Memory.Choice": {
+      "cached": "cached",
+      "cold": "cold",
+      "pinned": "pinned"
+    },
+    "Qdrant.IdTrackerParams.Memory": {
+      "Memory": "choice",
+      "any": "any"
+    },
+    "Qdrant.IdTrackerParams.Memory.Choice": {
+      "cached": "cached",
+      "cold": "cold",
+      "pinned": "pinned"
+    },
+    "Qdrant.IdfParams": {
+      "IdfCorpusParams": "idfCorpusParams",
+      "IdfScope": "global"
+    },
+    "Qdrant.Indexes": {
+      "object(type=hnsw)": "hnsw",
+      "object(type=plain)": "plain"
+    },
+    "Qdrant.Indexes.Hnsw.TypeValue": {
+      "hnsw": "hnsw"
+    },
+    "Qdrant.Indexes.Plain.TypeValue": {
+      "plain": "plain"
+    },
+    "Qdrant.IntegerIndexParams.Memory": {
+      "Memory": "choice",
+      "any": "any"
+    },
+    "Qdrant.IntegerIndexParams.Memory.Choice": {
+      "cached": "cached",
+      "cold": "cold",
+      "pinned": "pinned"
+    },
+    "Qdrant.IntegerIndexParams.TypeValue": {
+      "integer": "integer"
+    },
+    "Qdrant.KeywordIndexParams.Memory": {
+      "Memory": "choice",
+      "any": "any"
+    },
+    "Qdrant.KeywordIndexParams.Memory.Choice": {
+      "cached": "cached",
+      "cold": "cold",
+      "pinned": "pinned"
+    },
+    "Qdrant.KeywordIndexParams.TypeValue": {
+      "keyword": "keyword"
+    },
+    "Qdrant.LocalShardInfo.ShardKey": {
+      "ShardKey": "shardKey",
+      "any": "any"
+    },
+    "Qdrant.LocalShardInfo.State": {
+      "Active": "active",
+      "ActiveRead": "activeRead",
+      "Dead": "dead",
+      "Initializing": "initializing",
+      "Listener": "listener",
+      "ManualRecovery": "manualRecovery",
+      "Partial": "partial",
+      "PartialSnapshot": "partialSnapshot",
+      "Recovery": "recovery",
+      "Resharding": "resharding",
+      "ReshardingScaleDown": "reshardingScaleDown"
+    },
+    "Qdrant.LocalShardTelemetry.History": {
+      "ShardHistory": "shardHistory",
+      "any": "any"
+    },
+    "Qdrant.LocalShardTelemetry.Optimizations": {
+      "OptimizerTelemetry": "optimizerTelemetry",
+      "any": "any"
+    },
+    "Qdrant.LocalShardTelemetry.Status": {
+      "ShardStatus": "choice",
+      "any": "any"
+    },
+    "Qdrant.LocalShardTelemetry.Status.Choice": {
+      "green": "green",
+      "grey": "grey",
+      "red": "red",
+      "yellow": "yellow"
+    },
+    "Qdrant.LocalShardTelemetry.UpdateQueue": {
+      "ShardUpdateQueueInfo": "shardUpdateQueueInfo",
+      "any": "any"
+    },
+    "Qdrant.LookupLocation.ShardKey": {
+      "ShardKeySelector": "shardKeySelector",
+      "any": "any"
+    },
+    "Qdrant.LowMemoryMode": {
+      "string(disabled)": "disabled",
+      "string(no_populate)": "noPopulate",
+      "string(no_resident)": "noResident"
+    },
+    "Qdrant.Match": {
+      "MatchAny": "matchAny",
+      "MatchExcept": "matchExcept",
+      "MatchPhrase": "matchPhrase",
+      "MatchPrefix": "matchPrefix",
+      "MatchSubstring": "matchSubstring",
+      "MatchText": "matchText",
+      "MatchTextAny": "matchTextAny",
+      "MatchValue": "matchValue"
+    },
+    "Qdrant.MaxOptimizationThreads": {
+      "MaxOptimizationThreadsSetting": "auto",
+      "integer": "integer"
+    },
+    "Qdrant.MoveShard.Method": {
+      "ShardTransferMethod": "choice",
+      "any": "any"
+    },
+    "Qdrant.MoveShard.Method.Choice": {
+      "resharding_stream_records": "reshardingStreamRecords",
+      "snapshot": "snapshot",
+      "stream_records": "streamRecords",
+      "wal_delta": "walDelta"
+    },
+    "Qdrant.MultiVectorConfig.Comparator": {
+      "max_sim": "maxSim"
+    },
+    "Qdrant.NearestQuery.Mmr": {
+      "Mmr": "mmr",
+      "any": "any"
+    },
+    "Qdrant.OptimizersConfigDiff.MaxOptimizationThreads": {
+      "MaxOptimizationThreads": "maxOptimizationThreads",
+      "any": "any"
+    },
+    "Qdrant.OptimizersStatus": {
+      "object": "object",
+      "string(ok)": "ok"
+    },
+    "Qdrant.OrderBy.Direction": {
+      "Direction": "choice",
+      "any": "any"
+    },
+    "Qdrant.OrderBy.Direction.Choice": {
+      "asc": "asc",
+      "desc": "desc"
+    },
+    "Qdrant.OrderBy.StartFrom": {
+      "StartFrom": "startFrom",
+      "any": "any"
+    },
+    "Qdrant.OrderByInterface": {
+      "OrderBy": "orderBy",
+      "string": "text"
+    },
+    "Qdrant.OrderValue": {
+      "integer": "integer",
+      "number": "number"
+    },
+    "Qdrant.PayloadFieldSchema": {
+      "PayloadSchemaParams": "any",
+      "PayloadSchemaType": "choice"
+    },
+    "Qdrant.PayloadFieldSchema.Choice": {
+      "bool": "bool",
+      "datetime": "datetime",
+      "float": "float",
+      "geo": "geo",
+      "integer": "integer",
+      "keyword": "keyword",
+      "text": "text",
+      "uuid": "uuid"
+    },
+    "Qdrant.PayloadIndexInfo.DataType": {
+      "bool": "bool",
+      "datetime": "datetime",
+      "float": "float",
+      "geo": "geo",
+      "integer": "integer",
+      "keyword": "keyword",
+      "text": "text",
+      "uuid": "uuid"
+    },
+    "Qdrant.PayloadIndexInfo.Params": {
+      "PayloadSchemaParams": "payloadSchemaParams",
+      "any": "any"
+    },
+    "Qdrant.PayloadSchemaParams": {
+      "BoolIndexParams": "boolIndexParams",
+      "DatetimeIndexParams": "datetimeIndexParams",
+      "FloatIndexParams": "floatIndexParams",
+      "GeoIndexParams": "geoIndexParams",
+      "IntegerIndexParams": "integerIndexParams",
+      "KeywordIndexParams": "keywordIndexParams",
+      "TextIndexParams": "textIndexParams",
+      "UuidIndexParams": "uuidIndexParams"
+    },
+    "Qdrant.PayloadSelector": {
+      "PayloadSelectorExclude": "payloadSelectorExclude",
+      "PayloadSelectorInclude": "payloadSelectorInclude"
+    },
+    "Qdrant.PayloadStorageParams.Memory": {
+      "Memory": "choice",
+      "any": "any"
+    },
+    "Qdrant.PayloadStorageParams.Memory.Choice": {
+      "cached": "cached",
+      "cold": "cold",
+      "pinned": "pinned"
+    },
+    "Qdrant.PayloadStorageType": {
+      "object(type=in_ram_mmap)": "inRamMmap",
+      "object(type=mmap)": "mmap"
+    },
+    "Qdrant.PayloadStorageType.InRamMmap.TypeValue": {
+      "in_ram_mmap": "inRamMmap"
+    },
+    "Qdrant.PayloadStorageType.Mmap.TypeValue": {
+      "mmap": "mmap"
+    },
+    "Qdrant.PointGroup.Lookup": {
+      "Record": "record",
+      "any": "any"
+    },
+    "Qdrant.PointIdsList.ShardKey": {
+      "ShardKeySelector": "shardKeySelector",
+      "any": "any"
+    },
+    "Qdrant.PointInsertOperations": {
+      "PointsBatch": "pointsBatch",
+      "PointsList": "pointsList"
+    },
+    "Qdrant.PointStruct.Payload": {
+      "Payload": "payload",
+      "any": "any"
+    },
+    "Qdrant.PointsBatch.ShardKey": {
+      "ShardKeySelector": "shardKeySelector",
+      "any": "any"
+    },
+    "Qdrant.PointsBatch.UpdateFilter": {
+      "Filter": "filter",
+      "any": "any"
+    },
+    "Qdrant.PointsBatch.UpdateMode": {
+      "UpdateMode": "choice",
+      "any": "any"
+    },
+    "Qdrant.PointsBatch.UpdateMode.Choice": {
+      "insert_only": "insertOnly",
+      "update_only": "updateOnly",
+      "upsert": "upsert"
+    },
+    "Qdrant.PointsList.ShardKey": {
+      "ShardKeySelector": "shardKeySelector",
+      "any": "any"
+    },
+    "Qdrant.PointsList.UpdateFilter": {
+      "Filter": "filter",
+      "any": "any"
+    },
+    "Qdrant.PointsList.UpdateMode": {
+      "UpdateMode": "choice",
+      "any": "any"
+    },
+    "Qdrant.PointsList.UpdateMode.Choice": {
+      "insert_only": "insertOnly",
+      "update_only": "updateOnly",
+      "upsert": "upsert"
+    },
+    "Qdrant.PointsSelector": {
+      "FilterSelector": "filterSelector",
+      "PointIdsList": "pointIdsList"
+    },
+    "Qdrant.Prefetch.Filter": {
+      "Filter": "filter",
+      "any": "any"
+    },
+    "Qdrant.Prefetch.LookupFrom": {
+      "LookupLocation": "lookupLocation",
+      "any": "any"
+    },
+    "Qdrant.Prefetch.Params": {
+      "SearchParams": "searchParams",
+      "any": "any"
+    },
+    "Qdrant.Prefetch.PrefetchValue": {
+      "Prefetch": "prefetch",
+      "Prefetch[]": "list",
+      "any": "any"
+    },
+    "Qdrant.Prefetch.Query": {
+      "QueryInterface": "queryInterface",
+      "any": "any"
+    },
+    "Qdrant.PrefetchResult.Prefetch": {
+      "PrefetchResult": "prefetchResult",
+      "any": "any"
+    },
+    "Qdrant.ProductQuantizationConfig.Compression": {
+      "x16": "x16",
+      "x32": "x32",
+      "x4": "x4",
+      "x64": "x64",
+      "x8": "x8"
+    },
+    "Qdrant.ProductQuantizationConfig.Memory": {
+      "Memory": "choice",
+      "any": "any"
+    },
+    "Qdrant.ProductQuantizationConfig.Memory.Choice": {
+      "cached": "cached",
+      "cold": "cold",
+      "pinned": "pinned"
+    },
+    "Qdrant.QuantizationConfig": {
+      "BinaryQuantization": "binaryQuantization",
+      "ProductQuantization": "productQuantization",
+      "ScalarQuantization": "scalarQuantization",
+      "TurboQuantization": "turboQuantization"
+    },
+    "Qdrant.QuantizationConfigDiff": {
+      "BinaryQuantization": "binaryQuantization",
+      "Disabled": "disabled",
+      "ProductQuantization": "productQuantization",
+      "ScalarQuantization": "scalarQuantization",
+      "TurboQuantization": "turboQuantization"
+    },
+    "Qdrant.Query": {
+      "ContextQuery": "contextQuery",
+      "DbsfQuery": "dbsfQuery",
+      "DiscoverQuery": "discoverQuery",
+      "FormulaQuery": "formulaQuery",
+      "FusionQuery": "fusionQuery",
+      "NearestQuery": "nearestQuery",
+      "OrderByQuery": "orderByQuery",
+      "RecommendQuery": "recommendQuery",
+      "RelevanceFeedbackQuery": "relevanceFeedbackQuery",
+      "RrfQuery": "rrfQuery",
+      "SampleQuery": "sampleQuery",
+      "TextQuery": "textQuery"
+    },
+    "Qdrant.QueryBatchError.Code": {
+      "bad_request": "badRequest",
+      "not_found": "notFound",
+      "other": "other",
+      "point_not_found": "pointNotFound"
+    },
+    "Qdrant.QueryBatchError.PointId": {
+      "ExtendedPointId": "extendedPointId",
+      "any": "any"
+    },
+    "Qdrant.QueryInterface": {
+      "Query": "query",
+      "VectorInput": "vectorInput"
+    },
+    "Qdrant.QueryRequest.Filter": {
+      "Filter": "filter",
+      "any": "any"
+    },
+    "Qdrant.QueryRequest.LookupFrom": {
+      "LookupLocation": "lookupLocation",
+      "any": "any"
+    },
+    "Qdrant.QueryRequest.Params": {
+      "SearchParams": "searchParams",
+      "any": "any"
+    },
+    "Qdrant.QueryRequest.Prefetch": {
+      "Prefetch": "prefetch",
+      "Prefetch[]": "list",
+      "any": "any"
+    },
+    "Qdrant.QueryRequest.Query": {
+      "QueryInterface": "queryInterface",
+      "any": "any"
+    },
+    "Qdrant.QueryRequest.ShardKey": {
+      "ShardKeySelector": "shardKeySelector",
+      "any": "any"
+    },
+    "Qdrant.QueryRequest.WithPayload": {
+      "WithPayloadInterface": "withPayloadInterface",
+      "any": "any"
+    },
+    "Qdrant.QueryRequest.WithPrefetchScores": {
+      "WithPrefetchScores": "withPrefetchScores",
+      "any": "any"
+    },
+    "Qdrant.QueryRequest.WithVector": {
+      "WithVector": "withVector",
+      "any": "any"
+    },
+    "Qdrant.QueryResponse.Error": {
+      "QueryBatchError": "queryBatchError",
+      "any": "any"
+    },
+    "Qdrant.RaftInfo.Role": {
+      "StateRole": "choice",
+      "any": "any"
+    },
+    "Qdrant.RaftInfo.Role.Choice": {
+      "Candidate": "candidate",
+      "Follower": "follower",
+      "Leader": "leader",
+      "PreCandidate": "preCandidate"
+    },
+    "Qdrant.RangeInterface": {
+      "DatetimeRange": "datetimeRange",
+      "Range": "range"
+    },
+    "Qdrant.ReadConsistencyForm": {
+      "ReadConsistencyType": "choice",
+      "integer": "integer"
+    },
+    "Qdrant.ReadConsistencyForm.Choice": {
+      "all": "all",
+      "majority": "majority",
+      "quorum": "quorum"
+    },
+    "Qdrant.RecommendInput.Strategy": {
+      "RecommendStrategy": "choice",
+      "any": "any"
+    },
+    "Qdrant.RecommendInput.Strategy.Choice": {
+      "average_vector": "averageVector",
+      "best_score": "bestScore",
+      "sum_scores": "sumScores"
+    },
+    "Qdrant.Record.OrderValue": {
+      "OrderValue": "orderValue",
+      "any": "any"
+    },
+    "Qdrant.Record.Payload": {
+      "Payload": "payload",
+      "any": "any"
+    },
+    "Qdrant.Record.ShardKey": {
+      "ShardKey": "shardKey",
+      "any": "any"
+    },
+    "Qdrant.Record.Vector": {
+      "VectorStructOutput": "vectorStructOutput",
+      "any": "any"
+    },
+    "Qdrant.RemoteShardInfo.ShardKey": {
+      "ShardKey": "shardKey",
+      "any": "any"
+    },
+    "Qdrant.RemoteShardInfo.State": {
+      "Active": "active",
+      "ActiveRead": "activeRead",
+      "Dead": "dead",
+      "Initializing": "initializing",
+      "Listener": "listener",
+      "ManualRecovery": "manualRecovery",
+      "Partial": "partial",
+      "PartialSnapshot": "partialSnapshot",
+      "Recovery": "recovery",
+      "Resharding": "resharding",
+      "ReshardingScaleDown": "reshardingScaleDown"
+    },
+    "Qdrant.RemoteShardTelemetry.Searches": {
+      "OperationDurationStatistics": "operationDurationStatistics",
+      "any": "any"
+    },
+    "Qdrant.RemoteShardTelemetry.Updates": {
+      "OperationDurationStatistics": "operationDurationStatistics",
+      "any": "any"
+    },
+    "Qdrant.ReplicaSetTelemetry.Key": {
+      "ShardKey": "shardKey",
+      "any": "any"
+    },
+    "Qdrant.ReplicaSetTelemetry.Local": {
+      "LocalShardTelemetry": "localShardTelemetry",
+      "any": "any"
+    },
+    "Qdrant.ReplicaSetTelemetry.PartialSnapshot": {
+      "PartialSnapshotTelemetry": "partialSnapshotTelemetry",
+      "any": "any"
+    },
+    "Qdrant.ReplicaSetTelemetry.ReplicateStates": {
+      "Active": "active",
+      "ActiveRead": "activeRead",
+      "Dead": "dead",
+      "Initializing": "initializing",
+      "Listener": "listener",
+      "ManualRecovery": "manualRecovery",
+      "Partial": "partial",
+      "PartialSnapshot": "partialSnapshot",
+      "Recovery": "recovery",
+      "Resharding": "resharding",
+      "ReshardingScaleDown": "reshardingScaleDown"
+    },
+    "Qdrant.ReplicatePoints.Filter": {
+      "Filter": "filter",
+      "any": "any"
+    },
+    "Qdrant.ReplicateShard.Method": {
+      "ShardTransferMethod": "choice",
+      "any": "any"
+    },
+    "Qdrant.ReplicateShard.Method.Choice": {
+      "resharding_stream_records": "reshardingStreamRecords",
+      "snapshot": "snapshot",
+      "stream_records": "streamRecords",
+      "wal_delta": "walDelta"
+    },
+    "Qdrant.ReshardingInfo.Direction": {
+      "down": "down",
+      "up": "up"
+    },
+    "Qdrant.ReshardingInfo.ShardKey": {
+      "ShardKey": "shardKey",
+      "any": "any"
+    },
+    "Qdrant.ReshardingTelemetry.Direction": {
+      "down": "down",
+      "up": "up"
+    },
+    "Qdrant.ReshardingTelemetry.ShardKey": {
+      "ShardKey": "shardKey",
+      "any": "any"
+    },
+    "Qdrant.ReshardingTelemetry.Stage": {
+      "migrating_points": "migratingPoints",
+      "read_hash_ring_committed": "readHashRingCommitted",
+      "write_hash_ring_committed": "writeHashRingCommitted"
+    },
+    "Qdrant.RestartTransfer.Method": {
+      "resharding_stream_records": "reshardingStreamRecords",
+      "snapshot": "snapshot",
+      "stream_records": "streamRecords",
+      "wal_delta": "walDelta"
+    },
+    "Qdrant.RunningEnvironmentTelemetry.ContainerRuntime": {
+      "docker": "docker",
+      "kubernetes": "kubernetes",
+      "none": "none",
+      "other": "other"
+    },
+    "Qdrant.RunningEnvironmentTelemetry.CpuEndian": {
+      "CpuEndian": "choice",
+      "any": "any"
+    },
+    "Qdrant.RunningEnvironmentTelemetry.CpuEndian.Choice": {
+      "big": "big",
+      "little": "little",
+      "other": "other"
+    },
+    "Qdrant.SampleQuery.Sample": {
+      "random": "random"
+    },
+    "Qdrant.ScalarQuantizationConfig.Memory": {
+      "Memory": "choice",
+      "any": "any"
+    },
+    "Qdrant.ScalarQuantizationConfig.Memory.Choice": {
+      "cached": "cached",
+      "cold": "cold",
+      "pinned": "pinned"
+    },
+    "Qdrant.ScalarQuantizationConfig.TypeValue": {
+      "int8": "int8"
+    },
+    "Qdrant.ScoredPoint.OrderValue": {
+      "OrderValue": "orderValue",
+      "any": "any"
+    },
+    "Qdrant.ScoredPoint.Payload": {
+      "Payload": "payload",
+      "any": "any"
+    },
+    "Qdrant.ScoredPoint.Prefetch": {
+      "PrefetchResult": "prefetchResult",
+      "any": "any"
+    },
+    "Qdrant.ScoredPoint.ShardKey": {
+      "ShardKey": "shardKey",
+      "any": "any"
+    },
+    "Qdrant.ScoredPoint.Vector": {
+      "VectorStructOutput": "vectorStructOutput",
+      "any": "any"
+    },
+    "Qdrant.ScrollResult.NextPageOffset": {
+      "ExtendedPointId": "extendedPointId",
+      "any": "any"
+    },
+    "Qdrant.SearchParams.Acorn": {
+      "AcornSearchParams": "acornSearchParams",
+      "any": "any"
+    },
+    "Qdrant.SearchParams.Idf": {
+      "IdfParams": "idfParams",
+      "any": "any"
+    },
+    "Qdrant.SearchParams.Quantization": {
+      "QuantizationSearchParams": "quantizationSearchParams",
+      "any": "any"
+    },
+    "Qdrant.SegmentConfig.IdTrackerMemory": {
+      "Memory": "choice",
+      "any": "any"
+    },
+    "Qdrant.SegmentConfig.IdTrackerMemory.Choice": {
+      "cached": "cached",
+      "cold": "cold",
+      "pinned": "pinned"
+    },
+    "Qdrant.SegmentInfo.PayloadStorageIoBackend": {
+      "IoBackend": "choice",
+      "any": "any"
+    },
+    "Qdrant.SegmentInfo.PayloadStorageIoBackend.Choice": {
+      "io_uring": "ioUring",
+      "mmap": "mmap"
+    },
+    "Qdrant.SegmentInfo.SegmentType": {
+      "indexed": "indexed",
+      "plain": "plain",
+      "special": "special"
+    },
+    "Qdrant.SetPayload.Filter": {
+      "Filter": "filter",
+      "any": "any"
+    },
+    "Qdrant.SetPayload.ShardKey": {
+      "ShardKeySelector": "shardKeySelector",
+      "any": "any"
+    },
+    "Qdrant.ShardCleanStatusTelemetry": {
+      "object": "progress",
+      "object 2": "failed",
+      "string(enum)": "choice"
+    },
+    "Qdrant.ShardCleanStatusTelemetry.Choice": {
+      "cancelled": "cancelled",
+      "done": "done",
+      "started": "started"
+    },
+    "Qdrant.ShardKey": {
+      "integer": "integer",
+      "string": "text"
+    },
+    "Qdrant.ShardKeySelector": {
+      "ShardKey": "any",
+      "ShardKeyWithFallback": "shardKeyWithFallback",
+      "ShardKey[]": "list"
+    },
+    "Qdrant.ShardSnapshotLocation": {
+      "string": "text",
+      "string(uri)": "uri"
+    },
+    "Qdrant.ShardTransferInfo.Method": {
+      "ShardTransferMethod": "choice",
+      "any": "any"
+    },
+    "Qdrant.ShardTransferInfo.Method.Choice": {
+      "resharding_stream_records": "reshardingStreamRecords",
+      "snapshot": "snapshot",
+      "stream_records": "streamRecords",
+      "wal_delta": "walDelta"
+    },
+    "Qdrant.SnowballParams.Language": {
+      "arabic": "arabic",
+      "armenian": "armenian",
+      "danish": "danish",
+      "dutch": "dutch",
+      "english": "english",
+      "finnish": "finnish",
+      "french": "french",
+      "german": "german",
+      "greek": "greek",
+      "hungarian": "hungarian",
+      "italian": "italian",
+      "norwegian": "norwegian",
+      "portuguese": "portuguese",
+      "romanian": "romanian",
+      "russian": "russian",
+      "spanish": "spanish",
+      "swedish": "swedish",
+      "tamil": "tamil",
+      "turkish": "turkish"
+    },
+    "Qdrant.SnowballParams.TypeValue": {
+      "snowball": "snowball"
+    },
+    "Qdrant.SparseIndexConfig.Datatype": {
+      "VectorStorageDatatype": "choice",
+      "any": "any"
+    },
+    "Qdrant.SparseIndexConfig.Datatype.Choice": {
+      "float16": "float16",
+      "float32": "float32",
+      "turbo16": "turbo16",
+      "turbo4": "turbo4",
+      "turbo8": "turbo8",
+      "uint8": "uint8"
+    },
+    "Qdrant.SparseIndexConfig.Memory": {
+      "Memory": "choice",
+      "any": "any"
+    },
+    "Qdrant.SparseIndexConfig.Memory.Choice": {
+      "cached": "cached",
+      "cold": "cold",
+      "pinned": "pinned"
+    },
+    "Qdrant.SparseIndexParams.Datatype": {
+      "Datatype": "choice",
+      "any": "any"
+    },
+    "Qdrant.SparseIndexParams.Datatype.Choice": {
+      "float16": "float16",
+      "float32": "float32",
+      "turbo16": "turbo16",
+      "turbo4": "turbo4",
+      "turbo8": "turbo8",
+      "uint8": "uint8"
+    },
+    "Qdrant.SparseIndexParams.Memory": {
+      "Memory": "choice",
+      "any": "any"
+    },
+    "Qdrant.SparseIndexParams.Memory.Choice": {
+      "cached": "cached",
+      "cold": "cold",
+      "pinned": "pinned"
+    },
+    "Qdrant.SparseIndexType": {
+      "string(ImmutableRam)": "immutableRam",
+      "string(Mmap)": "mmap",
+      "string(MutableRam)": "mutableRam"
+    },
+    "Qdrant.SparseVectorConfig.Datatype": {
+      "VectorStorageDatatype": "choice",
+      "any": "any"
+    },
+    "Qdrant.SparseVectorConfig.Datatype.Choice": {
+      "float16": "float16",
+      "float32": "float32",
+      "turbo16": "turbo16",
+      "turbo4": "turbo4",
+      "turbo8": "turbo8",
+      "uint8": "uint8"
+    },
+    "Qdrant.SparseVectorConfig.Modifier": {
+      "Modifier": "choice",
+      "any": "any"
+    },
+    "Qdrant.SparseVectorConfig.Modifier.Choice": {
+      "idf": "idf",
+      "none": "none"
+    },
+    "Qdrant.SparseVectorDataConfig.Modifier": {
+      "Modifier": "choice",
+      "any": "any"
+    },
+    "Qdrant.SparseVectorDataConfig.Modifier.Choice": {
+      "idf": "idf",
+      "none": "none"
+    },
+    "Qdrant.SparseVectorParams.Index": {
+      "SparseIndexParams": "sparseIndexParams",
+      "any": "any"
+    },
+    "Qdrant.SparseVectorParams.Modifier": {
+      "Modifier": "choice",
+      "any": "any"
+    },
+    "Qdrant.SparseVectorParams.Modifier.Choice": {
+      "idf": "idf",
+      "none": "none"
+    },
+    "Qdrant.StartFrom": {
+      "integer": "integer",
+      "number": "number",
+      "string(date-time)": "text"
+    },
+    "Qdrant.StartResharding.Direction": {
+      "down": "down",
+      "up": "up"
+    },
+    "Qdrant.StartResharding.ShardKey": {
+      "ShardKey": "shardKey",
+      "any": "any"
+    },
+    "Qdrant.StemmingAlgorithm": {
+      "DisabledStemmerParams": "disabledStemmerParams",
+      "SnowballParams": "snowballParams"
+    },
+    "Qdrant.StopwordsInterface": {
+      "Language": "choice",
+      "StopwordsSet": "stopwordsSet"
+    },
+    "Qdrant.StopwordsInterface.Choice": {
+      "arabic": "arabic",
+      "azerbaijani": "azerbaijani",
+      "basque": "basque",
+      "bengali": "bengali",
+      "catalan": "catalan",
+      "chinese": "chinese",
+      "danish": "danish",
+      "dutch": "dutch",
+      "english": "english",
+      "finnish": "finnish",
+      "french": "french",
+      "german": "german",
+      "greek": "greek",
+      "hebrew": "hebrew",
+      "hinglish": "hinglish",
+      "hungarian": "hungarian",
+      "indonesian": "indonesian",
+      "italian": "italian",
+      "japanese": "japanese",
+      "kazakh": "kazakh",
+      "nepali": "nepali",
+      "norwegian": "norwegian",
+      "portuguese": "portuguese",
+      "romanian": "romanian",
+      "russian": "russian",
+      "slovene": "slovene",
+      "spanish": "spanish",
+      "swedish": "swedish",
+      "tajik": "tajik",
+      "turkish": "turkish"
+    },
+    "Qdrant.StopwordsSet.Languages": {
+      "arabic": "arabic",
+      "azerbaijani": "azerbaijani",
+      "basque": "basque",
+      "bengali": "bengali",
+      "catalan": "catalan",
+      "chinese": "chinese",
+      "danish": "danish",
+      "dutch": "dutch",
+      "english": "english",
+      "finnish": "finnish",
+      "french": "french",
+      "german": "german",
+      "greek": "greek",
+      "hebrew": "hebrew",
+      "hinglish": "hinglish",
+      "hungarian": "hungarian",
+      "indonesian": "indonesian",
+      "italian": "italian",
+      "japanese": "japanese",
+      "kazakh": "kazakh",
+      "nepali": "nepali",
+      "norwegian": "norwegian",
+      "portuguese": "portuguese",
+      "romanian": "romanian",
+      "russian": "russian",
+      "slovene": "slovene",
+      "spanish": "spanish",
+      "swedish": "swedish",
+      "tajik": "tajik",
+      "turkish": "turkish"
+    },
+    "Qdrant.StrictModeConfig.MultivectorConfig": {
+      "StrictModeMultivectorConfig": "strictModeMultivectorConfig",
+      "any": "any"
+    },
+    "Qdrant.StrictModeConfig.SparseConfig": {
+      "StrictModeSparseConfig": "strictModeSparseConfig",
+      "any": "any"
+    },
+    "Qdrant.StrictModeConfigOutput.MultivectorConfig": {
+      "StrictModeMultivectorConfigOutput": "strictModeMultivectorConfigOutput",
+      "any": "any"
+    },
+    "Qdrant.StrictModeConfigOutput.SparseConfig": {
+      "StrictModeSparseConfigOutput": "strictModeSparseConfigOutput",
+      "any": "any"
+    },
+    "Qdrant.TelemetryData.App": {
+      "AppBuildTelemetry": "appBuildTelemetry",
+      "any": "any"
+    },
+    "Qdrant.TelemetryData.Cluster": {
+      "ClusterTelemetry": "clusterTelemetry",
+      "any": "any"
+    },
+    "Qdrant.TelemetryData.Hardware": {
+      "HardwareTelemetry": "hardwareTelemetry",
+      "any": "any"
+    },
+    "Qdrant.TelemetryData.Memory": {
+      "MemoryTelemetry": "memoryTelemetry",
+      "any": "any"
+    },
+    "Qdrant.TelemetryData.Quota": {
+      "QuotaTelemetry": "quotaTelemetry",
+      "any": "any"
+    },
+    "Qdrant.TelemetryData.Requests": {
+      "RequestsTelemetry": "requestsTelemetry",
+      "any": "any"
+    },
+    "Qdrant.TelemetryData.SearchPool": {
+      "SearchThreadPoolTelemetry": "searchThreadPoolTelemetry",
+      "any": "any"
+    },
+    "Qdrant.TextIndexParams.Memory": {
+      "Memory": "choice",
+      "any": "any"
+    },
+    "Qdrant.TextIndexParams.Memory.Choice": {
+      "cached": "cached",
+      "cold": "cold",
+      "pinned": "pinned"
+    },
+    "Qdrant.TextIndexParams.Scoring": {
+      "TextScoringInterface": "textScoringInterface",
+      "any": "any"
+    },
+    "Qdrant.TextIndexParams.Stemmer": {
+      "StemmingAlgorithm": "stemmingAlgorithm",
+      "any": "any"
+    },
+    "Qdrant.TextIndexParams.Stopwords": {
+      "StopwordsInterface": "stopwordsInterface",
+      "any": "any"
+    },
+    "Qdrant.TextIndexParams.Tokenizer": {
+      "code": "code",
+      "multilingual": "multilingual",
+      "prefix": "prefix",
+      "whitespace": "whitespace",
+      "word": "word"
+    },
+    "Qdrant.TextIndexParams.TypeValue": {
+      "text": "text"
+    },
+    "Qdrant.TextInterface": {
+      "TextQueryInput": "textQueryInput",
+      "string": "text"
+    },
+    "Qdrant.TextQueryInput.Scoring": {
+      "TextQueryScoring": "textQueryScoring",
+      "any": "any"
+    },
+    "Qdrant.TextScoringInterface": {
+      "TextScoringParams": "textScoringParams",
+      "boolean": "flag"
+    },
+    "Qdrant.TextScoringParams.TypeValue": {
+      "bm25": "bm25"
+    },
+    "Qdrant.TrackerStatus": {
+      "object": "cancelled",
+      "object 2": "error",
+      "string(enum)": "choice"
+    },
+    "Qdrant.TrackerStatus.Choice": {
+      "done": "done",
+      "optimizing": "optimizing"
+    },
+    "Qdrant.TurboQuantQuantizationConfig.Bits": {
+      "TurboQuantBitSize": "choice",
+      "any": "any"
+    },
+    "Qdrant.TurboQuantQuantizationConfig.Bits.Choice": {
+      "bits1": "bits1",
+      "bits1_5": "bits15",
+      "bits2": "bits2",
+      "bits4": "bits4",
+      "bits8": "bits8"
+    },
+    "Qdrant.TurboQuantQuantizationConfig.Memory": {
+      "Memory": "choice",
+      "any": "any"
+    },
+    "Qdrant.TurboQuantQuantizationConfig.Memory.Choice": {
+      "cached": "cached",
+      "cold": "cold",
+      "pinned": "pinned"
+    },
+    "Qdrant.UpdateOperation": {
+      "ClearPayloadOperation": "clearPayloadOperation",
+      "DeleteOperation": "deleteOperation",
+      "DeletePayloadOperation": "deletePayloadOperation",
+      "DeleteVectorsOperation": "deleteVectorsOperation",
+      "OverwritePayloadOperation": "overwritePayloadOperation",
+      "SetPayloadOperation": "setPayloadOperation",
+      "UpdateVectorsOperation": "updateVectorsOperation",
+      "UpsertOperation": "upsertOperation"
+    },
+    "Qdrant.UpdateResult.Status": {
+      "acknowledged": "acknowledged",
+      "completed": "completed",
+      "wait_timeout": "waitTimeout"
+    },
+    "Qdrant.UpdateVectors.ShardKey": {
+      "ShardKeySelector": "shardKeySelector",
+      "any": "any"
+    },
+    "Qdrant.UpdateVectors.UpdateFilter": {
+      "Filter": "filter",
+      "any": "any"
+    },
+    "Qdrant.Usage.Hardware": {
+      "HardwareUsage": "hardwareUsage",
+      "any": "any"
+    },
+    "Qdrant.Usage.Inference": {
+      "InferenceUsage": "inferenceUsage",
+      "any": "any"
+    },
+    "Qdrant.UuidIndexParams.Memory": {
+      "Memory": "choice",
+      "any": "any"
+    },
+    "Qdrant.UuidIndexParams.Memory.Choice": {
+      "cached": "cached",
+      "cold": "cold",
+      "pinned": "pinned"
+    },
+    "Qdrant.UuidIndexParams.TypeValue": {
+      "uuid": "uuid"
+    },
+    "Qdrant.ValueVariants": {
+      "boolean": "flag",
+      "integer": "integer",
+      "string": "text"
+    },
+    "Qdrant.Vector": {
+      "Document": "document",
+      "Image": "image",
+      "InferenceObject": "inferenceObject",
+      "SparseVector": "sparseVector",
+      "number[]": "numberList",
+      "number[][]": "numberLists"
+    },
+    "Qdrant.VectorDataConfig.Datatype": {
+      "VectorStorageDatatype": "choice",
+      "any": "any"
+    },
+    "Qdrant.VectorDataConfig.Datatype.Choice": {
+      "float16": "float16",
+      "float32": "float32",
+      "turbo16": "turbo16",
+      "turbo4": "turbo4",
+      "turbo8": "turbo8",
+      "uint8": "uint8"
+    },
+    "Qdrant.VectorDataConfig.Distance": {
+      "Cosine": "cosine",
+      "Dot": "dot",
+      "Euclid": "euclid",
+      "Manhattan": "manhattan"
+    },
+    "Qdrant.VectorDataConfig.MultivectorConfig": {
+      "MultiVectorConfig": "multiVectorConfig",
+      "any": "any"
+    },
+    "Qdrant.VectorDataConfig.QuantizationConfig": {
+      "QuantizationConfig": "quantizationConfig",
+      "any": "any"
+    },
+    "Qdrant.VectorDataInfo.IoBackend": {
+      "IoBackend": "choice",
+      "any": "any"
+    },
+    "Qdrant.VectorDataInfo.IoBackend.Choice": {
+      "io_uring": "ioUring",
+      "mmap": "mmap"
+    },
+    "Qdrant.VectorInput": {
+      "Document": "document",
+      "ExtendedPointId": "any",
+      "Image": "image",
+      "InferenceObject": "inferenceObject",
+      "SparseVector": "sparseVector",
+      "number[]": "numberList",
+      "number[][]": "numberLists"
+    },
+    "Qdrant.VectorNameConfig": {
+      "DenseVectorNameConfig": "denseVectorNameConfig",
+      "SparseVectorNameConfig": "sparseVectorNameConfig"
+    },
+    "Qdrant.VectorOutput": {
+      "SparseVector": "sparseVector",
+      "number[]": "numberList",
+      "number[][]": "numberLists"
+    },
+    "Qdrant.VectorParams.Datatype": {
+      "Datatype": "choice",
+      "any": "any"
+    },
+    "Qdrant.VectorParams.Datatype.Choice": {
+      "float16": "float16",
+      "float32": "float32",
+      "turbo16": "turbo16",
+      "turbo4": "turbo4",
+      "turbo8": "turbo8",
+      "uint8": "uint8"
+    },
+    "Qdrant.VectorParams.Distance": {
+      "Cosine": "cosine",
+      "Dot": "dot",
+      "Euclid": "euclid",
+      "Manhattan": "manhattan"
+    },
+    "Qdrant.VectorParams.HnswConfig": {
+      "HnswConfigDiff": "hnswConfigDiff",
+      "any": "any"
+    },
+    "Qdrant.VectorParams.Memory": {
+      "Memory": "choice",
+      "any": "any"
+    },
+    "Qdrant.VectorParams.Memory.Choice": {
+      "cached": "cached",
+      "cold": "cold",
+      "pinned": "pinned"
+    },
+    "Qdrant.VectorParams.MultivectorConfig": {
+      "MultiVectorConfig": "multiVectorConfig",
+      "any": "any"
+    },
+    "Qdrant.VectorParams.QuantizationConfig": {
+      "QuantizationConfig": "quantizationConfig",
+      "any": "any"
+    },
+    "Qdrant.VectorParamsDiff.HnswConfig": {
+      "HnswConfigDiff": "hnswConfigDiff",
+      "any": "any"
+    },
+    "Qdrant.VectorParamsDiff.Memory": {
+      "Memory": "choice",
+      "any": "any"
+    },
+    "Qdrant.VectorParamsDiff.Memory.Choice": {
+      "cached": "cached",
+      "cold": "cold",
+      "pinned": "pinned"
+    },
+    "Qdrant.VectorParamsDiff.QuantizationConfig": {
+      "QuantizationConfigDiff": "quantizationConfigDiff",
+      "any": "any"
+    },
+    "Qdrant.VectorStorageType": {
+      "string(ChunkedMmap)": "chunkedMmap",
+      "string(GraphInline)": "graphInline",
+      "string(InRamChunkedMmap)": "inRamChunkedMmap",
+      "string(InRamMmap)": "inRamMmap",
+      "string(Memory)": "memory",
+      "string(Mmap)": "mmap"
+    },
+    "Qdrant.VectorStruct": {
+      "Document": "document",
+      "Image": "image",
+      "InferenceObject": "inferenceObject",
+      "number[]": "numberList",
+      "number[][]": "numberLists",
+      "object": "object"
+    },
+    "Qdrant.VectorStructOutput": {
+      "number[]": "numberList",
+      "number[][]": "numberLists",
+      "object": "object"
+    },
+    "Qdrant.VectorsConfig": {
+      "VectorParams": "vectorParams",
+      "object": "object"
+    },
+    "Qdrant.WithLookup.WithPayload": {
+      "WithPayloadInterface": "withPayloadInterface",
+      "any": "any"
+    },
+    "Qdrant.WithLookup.WithVectors": {
+      "WithVector": "withVector",
+      "any": "any"
+    },
+    "Qdrant.WithLookupInterface": {
+      "WithLookup": "withLookup",
+      "string": "text"
+    },
+    "Qdrant.WithPayloadInterface": {
+      "PayloadSelector": "any",
+      "boolean": "flag",
+      "string[]": "list"
+    },
+    "Qdrant.WithVector": {
+      "boolean": "flag",
+      "string[]": "list"
+    }
+  },
   "nested": [
     "Qdrant.API.Aliases.Reply.Get",
     "Qdrant.API.Aliases.Reply.Get.Usage",
@@ -128,8 +2513,6 @@
     "Qdrant.API.Collections.Points.Count.Request.Create.Filter",
     "Qdrant.API.Collections.Points.Count.Request.Create.ShardKey",
     "Qdrant.API.Collections.Points.Count.Request.CreateQuery",
-    "Qdrant.API.Collections.Points.Count.Request.CreateQuery.Consistency",
-    "Qdrant.API.Collections.Points.Count.Request.CreateQuery.Consistency.Choice",
     "Qdrant.API.Collections.Points.Delete.Reply.Create",
     "Qdrant.API.Collections.Points.Delete.Reply.Create.Usage",
     "Qdrant.API.Collections.Points.Delete.Request.CreateQuery",
@@ -165,8 +2548,6 @@
     "Qdrant.API.Collections.Points.Query.Batch.Request.Create.OnError",
     "Qdrant.API.Collections.Points.Query.Batch.Request.Create.OnError.Choice",
     "Qdrant.API.Collections.Points.Query.Batch.Request.CreateQuery",
-    "Qdrant.API.Collections.Points.Query.Batch.Request.CreateQuery.Consistency",
-    "Qdrant.API.Collections.Points.Query.Batch.Request.CreateQuery.Consistency.Choice",
     "Qdrant.API.Collections.Points.Query.Groups.Reply.Create",
     "Qdrant.API.Collections.Points.Query.Groups.Reply.Create.Usage",
     "Qdrant.API.Collections.Points.Query.Groups.Request.Create",
@@ -180,8 +2561,6 @@
     "Qdrant.API.Collections.Points.Query.Groups.Request.Create.WithPayload",
     "Qdrant.API.Collections.Points.Query.Groups.Request.Create.WithVector",
     "Qdrant.API.Collections.Points.Query.Groups.Request.CreateQuery",
-    "Qdrant.API.Collections.Points.Query.Groups.Request.CreateQuery.Consistency",
-    "Qdrant.API.Collections.Points.Query.Groups.Request.CreateQuery.Consistency.Choice",
     "Qdrant.API.Collections.Points.Query.Reply.Create",
     "Qdrant.API.Collections.Points.Query.Reply.Create.Usage",
     "Qdrant.API.Collections.Points.Query.Request.Create",
@@ -195,8 +2574,6 @@
     "Qdrant.API.Collections.Points.Query.Request.Create.WithPrefetchScores",
     "Qdrant.API.Collections.Points.Query.Request.Create.WithVector",
     "Qdrant.API.Collections.Points.Query.Request.CreateQuery",
-    "Qdrant.API.Collections.Points.Query.Request.CreateQuery.Consistency",
-    "Qdrant.API.Collections.Points.Query.Request.CreateQuery.Consistency.Choice",
     "Qdrant.API.Collections.Points.Reply.Create",
     "Qdrant.API.Collections.Points.Reply.Create.Usage",
     "Qdrant.API.Collections.Points.Reply.Get",
@@ -207,11 +2584,7 @@
     "Qdrant.API.Collections.Points.Request.Create.ShardKey",
     "Qdrant.API.Collections.Points.Request.Create.WithPayload",
     "Qdrant.API.Collections.Points.Request.CreateQuery",
-    "Qdrant.API.Collections.Points.Request.CreateQuery.Consistency",
-    "Qdrant.API.Collections.Points.Request.CreateQuery.Consistency.Choice",
     "Qdrant.API.Collections.Points.Request.GetQuery",
-    "Qdrant.API.Collections.Points.Request.GetQuery.Consistency",
-    "Qdrant.API.Collections.Points.Request.GetQuery.Consistency.Choice",
     "Qdrant.API.Collections.Points.Request.ReplaceQuery",
     "Qdrant.API.Collections.Points.Request.ReplaceQuery.Ordering",
     "Qdrant.API.Collections.Points.Scroll.Reply.Create",
@@ -223,24 +2596,18 @@
     "Qdrant.API.Collections.Points.Scroll.Request.Create.ShardKey",
     "Qdrant.API.Collections.Points.Scroll.Request.Create.WithPayload",
     "Qdrant.API.Collections.Points.Scroll.Request.CreateQuery",
-    "Qdrant.API.Collections.Points.Scroll.Request.CreateQuery.Consistency",
-    "Qdrant.API.Collections.Points.Scroll.Request.CreateQuery.Consistency.Choice",
     "Qdrant.API.Collections.Points.Search.Matrix.Offsets.Reply.Create",
     "Qdrant.API.Collections.Points.Search.Matrix.Offsets.Reply.Create.Usage",
     "Qdrant.API.Collections.Points.Search.Matrix.Offsets.Request.Create",
     "Qdrant.API.Collections.Points.Search.Matrix.Offsets.Request.Create.Filter",
     "Qdrant.API.Collections.Points.Search.Matrix.Offsets.Request.Create.ShardKey",
     "Qdrant.API.Collections.Points.Search.Matrix.Offsets.Request.CreateQuery",
-    "Qdrant.API.Collections.Points.Search.Matrix.Offsets.Request.CreateQuery.Consistency",
-    "Qdrant.API.Collections.Points.Search.Matrix.Offsets.Request.CreateQuery.Consistency.Choice",
     "Qdrant.API.Collections.Points.Search.Matrix.Pairs.Reply.Create",
     "Qdrant.API.Collections.Points.Search.Matrix.Pairs.Reply.Create.Usage",
     "Qdrant.API.Collections.Points.Search.Matrix.Pairs.Request.Create",
     "Qdrant.API.Collections.Points.Search.Matrix.Pairs.Request.Create.Filter",
     "Qdrant.API.Collections.Points.Search.Matrix.Pairs.Request.Create.ShardKey",
     "Qdrant.API.Collections.Points.Search.Matrix.Pairs.Request.CreateQuery",
-    "Qdrant.API.Collections.Points.Search.Matrix.Pairs.Request.CreateQuery.Consistency",
-    "Qdrant.API.Collections.Points.Search.Matrix.Pairs.Request.CreateQuery.Consistency.Choice",
     "Qdrant.API.Collections.Points.Vectors.Delete.Reply.Create",
     "Qdrant.API.Collections.Points.Vectors.Delete.Reply.Create.Usage",
     "Qdrant.API.Collections.Points.Vectors.Delete.Request.Create",
@@ -272,8 +2639,6 @@
     "Qdrant.API.Collections.Request.Facet.Filter",
     "Qdrant.API.Collections.Request.Facet.ShardKey",
     "Qdrant.API.Collections.Request.FacetQuery",
-    "Qdrant.API.Collections.Request.FacetQuery.Consistency",
-    "Qdrant.API.Collections.Request.FacetQuery.Consistency.Choice",
     "Qdrant.API.Collections.Request.Replace",
     "Qdrant.API.Collections.Request.Replace.HnswConfig",
     "Qdrant.API.Collections.Request.Replace.IdTracker",
@@ -409,10 +2774,10 @@
     "Qdrant.BoolIndexParams.Memory",
     "Qdrant.BoolIndexParams.Memory.Choice",
     "Qdrant.BoolIndexParams.TypeValue",
-    "Qdrant.ClusterStatus.Object",
-    "Qdrant.ClusterStatus.Object.Status",
-    "Qdrant.ClusterStatus.ObjectValue",
-    "Qdrant.ClusterStatus.ObjectValue.Status",
+    "Qdrant.ClusterStatus.Disabled",
+    "Qdrant.ClusterStatus.Disabled.Status",
+    "Qdrant.ClusterStatus.Enabled",
+    "Qdrant.ClusterStatus.Enabled.Status",
     "Qdrant.ClusterStatusTelemetry.Role",
     "Qdrant.ClusterStatusTelemetry.Role.Choice",
     "Qdrant.ClusterTelemetry.Config",
@@ -436,12 +2801,12 @@
     "Qdrant.CollectionParamsDiff.IdTracker",
     "Qdrant.CollectionParamsDiff.Payload",
     "Qdrant.CollectionTelemetry.Config",
-    "Qdrant.ConsensusThreadStatus.Object",
-    "Qdrant.ConsensusThreadStatus.Object.ConsensusThreadStatus",
-    "Qdrant.ConsensusThreadStatus.ObjectValue",
-    "Qdrant.ConsensusThreadStatus.ObjectValue.ConsensusThreadStatus",
-    "Qdrant.ConsensusThreadStatus.ObjectValueValue",
-    "Qdrant.ConsensusThreadStatus.ObjectValueValue.ConsensusThreadStatus",
+    "Qdrant.ConsensusThreadStatus.Stopped",
+    "Qdrant.ConsensusThreadStatus.Stopped.ConsensusThreadStatus",
+    "Qdrant.ConsensusThreadStatus.StoppedWithErr",
+    "Qdrant.ConsensusThreadStatus.StoppedWithErr.ConsensusThreadStatus",
+    "Qdrant.ConsensusThreadStatus.Working",
+    "Qdrant.ConsensusThreadStatus.Working.ConsensusThreadStatus",
     "Qdrant.CreateShardingKey.InitialState",
     "Qdrant.CreateShardingKey.InitialState.Choice",
     "Qdrant.DatetimeIndexParams.Memory",
@@ -502,10 +2867,10 @@
     "Qdrant.HnswConfigDiff.Memory.Choice",
     "Qdrant.IdTrackerParams.Memory",
     "Qdrant.IdTrackerParams.Memory.Choice",
-    "Qdrant.Indexes.Object",
-    "Qdrant.Indexes.Object.TypeValue",
-    "Qdrant.Indexes.ObjectValue",
-    "Qdrant.Indexes.ObjectValue.TypeValue",
+    "Qdrant.Indexes.Hnsw",
+    "Qdrant.Indexes.Hnsw.TypeValue",
+    "Qdrant.Indexes.Plain",
+    "Qdrant.Indexes.Plain.TypeValue",
     "Qdrant.IntegerIndexParams.Memory",
     "Qdrant.IntegerIndexParams.Memory.Choice",
     "Qdrant.IntegerIndexParams.TypeValue",
@@ -534,10 +2899,10 @@
     "Qdrant.PayloadIndexInfo.Params",
     "Qdrant.PayloadStorageParams.Memory",
     "Qdrant.PayloadStorageParams.Memory.Choice",
-    "Qdrant.PayloadStorageType.Object",
-    "Qdrant.PayloadStorageType.Object.TypeValue",
-    "Qdrant.PayloadStorageType.ObjectValue",
-    "Qdrant.PayloadStorageType.ObjectValue.TypeValue",
+    "Qdrant.PayloadStorageType.InRamMmap",
+    "Qdrant.PayloadStorageType.InRamMmap.TypeValue",
+    "Qdrant.PayloadStorageType.Mmap",
+    "Qdrant.PayloadStorageType.Mmap.TypeValue",
     "Qdrant.PointGroup.Lookup",
     "Qdrant.PointIdsList.ShardKey",
     "Qdrant.PointStruct.Payload",
@@ -569,9 +2934,10 @@
     "Qdrant.QueryRequest.WithPayload",
     "Qdrant.QueryRequest.WithPrefetchScores",
     "Qdrant.QueryRequest.WithVector",
-    "Qdrant.QueryResponse.ErrorValue",
+    "Qdrant.QueryResponse.Error",
     "Qdrant.RaftInfo.Role",
     "Qdrant.RaftInfo.Role.Choice",
+    "Qdrant.ReadConsistencyForm.Choice",
     "Qdrant.RecommendInput.Strategy",
     "Qdrant.RecommendInput.Strategy.Choice",
     "Qdrant.Record.OrderValue",
@@ -619,8 +2985,8 @@
     "Qdrant.SetPayload.Filter",
     "Qdrant.SetPayload.ShardKey",
     "Qdrant.ShardCleanStatusTelemetry.Choice",
-    "Qdrant.ShardCleanStatusTelemetry.Object",
-    "Qdrant.ShardCleanStatusTelemetry.ObjectValue",
+    "Qdrant.ShardCleanStatusTelemetry.Failed",
+    "Qdrant.ShardCleanStatusTelemetry.Progress",
     "Qdrant.ShardTransferInfo.Method",
     "Qdrant.ShardTransferInfo.Method.Choice",
     "Qdrant.SnowballParams.Language",
@@ -666,9 +3032,9 @@
     "Qdrant.TextIndexParams.TypeValue",
     "Qdrant.TextQueryInput.Scoring",
     "Qdrant.TextScoringParams.TypeValue",
+    "Qdrant.TrackerStatus.Cancelled",
     "Qdrant.TrackerStatus.Choice",
-    "Qdrant.TrackerStatus.Object",
-    "Qdrant.TrackerStatus.ObjectValue",
+    "Qdrant.TrackerStatus.Error",
     "Qdrant.TurboQuantQuantizationConfig.Bits",
     "Qdrant.TurboQuantQuantizationConfig.Bits.Choice",
     "Qdrant.TurboQuantQuantizationConfig.Memory",
@@ -867,6 +3233,7 @@
     "ExpExpression": "ExpExpression",
     "Expression": "Expression",
     "ExtendedPointId": "ExtendedPointId",
+    "ExtendedPointId (Form)": "ExtendedPointIdForm",
     "FacetResponse": "FacetResponse",
     "FacetValue": "FacetValue",
     "FacetValueHit": "FacetValueHit",
@@ -941,7 +3308,7 @@
     "NaiveFeedbackStrategyParams": "NaiveFeedbackStrategyParams",
     "NearestQuery": "NearestQuery",
     "NegExpression": "NegExpression",
-    "Nested": "NestedValue",
+    "Nested": "Nested",
     "NestedCondition": "NestedCondition",
     "OperationDurationStatistics": "OperationDurationStatistics",
     "Optimization": "Optimization",
@@ -1004,6 +3371,7 @@
     "RaftInfo": "RaftInfo",
     "Range": "Range",
     "RangeInterface": "RangeInterface",
+    "ReadConsistency (Form)": "ReadConsistencyForm",
     "RecommendInput": "RecommendInput",
     "RecommendQuery": "RecommendQuery",
     "Record": "Record",

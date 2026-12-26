@@ -3,13 +3,11 @@ public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FeedbackItem: Hashable, Sendable, JSON.Coded {
-        public var example: Qdrant.VectorInput
-        public var score: Double
+    public struct ExpDecayExpression: Hashable, Sendable, JSON.Coded {
+        public var expDecay: Qdrant.DecayParamsExpression
 
-        public init(example: Qdrant.VectorInput, score: Double) {
-            self.example = example
-            self.score = score
+        public init(expDecay: Qdrant.DecayParamsExpression) {
+            self.expDecay = expDecay
         }
     }
 }

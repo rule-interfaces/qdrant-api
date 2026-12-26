@@ -3,27 +3,33 @@ public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BinaryQuantizationConfig: Hashable, Sendable, JSON.Coded {
+    public struct ScalarQuantizationConfig: Hashable, Sendable, JSON.Coded {
+        public let type: Qdrant.ScalarQuantizationConfig.TypeValue
+        public var quantile: Double?
         public var alwaysRam: Bool?
-        public var memory: Qdrant.BinaryQuantizationConfig.Memory?
-        public var encoding: Qdrant.BinaryQuantizationConfig.Encoding?
-        public var queryEncoding: Qdrant.BinaryQuantizationConfig.QueryEncoding?
+        public var memory: Qdrant.ScalarQuantizationConfig.Memory?
 
-        public init(
-            alwaysRam: Bool? = nil,
-            memory: Qdrant.BinaryQuantizationConfig.Memory? = nil,
-            encoding: Qdrant.BinaryQuantizationConfig.Encoding? = nil,
-            queryEncoding: Qdrant.BinaryQuantizationConfig.QueryEncoding? = nil
-        ) {
+        public init(quantile: Double? = nil, alwaysRam: Bool? = nil, memory: Qdrant.ScalarQuantizationConfig.Memory? = nil) {
+            self.quantile = quantile
             self.alwaysRam = alwaysRam
             self.memory = memory
-            self.encoding = encoding
-            self.queryEncoding = queryEncoding
+            self.type = .int8
+        }
+
+        private init(type: Qdrant.ScalarQuantizationConfig.TypeValue, quantile: Double?, alwaysRam: Bool?, memory: Qdrant.ScalarQuantizationConfig.Memory?) {
+            self.type = type
+            self.quantile = quantile
+            self.alwaysRam = alwaysRam
+            self.memory = memory
         }
     }
 }
 
-extension Qdrant.BinaryQuantizationConfig.Memory.Choice {
+extension Qdrant.ScalarQuantizationConfig.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension Qdrant.ScalarQuantizationConfig.Memory.Choice {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -46,19 +52,19 @@ extension Qdrant.BinaryQuantizationConfig.Memory.Choice {
     }
 }
 
-extension Qdrant.BinaryQuantizationConfig.Memory {
+extension Qdrant.ScalarQuantizationConfig.Memory {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
                 if json.isString && [.string("cold"), .string("cached"), .string("pinned")].contains(json) {
-                    return .choice(try Qdrant.BinaryQuantizationConfig.Memory.Choice.coder.parse(json: json))
+                    return .choice(try Qdrant.ScalarQuantizationConfig.Memory.Choice.coder.parse(json: json))
                 }
                 if true { return .any(try JSON.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
-                case .choice(let value): try Qdrant.BinaryQuantizationConfig.Memory.Choice.coder.json(value)
+                case .choice(let value): try Qdrant.ScalarQuantizationConfig.Memory.Choice.coder.json(value)
                 case .any(let value): try JSON.coder.json(value)
                 case .other(let value): value
                 }
@@ -67,7 +73,7 @@ extension Qdrant.BinaryQuantizationConfig.Memory {
     }
 }
 
-extension Qdrant.BinaryQuantizationConfig.Memory {
+extension Qdrant.ScalarQuantizationConfig.Memory {
     public enum Choice: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case cold
         case cached
@@ -76,134 +82,15 @@ extension Qdrant.BinaryQuantizationConfig.Memory {
     }
 }
 
-extension Qdrant.BinaryQuantizationConfig.Encoding.Choice {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "one_bit": .oneBit
-            case "two_bits": .twoBits
-            case "one_and_half_bits": .oneAndHalfBits
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .oneBit: "one_bit"
-        case .twoBits: "two_bits"
-        case .oneAndHalfBits: "one_and_half_bits"
-        case .other(let value): value
-        }
+extension Qdrant.ScalarQuantizationConfig {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case int8
     }
 }
 
-extension Qdrant.BinaryQuantizationConfig.Encoding {
-    public static var coder: Qdrant.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isString && [.string("one_bit"), .string("two_bits"), .string("one_and_half_bits")].contains(json) {
-                    return .choice(try Qdrant.BinaryQuantizationConfig.Encoding.Choice.coder.parse(json: json))
-                }
-                if true { return .any(try JSON.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .choice(let value): try Qdrant.BinaryQuantizationConfig.Encoding.Choice.coder.json(value)
-                case .any(let value): try JSON.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension Qdrant.BinaryQuantizationConfig.Encoding {
-    public enum Choice: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case oneBit
-        case twoBits
-        case oneAndHalfBits
-        case other(String)
-    }
-}
-
-extension Qdrant.BinaryQuantizationConfig.QueryEncoding.Choice {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "default": .`default`
-            case "binary": .binary
-            case "scalar4bits": .scalar4bits
-            case "scalar8bits": .scalar8bits
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .`default`: "default"
-        case .binary: "binary"
-        case .scalar4bits: "scalar4bits"
-        case .scalar8bits: "scalar8bits"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Qdrant.BinaryQuantizationConfig.QueryEncoding {
-    public static var coder: Qdrant.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isString && [.string("default"), .string("binary"), .string("scalar4bits"), .string("scalar8bits")].contains(json) {
-                    return .choice(try Qdrant.BinaryQuantizationConfig.QueryEncoding.Choice.coder.parse(json: json))
-                }
-                if true { return .any(try JSON.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .choice(let value): try Qdrant.BinaryQuantizationConfig.QueryEncoding.Choice.coder.json(value)
-                case .any(let value): try JSON.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension Qdrant.BinaryQuantizationConfig.QueryEncoding {
-    public enum Choice: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case `default`
-        case binary
-        case scalar4bits
-        case scalar8bits
-        case other(String)
-    }
-}
-
-extension Qdrant.BinaryQuantizationConfig {
+extension Qdrant.ScalarQuantizationConfig {
     public enum Memory: Hashable, Sendable, JSON.Coded {
-        indirect case choice(Qdrant.BinaryQuantizationConfig.Memory.Choice)
-        indirect case any(JSON)
-        case other(JSON)
-    }
-}
-
-extension Qdrant.BinaryQuantizationConfig {
-    public enum Encoding: Hashable, Sendable, JSON.Coded {
-        indirect case choice(Qdrant.BinaryQuantizationConfig.Encoding.Choice)
-        indirect case any(JSON)
-        case other(JSON)
-    }
-}
-
-extension Qdrant.BinaryQuantizationConfig {
-    public enum QueryEncoding: Hashable, Sendable, JSON.Coded {
-        indirect case choice(Qdrant.BinaryQuantizationConfig.QueryEncoding.Choice)
+        indirect case choice(Qdrant.ScalarQuantizationConfig.Memory.Choice)
         indirect case any(JSON)
         case other(JSON)
     }

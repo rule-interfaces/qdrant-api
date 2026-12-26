@@ -3,20 +3,47 @@ public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TurboQuantQuantizationConfig: Hashable, Sendable, JSON.Coded {
+    public struct ProductQuantizationConfig: Hashable, Sendable, JSON.Coded {
+        public var compression: Qdrant.ProductQuantizationConfig.Compression
         public var alwaysRam: Bool?
-        public var memory: Qdrant.TurboQuantQuantizationConfig.Memory?
-        public var bits: Qdrant.TurboQuantQuantizationConfig.Bits?
+        public var memory: Qdrant.ProductQuantizationConfig.Memory?
 
-        public init(alwaysRam: Bool? = nil, memory: Qdrant.TurboQuantQuantizationConfig.Memory? = nil, bits: Qdrant.TurboQuantQuantizationConfig.Bits? = nil) {
+        public init(compression: Qdrant.ProductQuantizationConfig.Compression, alwaysRam: Bool? = nil, memory: Qdrant.ProductQuantizationConfig.Memory? = nil) {
+            self.compression = compression
             self.alwaysRam = alwaysRam
             self.memory = memory
-            self.bits = bits
         }
     }
 }
 
-extension Qdrant.TurboQuantQuantizationConfig.Memory.Choice {
+extension Qdrant.ProductQuantizationConfig.Compression {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "x4": .x4
+            case "x8": .x8
+            case "x16": .x16
+            case "x32": .x32
+            case "x64": .x64
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .x4: "x4"
+        case .x8: "x8"
+        case .x16: "x16"
+        case .x32: "x32"
+        case .x64: "x64"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Qdrant.ProductQuantizationConfig.Memory.Choice {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -39,19 +66,19 @@ extension Qdrant.TurboQuantQuantizationConfig.Memory.Choice {
     }
 }
 
-extension Qdrant.TurboQuantQuantizationConfig.Memory {
+extension Qdrant.ProductQuantizationConfig.Memory {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
                 if json.isString && [.string("cold"), .string("cached"), .string("pinned")].contains(json) {
-                    return .choice(try Qdrant.TurboQuantQuantizationConfig.Memory.Choice.coder.parse(json: json))
+                    return .choice(try Qdrant.ProductQuantizationConfig.Memory.Choice.coder.parse(json: json))
                 }
                 if true { return .any(try JSON.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
-                case .choice(let value): try Qdrant.TurboQuantQuantizationConfig.Memory.Choice.coder.json(value)
+                case .choice(let value): try Qdrant.ProductQuantizationConfig.Memory.Choice.coder.json(value)
                 case .any(let value): try JSON.coder.json(value)
                 case .other(let value): value
                 }
@@ -60,7 +87,7 @@ extension Qdrant.TurboQuantQuantizationConfig.Memory {
     }
 }
 
-extension Qdrant.TurboQuantQuantizationConfig.Memory {
+extension Qdrant.ProductQuantizationConfig.Memory {
     public enum Choice: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case cold
         case cached
@@ -69,76 +96,20 @@ extension Qdrant.TurboQuantQuantizationConfig.Memory {
     }
 }
 
-extension Qdrant.TurboQuantQuantizationConfig.Bits.Choice {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "bits1": .bits1
-            case "bits1_5": .bits15
-            case "bits2": .bits2
-            case "bits4": .bits4
-            case "bits8": .bits8
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .bits1: "bits1"
-        case .bits15: "bits1_5"
-        case .bits2: "bits2"
-        case .bits4: "bits4"
-        case .bits8: "bits8"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Qdrant.TurboQuantQuantizationConfig.Bits {
-    public static var coder: Qdrant.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isString && [.string("bits1"), .string("bits1_5"), .string("bits2"), .string("bits4"), .string("bits8")].contains(json) {
-                    return .choice(try Qdrant.TurboQuantQuantizationConfig.Bits.Choice.coder.parse(json: json))
-                }
-                if true { return .any(try JSON.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .choice(let value): try Qdrant.TurboQuantQuantizationConfig.Bits.Choice.coder.json(value)
-                case .any(let value): try JSON.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension Qdrant.TurboQuantQuantizationConfig.Bits {
-    public enum Choice: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case bits1
-        case bits15
-        case bits2
-        case bits4
-        case bits8
+extension Qdrant.ProductQuantizationConfig {
+    public enum Compression: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case x4
+        case x8
+        case x16
+        case x32
+        case x64
         case other(String)
     }
 }
 
-extension Qdrant.TurboQuantQuantizationConfig {
+extension Qdrant.ProductQuantizationConfig {
     public enum Memory: Hashable, Sendable, JSON.Coded {
-        indirect case choice(Qdrant.TurboQuantQuantizationConfig.Memory.Choice)
-        indirect case any(JSON)
-        case other(JSON)
-    }
-}
-
-extension Qdrant.TurboQuantQuantizationConfig {
-    public enum Bits: Hashable, Sendable, JSON.Coded {
-        indirect case choice(Qdrant.TurboQuantQuantizationConfig.Bits.Choice)
+        indirect case choice(Qdrant.ProductQuantizationConfig.Memory.Choice)
         indirect case any(JSON)
         case other(JSON)
     }

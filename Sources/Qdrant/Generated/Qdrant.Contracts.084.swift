@@ -2,9 +2,13 @@ public import Qdrant_Types
 
 extension Qdrant.Path.Collection.Points.Vectors {
     public struct Delete: Sendable {
-        let contract: QdrantContracts.API
-        let collectionName: String
+        package let contract: QdrantContracts.API
+        package let collectionName: String
     }
+}
+
+extension Qdrant.Path.Collection.Points.Vectors {
+    public var delete: Qdrant.Path.Collection.Points.Vectors.Delete { .init(contract: contract, collectionName: collectionName) }
 }
 
 extension Qdrant.Path.Collection.Points.Vectors.Delete {

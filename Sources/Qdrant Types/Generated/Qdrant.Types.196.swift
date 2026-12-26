@@ -3,13 +3,15 @@ public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct WebApiTelemetry: Hashable, Sendable, JSON.Coded {
-        public var responses: [String: [String: Qdrant.OperationDurationStatistics]]
-        public var perCollectionResponses: [String: [String: [String: Qdrant.OperationDurationStatistics]]]?
+    public struct ClusterConfigTelemetry: Hashable, Sendable, JSON.Coded {
+        public var grpcTimeoutMs: UInt64
+        public var p2p: Qdrant.P2pConfigTelemetry
+        public var consensus: Qdrant.ConsensusConfigTelemetry
 
-        public init(responses: [String: [String: Qdrant.OperationDurationStatistics]], perCollectionResponses: [String: [String: [String: Qdrant.OperationDurationStatistics]]]? = nil) {
-            self.responses = responses
-            self.perCollectionResponses = perCollectionResponses
+        public init(grpcTimeoutMs: UInt64, p2p: Qdrant.P2pConfigTelemetry, consensus: Qdrant.ConsensusConfigTelemetry) {
+            self.grpcTimeoutMs = grpcTimeoutMs
+            self.p2p = p2p
+            self.consensus = consensus
         }
     }
 }

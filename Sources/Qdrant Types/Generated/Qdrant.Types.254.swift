@@ -3,11 +3,11 @@ public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DatetimeKeyExpression: Hashable, Sendable, JSON.Coded {
-        public var datetimeKey: String
+    public struct GeoDistance: Hashable, Sendable, JSON.Coded {
+        public var geoDistance: Qdrant.GeoDistanceParams
 
-        public init(datetimeKey: String) {
-            self.datetimeKey = datetimeKey
+        public init(geoDistance: Qdrant.GeoDistanceParams) {
+            self.geoDistance = geoDistance
         }
     }
 }

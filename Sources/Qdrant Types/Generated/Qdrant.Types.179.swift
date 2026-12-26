@@ -3,25 +3,15 @@ public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MultiVectorConfig: Hashable, Sendable, JSON.Coded {
-        public let comparator: Qdrant.MultiVectorConfig.Comparator
+    public struct WalConfig: Hashable, Sendable, JSON.Coded {
+        public var walCapacityMb: UInt
+        public var walSegmentsAhead: UInt
+        public var walRetainClosed: UInt?
 
-        public init() {
-            self.comparator = .maxSim
+        public init(walCapacityMb: UInt, walSegmentsAhead: UInt, walRetainClosed: UInt? = nil) {
+            self.walCapacityMb = walCapacityMb
+            self.walSegmentsAhead = walSegmentsAhead
+            self.walRetainClosed = walRetainClosed
         }
-
-        private init(comparator: Qdrant.MultiVectorConfig.Comparator) {
-            self.comparator = comparator
-        }
-    }
-}
-
-extension Qdrant.MultiVectorConfig.Comparator {
-    public var description: String { rawValue }
-}
-
-extension Qdrant.MultiVectorConfig {
-    public enum Comparator: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case maxSim = "max_sim"
     }
 }

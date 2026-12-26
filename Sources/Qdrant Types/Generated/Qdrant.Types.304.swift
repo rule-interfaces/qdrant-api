@@ -3,25 +3,27 @@ public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SparseVectorDataConfig: Hashable, Sendable, JSON.Coded {
-        public var index: Qdrant.SparseIndexConfig
-        public var storageType: String?
-        public var modifier: Qdrant.SparseVectorDataConfig.Modifier?
+    public struct VectorDataInfo: Hashable, Sendable, JSON.Coded {
+        public var numVectors: UInt
+        public var numIndexedVectors: UInt
+        public var numDeletedVectors: UInt
+        public var ioBackend: Qdrant.VectorDataInfo.IoBackend?
 
-        public init(index: Qdrant.SparseIndexConfig, storageType: String? = nil, modifier: Qdrant.SparseVectorDataConfig.Modifier? = nil) {
-            self.index = index
-            self.storageType = storageType
-            self.modifier = modifier
+        public init(numVectors: UInt, numIndexedVectors: UInt, numDeletedVectors: UInt, ioBackend: Qdrant.VectorDataInfo.IoBackend? = nil) {
+            self.numVectors = numVectors
+            self.numIndexedVectors = numIndexedVectors
+            self.numDeletedVectors = numDeletedVectors
+            self.ioBackend = ioBackend
         }
     }
 }
 
-extension Qdrant.SparseVectorDataConfig.Modifier.Choice {
+extension Qdrant.VectorDataInfo.IoBackend.Choice {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "none": .none
-            case "idf": .idf
+            case "mmap": .mmap
+            case "io_uring": .ioUring
             default: .other(rawValue)
             }
     }
@@ -30,24 +32,24 @@ extension Qdrant.SparseVectorDataConfig.Modifier.Choice {
 
     public var description: String {
         switch self {
-        case .none: "none"
-        case .idf: "idf"
+        case .mmap: "mmap"
+        case .ioUring: "io_uring"
         case .other(let value): value
         }
     }
 }
 
-extension Qdrant.SparseVectorDataConfig.Modifier {
+extension Qdrant.VectorDataInfo.IoBackend {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isString && [.string("none"), .string("idf")].contains(json) { return .choice(try Qdrant.SparseVectorDataConfig.Modifier.Choice.coder.parse(json: json)) }
+                if json.isString && [.string("mmap"), .string("io_uring")].contains(json) { return .choice(try Qdrant.VectorDataInfo.IoBackend.Choice.coder.parse(json: json)) }
                 if true { return .any(try JSON.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
-                case .choice(let value): try Qdrant.SparseVectorDataConfig.Modifier.Choice.coder.json(value)
+                case .choice(let value): try Qdrant.VectorDataInfo.IoBackend.Choice.coder.json(value)
                 case .any(let value): try JSON.coder.json(value)
                 case .other(let value): value
                 }
@@ -56,17 +58,17 @@ extension Qdrant.SparseVectorDataConfig.Modifier {
     }
 }
 
-extension Qdrant.SparseVectorDataConfig.Modifier {
+extension Qdrant.VectorDataInfo.IoBackend {
     public enum Choice: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case none
-        case idf
+        case mmap
+        case ioUring
         case other(String)
     }
 }
 
-extension Qdrant.SparseVectorDataConfig {
-    public enum Modifier: Hashable, Sendable, JSON.Coded {
-        indirect case choice(Qdrant.SparseVectorDataConfig.Modifier.Choice)
+extension Qdrant.VectorDataInfo {
+    public enum IoBackend: Hashable, Sendable, JSON.Coded {
+        indirect case choice(Qdrant.VectorDataInfo.IoBackend.Choice)
         indirect case any(JSON)
         case other(JSON)
     }

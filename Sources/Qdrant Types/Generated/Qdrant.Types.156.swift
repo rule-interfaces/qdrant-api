@@ -3,14 +3,14 @@ public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DeleteVectors: Hashable, Sendable, JSON.Coded {
-        public var vector: [String]
+    public struct DeletePayload: Hashable, Sendable, JSON.Coded {
+        public var keys: [String]
         public var points: [Qdrant.ExtendedPointId]?
-        public var filter: Qdrant.DeleteVectors.Filter?
-        public var shardKey: Qdrant.DeleteVectors.ShardKey?
+        public var filter: Qdrant.DeletePayload.Filter?
+        public var shardKey: Qdrant.DeletePayload.ShardKey?
 
-        public init(vector: [String], points: [Qdrant.ExtendedPointId]? = nil, filter: Qdrant.DeleteVectors.Filter? = nil, shardKey: Qdrant.DeleteVectors.ShardKey? = nil) {
-            self.vector = vector
+        public init(keys: [String], points: [Qdrant.ExtendedPointId]? = nil, filter: Qdrant.DeletePayload.Filter? = nil, shardKey: Qdrant.DeletePayload.ShardKey? = nil) {
+            self.keys = keys
             self.points = points
             self.filter = filter
             self.shardKey = shardKey
@@ -18,7 +18,7 @@ extension Qdrant {
     }
 }
 
-extension Qdrant.DeleteVectors.Filter {
+extension Qdrant.DeletePayload.Filter {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
@@ -37,7 +37,7 @@ extension Qdrant.DeleteVectors.Filter {
     }
 }
 
-extension Qdrant.DeleteVectors.ShardKey {
+extension Qdrant.DeletePayload.ShardKey {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
@@ -60,7 +60,7 @@ extension Qdrant.DeleteVectors.ShardKey {
     }
 }
 
-extension Qdrant.DeleteVectors {
+extension Qdrant.DeletePayload {
     public enum Filter: Hashable, Sendable, JSON.Coded {
         indirect case filter(Qdrant.Filter)
         indirect case any(JSON)
@@ -68,7 +68,7 @@ extension Qdrant.DeleteVectors {
     }
 }
 
-extension Qdrant.DeleteVectors {
+extension Qdrant.DeletePayload {
     public enum ShardKey: Hashable, Sendable, JSON.Coded {
         indirect case shardKeySelector(Qdrant.ShardKeySelector)
         indirect case any(JSON)

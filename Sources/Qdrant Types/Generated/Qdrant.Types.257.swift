@@ -3,11 +3,11 @@ public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MaxExpression: Hashable, Sendable, JSON.Coded {
-        public var max: [Qdrant.Expression]
+    public struct MultExpression: Hashable, Sendable, JSON.Coded {
+        public var mult: [Qdrant.Expression]
 
-        public init(max: [Qdrant.Expression]) {
-            self.max = max
+        public init(mult: [Qdrant.Expression]) {
+            self.mult = mult
         }
     }
 }

@@ -1,46 +1,24 @@
+public import Coder
+public import IETF_RFC_9562
 public import JSON
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PointIdsList: Hashable, Sendable, JSON.Coded {
-        public var points: [Qdrant.ExtendedPointId]
-        public var shardKey: Qdrant.PointIdsList.ShardKey?
+    public struct Optimization: Hashable, Sendable, JSON.Coded {
+        public var uuid: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var optimizer: String
+        public var status: Qdrant.TrackerStatus
+        public var segments: [Qdrant.OptimizationSegmentInfo]
+        public var progress: Qdrant.ProgressTree
 
-        public init(points: [Qdrant.ExtendedPointId], shardKey: Qdrant.PointIdsList.ShardKey? = nil) {
-            self.points = points
-            self.shardKey = shardKey
+        public init(uuid: Coder::Coder.Text<IETF.RFC.`9562`.UUID>, optimizer: String, status: Qdrant.TrackerStatus, segments: [Qdrant.OptimizationSegmentInfo], progress: Qdrant.ProgressTree) {
+            self.uuid = uuid
+            self.optimizer = optimizer
+            self.status = status
+            self.segments = segments
+            self.progress = progress
         }
-    }
-}
-
-extension Qdrant.PointIdsList.ShardKey {
-    public static var coder: Qdrant.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if true {
-                    do throws(JSON.Error) {
-                        return .shardKeySelector(try Qdrant.ShardKeySelector.coder.parse(json: json))
-                    } catch {}
-                }
-                if true { return .any(try JSON.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .shardKeySelector(let value): try Qdrant.ShardKeySelector.coder.json(value)
-                case .any(let value): try JSON.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension Qdrant.PointIdsList {
-    public enum ShardKey: Hashable, Sendable, JSON.Coded {
-        indirect case shardKeySelector(Qdrant.ShardKeySelector)
-        indirect case any(JSON)
-        case other(JSON)
     }
 }

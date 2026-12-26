@@ -2,9 +2,13 @@ public import Qdrant_Types
 
 extension Qdrant.Path.Collection {
     public struct Cluster: Sendable {
-        let contract: QdrantContracts.API
-        let collectionName: String
+        package let contract: QdrantContracts.API
+        package let collectionName: String
     }
+}
+
+extension Qdrant.Path.Collection {
+    public var cluster: Qdrant.Path.Collection.Cluster { .init(contract: contract, collectionName: collectionName) }
 }
 
 extension Qdrant.Path.Collection.Cluster {

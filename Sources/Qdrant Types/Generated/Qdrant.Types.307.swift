@@ -2,45 +2,45 @@ public import JSON
 public import JSON_Macros
 
 extension Qdrant {
-    public enum Indexes: Hashable, Sendable, JSON.Coded {
-        indirect case object(Qdrant.Indexes.Object)
-        indirect case objectValue(Qdrant.Indexes.ObjectValue)
+    public enum PayloadStorageType: Hashable, Sendable, JSON.Coded {
+        indirect case mmap(Qdrant.PayloadStorageType.Mmap)
+        indirect case inRamMmap(Qdrant.PayloadStorageType.InRamMmap)
         case other(JSON)
     }
 }
 
-extension Qdrant.Indexes.Object.TypeValue {
+extension Qdrant.PayloadStorageType.Mmap.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Qdrant.Indexes.Object {
+extension Qdrant.PayloadStorageType.Mmap {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case plain
+        case mmap
     }
 }
 
-extension Qdrant.Indexes.ObjectValue.TypeValue {
+extension Qdrant.PayloadStorageType.InRamMmap.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Qdrant.Indexes.ObjectValue {
+extension Qdrant.PayloadStorageType.InRamMmap {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case hnsw
+        case inRamMmap = "in_ram_mmap"
     }
 }
 
-extension Qdrant.Indexes {
+extension Qdrant.PayloadStorageType {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("plain") { return .object(try Qdrant.Indexes.Object.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("hnsw") { return .objectValue(try Qdrant.Indexes.ObjectValue.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("mmap") { return .mmap(try Qdrant.PayloadStorageType.Mmap.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("in_ram_mmap") { return .inRamMmap(try Qdrant.PayloadStorageType.InRamMmap.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
-                case .object(let value): try Qdrant.Indexes.Object.coder.json(value)
-                case .objectValue(let value): try Qdrant.Indexes.ObjectValue.coder.json(value)
+                case .mmap(let value): try Qdrant.PayloadStorageType.Mmap.coder.json(value)
+                case .inRamMmap(let value): try Qdrant.PayloadStorageType.InRamMmap.coder.json(value)
                 case .other(let value): value
                 }
             }
@@ -48,38 +48,32 @@ extension Qdrant.Indexes {
     }
 }
 
-extension Qdrant.Indexes {
+extension Qdrant.PayloadStorageType {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Object: Hashable, Sendable, JSON.Coded {
-        public let type: Qdrant.Indexes.Object.TypeValue
-        public var options: JSON
+    public struct Mmap: Hashable, Sendable, JSON.Coded {
+        public let type: Qdrant.PayloadStorageType.Mmap.TypeValue
 
-        public init(options: JSON) {
-            self.options = options
-            self.type = .plain
+        public init() {
+            self.type = .mmap
         }
 
-        private init(type: Qdrant.Indexes.Object.TypeValue, options: JSON) {
+        private init(type: Qdrant.PayloadStorageType.Mmap.TypeValue) {
             self.type = type
-            self.options = options
         }
     }
 }
 
-extension Qdrant.Indexes {
+extension Qdrant.PayloadStorageType {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ObjectValue: Hashable, Sendable, JSON.Coded {
-        public let type: Qdrant.Indexes.ObjectValue.TypeValue
-        public var options: Qdrant.HnswConfig
+    public struct InRamMmap: Hashable, Sendable, JSON.Coded {
+        public let type: Qdrant.PayloadStorageType.InRamMmap.TypeValue
 
-        public init(options: Qdrant.HnswConfig) {
-            self.options = options
-            self.type = .hnsw
+        public init() {
+            self.type = .inRamMmap
         }
 
-        private init(type: Qdrant.Indexes.ObjectValue.TypeValue, options: Qdrant.HnswConfig) {
+        private init(type: Qdrant.PayloadStorageType.InRamMmap.TypeValue) {
             self.type = type
-            self.options = options
         }
     }
 }

@@ -1,36 +1,44 @@
-public import Coder
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProgressTree: Hashable, Sendable, JSON.Coded {
-        public var name: String
-        public var startedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var finishedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var durationSec: Double?
-        public var done: UInt64?
-        public var total: UInt64?
-        public var children: [Qdrant.ProgressTree]?
+    public struct ReplicatePoints: Hashable, Sendable, JSON.Coded {
+        public var fromShardKey: Qdrant.ShardKey
+        public var toShardKey: Qdrant.ShardKey
+        public var filter: Qdrant.ReplicatePoints.Filter?
 
-        public init(
-            name: String,
-            startedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            finishedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            durationSec: Double? = nil,
-            done: UInt64? = nil,
-            total: UInt64? = nil,
-            children: [Qdrant.ProgressTree]? = nil
-        ) {
-            self.name = name
-            self.startedAt = startedAt
-            self.finishedAt = finishedAt
-            self.durationSec = durationSec
-            self.done = done
-            self.total = total
-            self.children = children
+        public init(fromShardKey: Qdrant.ShardKey, toShardKey: Qdrant.ShardKey, filter: Qdrant.ReplicatePoints.Filter? = nil) {
+            self.fromShardKey = fromShardKey
+            self.toShardKey = toShardKey
+            self.filter = filter
         }
+    }
+}
+
+extension Qdrant.ReplicatePoints.Filter {
+    public static var coder: Qdrant.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject { return .filter(try Qdrant.Filter.coder.parse(json: json)) }
+                if true { return .any(try JSON.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .filter(let value): try Qdrant.Filter.coder.json(value)
+                case .any(let value): try JSON.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension Qdrant.ReplicatePoints {
+    public enum Filter: Hashable, Sendable, JSON.Coded {
+        indirect case filter(Qdrant.Filter)
+        indirect case any(JSON)
+        case other(JSON)
     }
 }

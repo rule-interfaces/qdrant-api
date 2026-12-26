@@ -1,28 +1,41 @@
 public import JSON
+public import JSON_Macros
 
 extension Qdrant {
-    public enum PointInsertOperations: Hashable, Sendable, JSON.Coded {
-        indirect case pointsBatch(Qdrant.PointsBatch)
-        indirect case pointsList(Qdrant.PointsList)
-        case other(JSON)
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct GroupsResult: Hashable, Sendable, JSON.Coded {
+        public var groups: [Qdrant.PointGroup]
+
+        public init(groups: [Qdrant.PointGroup]) {
+            self.groups = groups
+        }
     }
 }
 
-extension Qdrant.PointInsertOperations {
-    public static var coder: Qdrant.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && Qdrant.has(json, ["batch"]) { return .pointsBatch(try Qdrant.PointsBatch.coder.parse(json: json)) }
-                if json.isObject && Qdrant.has(json, ["points"]) { return .pointsList(try Qdrant.PointsList.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .pointsBatch(let value): try Qdrant.PointsBatch.coder.json(value)
-                case .pointsList(let value): try Qdrant.PointsList.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
+extension Qdrant {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct SearchMatrixPairsResponse: Hashable, Sendable, JSON.Coded {
+        public var pairs: [Qdrant.SearchMatrixPair]
+
+        public init(pairs: [Qdrant.SearchMatrixPair]) {
+            self.pairs = pairs
+        }
+    }
+}
+
+extension Qdrant {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct SearchMatrixOffsetsResponse: Hashable, Sendable, JSON.Coded {
+        public var offsetsRow: [UInt64]
+        public var offsetsCol: [UInt64]
+        public var scores: [Double]
+        public var ids: [Qdrant.ExtendedPointId]
+
+        public init(offsetsRow: [UInt64], offsetsCol: [UInt64], scores: [Double], ids: [Qdrant.ExtendedPointId]) {
+            self.offsetsRow = offsetsRow
+            self.offsetsCol = offsetsCol
+            self.scores = scores
+            self.ids = ids
+        }
     }
 }

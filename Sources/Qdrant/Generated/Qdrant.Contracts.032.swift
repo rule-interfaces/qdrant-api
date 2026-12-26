@@ -24,7 +24,7 @@ extension QdrantContracts.API.Collections {
             var search: QdrantContracts.API.Collections.Points.Search { get }
             func get(
                 collectionName: String,
-                id: String,
+                id: Qdrant.ExtendedPointIdForm,
                 _ query: QdrantContracts.API.Collections.Points.Request.GetQuery
             ) async throws(Qdrant.Failure) -> QdrantContracts.API.Collections.Points.Reply.Get
             func create(
@@ -50,7 +50,7 @@ extension QdrantContracts.API.Collections.Points.Get: HTTP.Operation {
         "collections"
         \.collectionName
         "points"
-        \.id
+        HTTP.Segment.form(Qdrant.ExtendedPointIdForm.self)
         HTTP.Query.form(QdrantContracts.API.Collections.Points.Request.GetQuery.self)
     }
 }
@@ -86,10 +86,10 @@ extension QdrantContracts.API.Collections.Points {
 extension QdrantContracts.API.Collections.Points.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var consistency: QdrantContracts.API.Collections.Points.Request.GetQuery.Consistency?
+        public var consistency: Qdrant.ReadConsistencyForm?
         public var timeout: Int64?
 
-        public init(consistency: QdrantContracts.API.Collections.Points.Request.GetQuery.Consistency? = nil, timeout: Int64? = nil) {
+        public init(consistency: Qdrant.ReadConsistencyForm? = nil, timeout: Int64? = nil) {
             self.consistency = consistency
             self.timeout = timeout
         }
@@ -99,10 +99,10 @@ extension QdrantContracts.API.Collections.Points.Request {
 extension QdrantContracts.API.Collections.Points.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct CreateQuery: Hashable, Sendable, Form.Coded {
-        public var consistency: QdrantContracts.API.Collections.Points.Request.CreateQuery.Consistency?
+        public var consistency: Qdrant.ReadConsistencyForm?
         public var timeout: Int64?
 
-        public init(consistency: QdrantContracts.API.Collections.Points.Request.CreateQuery.Consistency? = nil, timeout: Int64? = nil) {
+        public init(consistency: Qdrant.ReadConsistencyForm? = nil, timeout: Int64? = nil) {
             self.consistency = consistency
             self.timeout = timeout
         }
@@ -201,43 +201,6 @@ extension QdrantContracts.API.Collections.Points.Reply {
     }
 }
 
-extension QdrantContracts.API.Collections.Points.Request.GetQuery.Consistency.Choice {
-    public var description: String { rawValue }
-}
-
-extension QdrantContracts.API.Collections.Points.Request.GetQuery.Consistency {
-    public static var fields: Qdrant.Choices<Self> {
-        .init(
-            read: { (node: Form.Node) throws(Form.Error) in
-                if let value = Qdrant.read(UInt.fields, node) { return .integer(value) }
-                if let value = Qdrant.read(QdrantContracts.API.Collections.Points.Request.GetQuery.Consistency.Choice.fields, node) { return .choice(value) }
-                throw .shape(path: [], expected: "one of 2 forms")
-            },
-            write: { (value: Self, node: inout Form.Node) throws(Form.Error) in
-                switch value {
-                case .integer(let value): try UInt.fields.serialize(value, into: &node)
-                case .choice(let value): try QdrantContracts.API.Collections.Points.Request.GetQuery.Consistency.Choice.fields.serialize(value, into: &node)
-                }
-            }
-        )
-    }
-}
-
-extension QdrantContracts.API.Collections.Points.Request.GetQuery.Consistency {
-    public enum Choice: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case majority
-        case quorum
-        case all
-    }
-}
-
-extension QdrantContracts.API.Collections.Points.Request.GetQuery {
-    public indirect enum Consistency: Hashable, Sendable, Form.Coded {
-        case integer(UInt)
-        case choice(QdrantContracts.API.Collections.Points.Request.GetQuery.Consistency.Choice)
-    }
-}
-
 extension QdrantContracts.API.Collections.Points.Reply.Get.Usage {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
@@ -262,43 +225,6 @@ extension QdrantContracts.API.Collections.Points.Reply.Get {
         indirect case usage(Qdrant.Usage)
         indirect case any(JSON)
         case other(JSON)
-    }
-}
-
-extension QdrantContracts.API.Collections.Points.Request.CreateQuery.Consistency.Choice {
-    public var description: String { rawValue }
-}
-
-extension QdrantContracts.API.Collections.Points.Request.CreateQuery.Consistency {
-    public static var fields: Qdrant.Choices<Self> {
-        .init(
-            read: { (node: Form.Node) throws(Form.Error) in
-                if let value = Qdrant.read(UInt.fields, node) { return .integer(value) }
-                if let value = Qdrant.read(QdrantContracts.API.Collections.Points.Request.CreateQuery.Consistency.Choice.fields, node) { return .choice(value) }
-                throw .shape(path: [], expected: "one of 2 forms")
-            },
-            write: { (value: Self, node: inout Form.Node) throws(Form.Error) in
-                switch value {
-                case .integer(let value): try UInt.fields.serialize(value, into: &node)
-                case .choice(let value): try QdrantContracts.API.Collections.Points.Request.CreateQuery.Consistency.Choice.fields.serialize(value, into: &node)
-                }
-            }
-        )
-    }
-}
-
-extension QdrantContracts.API.Collections.Points.Request.CreateQuery.Consistency {
-    public enum Choice: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case majority
-        case quorum
-        case all
-    }
-}
-
-extension QdrantContracts.API.Collections.Points.Request.CreateQuery {
-    public indirect enum Consistency: Hashable, Sendable, Form.Coded {
-        case integer(UInt)
-        case choice(QdrantContracts.API.Collections.Points.Request.CreateQuery.Consistency.Choice)
     }
 }
 

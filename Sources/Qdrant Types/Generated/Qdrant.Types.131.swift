@@ -3,26 +3,23 @@ public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UuidIndexParams: Hashable, Sendable, JSON.Coded {
-        public let type: Qdrant.UuidIndexParams.TypeValue
-        public var isTenant: Bool?
+    public struct BoolIndexParams: Hashable, Sendable, JSON.Coded {
+        public let type: Qdrant.BoolIndexParams.TypeValue
         public var onDisk: Bool?
-        public var memory: Qdrant.UuidIndexParams.Memory?
+        public var memory: Qdrant.BoolIndexParams.Memory?
         public var enableHnsw: Bool?
         public var nested: String?
 
-        public init(isTenant: Bool? = nil, onDisk: Bool? = nil, memory: Qdrant.UuidIndexParams.Memory? = nil, enableHnsw: Bool? = nil, nested: String? = nil) {
-            self.isTenant = isTenant
+        public init(onDisk: Bool? = nil, memory: Qdrant.BoolIndexParams.Memory? = nil, enableHnsw: Bool? = nil, nested: String? = nil) {
             self.onDisk = onDisk
             self.memory = memory
             self.enableHnsw = enableHnsw
             self.nested = nested
-            self.type = .uuid
+            self.type = .bool
         }
 
-        private init(type: Qdrant.UuidIndexParams.TypeValue, isTenant: Bool?, onDisk: Bool?, memory: Qdrant.UuidIndexParams.Memory?, enableHnsw: Bool?, nested: String?) {
+        private init(type: Qdrant.BoolIndexParams.TypeValue, onDisk: Bool?, memory: Qdrant.BoolIndexParams.Memory?, enableHnsw: Bool?, nested: String?) {
             self.type = type
-            self.isTenant = isTenant
             self.onDisk = onDisk
             self.memory = memory
             self.enableHnsw = enableHnsw
@@ -31,11 +28,11 @@ extension Qdrant {
     }
 }
 
-extension Qdrant.UuidIndexParams.TypeValue {
+extension Qdrant.BoolIndexParams.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Qdrant.UuidIndexParams.Memory.Choice {
+extension Qdrant.BoolIndexParams.Memory.Choice {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -58,17 +55,17 @@ extension Qdrant.UuidIndexParams.Memory.Choice {
     }
 }
 
-extension Qdrant.UuidIndexParams.Memory {
+extension Qdrant.BoolIndexParams.Memory {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isString && [.string("cold"), .string("cached"), .string("pinned")].contains(json) { return .choice(try Qdrant.UuidIndexParams.Memory.Choice.coder.parse(json: json)) }
+                if json.isString && [.string("cold"), .string("cached"), .string("pinned")].contains(json) { return .choice(try Qdrant.BoolIndexParams.Memory.Choice.coder.parse(json: json)) }
                 if true { return .any(try JSON.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
-                case .choice(let value): try Qdrant.UuidIndexParams.Memory.Choice.coder.json(value)
+                case .choice(let value): try Qdrant.BoolIndexParams.Memory.Choice.coder.json(value)
                 case .any(let value): try JSON.coder.json(value)
                 case .other(let value): value
                 }
@@ -77,7 +74,7 @@ extension Qdrant.UuidIndexParams.Memory {
     }
 }
 
-extension Qdrant.UuidIndexParams.Memory {
+extension Qdrant.BoolIndexParams.Memory {
     public enum Choice: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case cold
         case cached
@@ -86,15 +83,15 @@ extension Qdrant.UuidIndexParams.Memory {
     }
 }
 
-extension Qdrant.UuidIndexParams {
+extension Qdrant.BoolIndexParams {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case uuid
+        case bool
     }
 }
 
-extension Qdrant.UuidIndexParams {
+extension Qdrant.BoolIndexParams {
     public enum Memory: Hashable, Sendable, JSON.Coded {
-        indirect case choice(Qdrant.UuidIndexParams.Memory.Choice)
+        indirect case choice(Qdrant.BoolIndexParams.Memory.Choice)
         indirect case any(JSON)
         case other(JSON)
     }

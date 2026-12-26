@@ -1,26 +1,30 @@
-public import JSON
+public import Coder
+public import Form
+import Form_IETF_RFC_4122
+public import IETF_RFC_9562
 
 extension Qdrant {
-    public enum ShardKey: Hashable, Sendable, JSON.Coded {
-        indirect case text(String)
-        indirect case integer(UInt64)
-        case other(JSON)
+    public indirect enum ExtendedPointIdForm: Hashable, Sendable, Form.Coded {
+        case integer(UInt64)
+        case text(Coder::Coder.Text<IETF.RFC.`9562`.UUID>)
+        case other(String)
     }
 }
 
-extension Qdrant.ShardKey {
-    public static var coder: Qdrant.Alternatives<Self> {
+extension Qdrant.ExtendedPointIdForm {
+    public static var fields: Qdrant.Choices<Self> {
         .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                if json.isNumber { return .integer(try UInt64.coder.parse(json: json)) }
-                return .other(json)
+            read: { (node: Form.Node) throws(Form.Error) in
+                if let value = Qdrant.read(UInt64.fields, node) { return .integer(value) }
+                if let value = Qdrant.read(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.fields, node) { return .text(value) }
+                if case .value(let text) = node { return .other(text) }
+                throw .shape(path: [], expected: "one of 2 forms")
             },
-            write: { (value: Self) throws(JSON.Error) in
+            write: { (value: Self, node: inout Form.Node) throws(Form.Error) in
                 switch value {
-                case .text(let value): try String.coder.json(value)
-                case .integer(let value): try UInt64.coder.json(value)
-                case .other(let value): value
+                case .integer(let value): try UInt64.fields.serialize(value, into: &node)
+                case .text(let value): try Coder::Coder.Text<IETF.RFC.`9562`.UUID>.fields.serialize(value, into: &node)
+                case .other(let value): node = .value(value)
                 }
             }
         )

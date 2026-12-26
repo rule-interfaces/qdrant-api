@@ -3,11 +3,13 @@ public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PayloadField: Hashable, Sendable, JSON.Coded {
-        public var key: String
+    public struct GeoPolygon: Hashable, Sendable, JSON.Coded {
+        public var exterior: Qdrant.GeoLineString
+        public var interiors: [Qdrant.GeoLineString]?
 
-        public init(key: String) {
-            self.key = key
+        public init(exterior: Qdrant.GeoLineString, interiors: [Qdrant.GeoLineString]? = nil) {
+            self.exterior = exterior
+            self.interiors = interiors
         }
     }
 }

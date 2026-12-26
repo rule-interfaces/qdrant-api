@@ -1,31 +1,30 @@
-public import Coder
-public import IETF_RFC_9562
 public import JSON
-import JSON_IETF_RFC_9562
 public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PendingOptimization: Hashable, Sendable, JSON.Coded {
-        public var optimizer: String
-        public var segments: [Qdrant.OptimizationSegmentInfo]
+    public struct ReplicatePointsOperation: Hashable, Sendable, JSON.Coded {
+        public var replicatePoints: Qdrant.ReplicatePoints
 
-        public init(optimizer: String, segments: [Qdrant.OptimizationSegmentInfo]) {
-            self.optimizer = optimizer
-            self.segments = segments
+        public init(replicatePoints: Qdrant.ReplicatePoints) {
+            self.replicatePoints = replicatePoints
         }
     }
 }
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OptimizationSegmentInfo: Hashable, Sendable, JSON.Coded {
-        public var uuid: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var pointsCount: UInt
+    public struct OptimizationsSummary: Hashable, Sendable, JSON.Coded {
+        public var queuedOptimizations: UInt
+        public var queuedSegments: UInt
+        public var queuedPoints: UInt
+        public var idleSegments: UInt
 
-        public init(uuid: Coder::Coder.Text<IETF.RFC.`9562`.UUID>, pointsCount: UInt) {
-            self.uuid = uuid
-            self.pointsCount = pointsCount
+        public init(queuedOptimizations: UInt, queuedSegments: UInt, queuedPoints: UInt, idleSegments: UInt) {
+            self.queuedOptimizations = queuedOptimizations
+            self.queuedSegments = queuedSegments
+            self.queuedPoints = queuedPoints
+            self.idleSegments = idleSegments
         }
     }
 }

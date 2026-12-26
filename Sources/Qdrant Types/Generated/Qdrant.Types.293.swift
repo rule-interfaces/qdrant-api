@@ -3,13 +3,11 @@ public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Bm25Params: Hashable, Sendable, JSON.Coded {
-        public var k: Double?
-        public var b: Double?
+    public struct ShardCleanStatusFailedTelemetry: Hashable, Sendable, JSON.Coded {
+        public var reason: String
 
-        public init(k: Double? = nil, b: Double? = nil) {
-            self.k = k
-            self.b = b
+        public init(reason: String) {
+            self.reason = reason
         }
     }
 }

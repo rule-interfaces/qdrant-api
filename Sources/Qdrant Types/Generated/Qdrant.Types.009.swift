@@ -3,38 +3,45 @@ public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CollectionExistence: Hashable, Sendable, JSON.Coded {
-        public var exists: Bool
+    public struct UpdateResult: Hashable, Sendable, JSON.Coded {
+        public var status: Qdrant.UpdateResult.Status
+        public var operationId: UInt64?
 
-        public init(exists: Bool) {
-            self.exists = exists
+        public init(status: Qdrant.UpdateResult.Status, operationId: UInt64? = nil) {
+            self.status = status
+            self.operationId = operationId
         }
     }
 }
 
-extension Qdrant {
-    public enum VectorNameConfig: Hashable, Sendable, JSON.Coded {
-        indirect case denseVectorNameConfig(Qdrant.DenseVectorNameConfig)
-        indirect case sparseVectorNameConfig(Qdrant.SparseVectorNameConfig)
-        case other(JSON)
+extension Qdrant.UpdateResult.Status {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "acknowledged": .acknowledged
+            case "completed": .completed
+            case "wait_timeout": .waitTimeout
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .acknowledged: "acknowledged"
+        case .completed: "completed"
+        case .waitTimeout: "wait_timeout"
+        case .other(let value): value
+        }
     }
 }
 
-extension Qdrant.VectorNameConfig {
-    public static var coder: Qdrant.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && Qdrant.has(json, ["dense"]) { return .denseVectorNameConfig(try Qdrant.DenseVectorNameConfig.coder.parse(json: json)) }
-                if json.isObject && Qdrant.has(json, ["sparse"]) { return .sparseVectorNameConfig(try Qdrant.SparseVectorNameConfig.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .denseVectorNameConfig(let value): try Qdrant.DenseVectorNameConfig.coder.json(value)
-                case .sparseVectorNameConfig(let value): try Qdrant.SparseVectorNameConfig.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
+extension Qdrant.UpdateResult {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case acknowledged
+        case completed
+        case waitTimeout
+        case other(String)
     }
 }

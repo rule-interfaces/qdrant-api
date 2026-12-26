@@ -4,9 +4,13 @@ public import Qdrant_Types
 
 extension Qdrant.Path.Collection.Snapshots {
     public struct Upload: Sendable {
-        let contract: QdrantContracts.API
-        let collectionName: String
+        package let contract: QdrantContracts.API
+        package let collectionName: String
     }
+}
+
+extension Qdrant.Path.Collection.Snapshots {
+    public var upload: Qdrant.Path.Collection.Snapshots.Upload { .init(contract: contract, collectionName: collectionName) }
 }
 
 extension Qdrant.Path.Collection.Snapshots.Upload {

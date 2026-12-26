@@ -1,40 +1,73 @@
 public import JSON
+public import JSON_Macros
 
 extension Qdrant {
-    public enum VectorStorageType: Hashable, Sendable, JSON.Coded {
-        indirect case memory(String)
-        indirect case mmap(String)
-        indirect case chunkedMmap(String)
-        indirect case inRamChunkedMmap(String)
-        indirect case inRamMmap(String)
-        indirect case graphInline(String)
-        case other(JSON)
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct SparseVectorDataConfig: Hashable, Sendable, JSON.Coded {
+        public var index: Qdrant.SparseIndexConfig
+        public var storageType: String?
+        public var modifier: Qdrant.SparseVectorDataConfig.Modifier?
+
+        public init(index: Qdrant.SparseIndexConfig, storageType: String? = nil, modifier: Qdrant.SparseVectorDataConfig.Modifier? = nil) {
+            self.index = index
+            self.storageType = storageType
+            self.modifier = modifier
+        }
     }
 }
 
-extension Qdrant.VectorStorageType {
+extension Qdrant.SparseVectorDataConfig.Modifier.Choice {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "none": .none
+            case "idf": .idf
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .none: "none"
+        case .idf: "idf"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Qdrant.SparseVectorDataConfig.Modifier {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isString && [.string("Memory")].contains(json) { return .memory(try String.coder.parse(json: json)) }
-                if json.isString && [.string("Mmap")].contains(json) { return .mmap(try String.coder.parse(json: json)) }
-                if json.isString && [.string("ChunkedMmap")].contains(json) { return .chunkedMmap(try String.coder.parse(json: json)) }
-                if json.isString && [.string("InRamChunkedMmap")].contains(json) { return .inRamChunkedMmap(try String.coder.parse(json: json)) }
-                if json.isString && [.string("InRamMmap")].contains(json) { return .inRamMmap(try String.coder.parse(json: json)) }
-                if json.isString && [.string("GraphInline")].contains(json) { return .graphInline(try String.coder.parse(json: json)) }
+                if json.isString && [.string("none"), .string("idf")].contains(json) { return .choice(try Qdrant.SparseVectorDataConfig.Modifier.Choice.coder.parse(json: json)) }
+                if true { return .any(try JSON.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
-                case .memory(let value): try String.coder.json(value)
-                case .mmap(let value): try String.coder.json(value)
-                case .chunkedMmap(let value): try String.coder.json(value)
-                case .inRamChunkedMmap(let value): try String.coder.json(value)
-                case .inRamMmap(let value): try String.coder.json(value)
-                case .graphInline(let value): try String.coder.json(value)
+                case .choice(let value): try Qdrant.SparseVectorDataConfig.Modifier.Choice.coder.json(value)
+                case .any(let value): try JSON.coder.json(value)
                 case .other(let value): value
                 }
             }
         )
+    }
+}
+
+extension Qdrant.SparseVectorDataConfig.Modifier {
+    public enum Choice: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case none
+        case idf
+        case other(String)
+    }
+}
+
+extension Qdrant.SparseVectorDataConfig {
+    public enum Modifier: Hashable, Sendable, JSON.Coded {
+        indirect case choice(Qdrant.SparseVectorDataConfig.Modifier.Choice)
+        indirect case any(JSON)
+        case other(JSON)
     }
 }

@@ -3,22 +3,22 @@ public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SliceCondition: Hashable, Sendable, JSON.Coded {
-        public var slice: Qdrant.Slice
+    public struct IsEmptyCondition: Hashable, Sendable, JSON.Coded {
+        public var isEmpty: Qdrant.PayloadField
 
-        public init(slice: Qdrant.Slice) {
-            self.slice = slice
+        public init(isEmpty: Qdrant.PayloadField) {
+            self.isEmpty = isEmpty
         }
     }
 }
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct NestedCondition: Hashable, Sendable, JSON.Coded {
-        public var nested: Qdrant.NestedValue
+    public struct IsNullCondition: Hashable, Sendable, JSON.Coded {
+        public var isNull: Qdrant.PayloadField
 
-        public init(nested: Qdrant.NestedValue) {
-            self.nested = nested
+        public init(isNull: Qdrant.PayloadField) {
+            self.isNull = isNull
         }
     }
 }

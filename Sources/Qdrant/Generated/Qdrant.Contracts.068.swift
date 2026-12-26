@@ -4,8 +4,12 @@ public import Qdrant_Types
 
 extension Qdrant.Path {
     public struct Snapshots: Sendable {
-        let contract: QdrantContracts.API
+        package let contract: QdrantContracts.API
     }
+}
+
+extension Qdrant.Path {
+    public var snapshots: Qdrant.Path.Snapshots { .init(contract: contract) }
 }
 
 extension Qdrant.Path.Snapshots {

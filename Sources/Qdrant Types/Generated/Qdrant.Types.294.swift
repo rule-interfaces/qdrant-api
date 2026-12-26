@@ -1,19 +1,18 @@
+public import Coder
+public import IETF_RFC_9562
 public import JSON
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SegmentTelemetry: Hashable, Sendable, JSON.Coded {
-        public var info: Qdrant.SegmentInfo
-        public var config: Qdrant.SegmentConfig
-        public var vectorIndexSearches: [Qdrant.VectorIndexSearchesTelemetry]
-        public var payloadFieldIndices: [Qdrant.PayloadIndexTelemetry]
+    public struct ShardGeneration: Hashable, Sendable, JSON.Coded {
+        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var start: UInt64
 
-        public init(info: Qdrant.SegmentInfo, config: Qdrant.SegmentConfig, vectorIndexSearches: [Qdrant.VectorIndexSearchesTelemetry], payloadFieldIndices: [Qdrant.PayloadIndexTelemetry]) {
-            self.info = info
-            self.config = config
-            self.vectorIndexSearches = vectorIndexSearches
-            self.payloadFieldIndices = payloadFieldIndices
+        public init(id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>, start: UInt64) {
+            self.id = id
+            self.start = start
         }
     }
 }

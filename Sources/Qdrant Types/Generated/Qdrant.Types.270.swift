@@ -3,11 +3,11 @@ public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GaussDecayExpression: Hashable, Sendable, JSON.Coded {
-        public var gaussDecay: Qdrant.DecayParamsExpression
+    public struct LinDecayExpression: Hashable, Sendable, JSON.Coded {
+        public var linDecay: Qdrant.DecayParamsExpression
 
-        public init(gaussDecay: Qdrant.DecayParamsExpression) {
-            self.gaussDecay = gaussDecay
+        public init(linDecay: Qdrant.DecayParamsExpression) {
+            self.linDecay = linDecay
         }
     }
 }

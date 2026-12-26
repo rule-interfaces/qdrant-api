@@ -3,46 +3,51 @@ public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SearchParams: Hashable, Sendable, JSON.Coded {
-        public var hnswEf: UInt?
-        public var exact: Bool?
-        public var quantization: Qdrant.SearchParams.Quantization?
-        public var indexedOnly: Bool?
-        public var acorn: Qdrant.SearchParams.Acorn?
-        public var idf: Qdrant.SearchParams.Idf?
-        public var maxSparseDims: UInt?
+    public struct Prefetch: Hashable, Sendable, JSON.Coded {
+        public var prefetch: Qdrant.Prefetch.PrefetchValue?
+        public var query: Qdrant.Prefetch.Query?
+        public var using: String?
+        public var filter: Qdrant.Prefetch.Filter?
+        public var params: Qdrant.Prefetch.Params?
+        public var scoreThreshold: Double?
+        public var limit: UInt?
+        public var lookupFrom: Qdrant.Prefetch.LookupFrom?
 
         public init(
-            hnswEf: UInt? = nil,
-            exact: Bool? = nil,
-            quantization: Qdrant.SearchParams.Quantization? = nil,
-            indexedOnly: Bool? = nil,
-            acorn: Qdrant.SearchParams.Acorn? = nil,
-            idf: Qdrant.SearchParams.Idf? = nil,
-            maxSparseDims: UInt? = nil
+            prefetch: Qdrant.Prefetch.PrefetchValue? = nil,
+            query: Qdrant.Prefetch.Query? = nil,
+            using: String? = nil,
+            filter: Qdrant.Prefetch.Filter? = nil,
+            params: Qdrant.Prefetch.Params? = nil,
+            scoreThreshold: Double? = nil,
+            limit: UInt? = nil,
+            lookupFrom: Qdrant.Prefetch.LookupFrom? = nil
         ) {
-            self.hnswEf = hnswEf
-            self.exact = exact
-            self.quantization = quantization
-            self.indexedOnly = indexedOnly
-            self.acorn = acorn
-            self.idf = idf
-            self.maxSparseDims = maxSparseDims
+            self.prefetch = prefetch
+            self.query = query
+            self.using = using
+            self.filter = filter
+            self.params = params
+            self.scoreThreshold = scoreThreshold
+            self.limit = limit
+            self.lookupFrom = lookupFrom
         }
     }
 }
 
-extension Qdrant.SearchParams.Quantization {
+extension Qdrant.Prefetch.PrefetchValue {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject { return .quantizationSearchParams(try Qdrant.QuantizationSearchParams.coder.parse(json: json)) }
+                if json.isObject { return .prefetch(try Qdrant.Prefetch.coder.parse(json: json)) }
+                if json.isArray { return .list(try JSON.Array(Qdrant.Prefetch.coder).parse(json: json)) }
                 if true { return .any(try JSON.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
-                case .quantizationSearchParams(let value): try Qdrant.QuantizationSearchParams.coder.json(value)
+                case .prefetch(let value): try Qdrant.Prefetch.coder.json(value)
+                case .list(let value): try JSON.Array(Qdrant.Prefetch.coder).json(value)
                 case .any(let value): try JSON.coder.json(value)
                 case .other(let value): value
                 }
@@ -51,32 +56,13 @@ extension Qdrant.SearchParams.Quantization {
     }
 }
 
-extension Qdrant.SearchParams.Acorn {
-    public static var coder: Qdrant.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject { return .acornSearchParams(try Qdrant.AcornSearchParams.coder.parse(json: json)) }
-                if true { return .any(try JSON.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .acornSearchParams(let value): try Qdrant.AcornSearchParams.coder.json(value)
-                case .any(let value): try JSON.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension Qdrant.SearchParams.Idf {
+extension Qdrant.Prefetch.Query {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
                 if true {
                     do throws(JSON.Error) {
-                        return .idfParams(try Qdrant.IdfParams.coder.parse(json: json))
+                        return .queryInterface(try Qdrant.QueryInterface.coder.parse(json: json))
                     } catch {}
                 }
                 if true { return .any(try JSON.coder.parse(json: json)) }
@@ -84,7 +70,7 @@ extension Qdrant.SearchParams.Idf {
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
-                case .idfParams(let value): try Qdrant.IdfParams.coder.json(value)
+                case .queryInterface(let value): try Qdrant.QueryInterface.coder.json(value)
                 case .any(let value): try JSON.coder.json(value)
                 case .other(let value): value
                 }
@@ -93,25 +79,99 @@ extension Qdrant.SearchParams.Idf {
     }
 }
 
-extension Qdrant.SearchParams {
-    public enum Quantization: Hashable, Sendable, JSON.Coded {
-        indirect case quantizationSearchParams(Qdrant.QuantizationSearchParams)
+extension Qdrant.Prefetch.Filter {
+    public static var coder: Qdrant.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject { return .filter(try Qdrant.Filter.coder.parse(json: json)) }
+                if true { return .any(try JSON.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .filter(let value): try Qdrant.Filter.coder.json(value)
+                case .any(let value): try JSON.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension Qdrant.Prefetch.Params {
+    public static var coder: Qdrant.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject { return .searchParams(try Qdrant.SearchParams.coder.parse(json: json)) }
+                if true { return .any(try JSON.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .searchParams(let value): try Qdrant.SearchParams.coder.json(value)
+                case .any(let value): try JSON.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension Qdrant.Prefetch.LookupFrom {
+    public static var coder: Qdrant.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && Qdrant.has(json, ["collection"]) { return .lookupLocation(try Qdrant.LookupLocation.coder.parse(json: json)) }
+                if true { return .any(try JSON.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .lookupLocation(let value): try Qdrant.LookupLocation.coder.json(value)
+                case .any(let value): try JSON.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension Qdrant.Prefetch {
+    public enum PrefetchValue: Hashable, Sendable, JSON.Coded {
+        indirect case prefetch(Qdrant.Prefetch)
+        indirect case list([Qdrant.Prefetch])
         indirect case any(JSON)
         case other(JSON)
     }
 }
 
-extension Qdrant.SearchParams {
-    public enum Acorn: Hashable, Sendable, JSON.Coded {
-        indirect case acornSearchParams(Qdrant.AcornSearchParams)
+extension Qdrant.Prefetch {
+    public enum Query: Hashable, Sendable, JSON.Coded {
+        indirect case queryInterface(Qdrant.QueryInterface)
         indirect case any(JSON)
         case other(JSON)
     }
 }
 
-extension Qdrant.SearchParams {
-    public enum Idf: Hashable, Sendable, JSON.Coded {
-        indirect case idfParams(Qdrant.IdfParams)
+extension Qdrant.Prefetch {
+    public enum Filter: Hashable, Sendable, JSON.Coded {
+        indirect case filter(Qdrant.Filter)
+        indirect case any(JSON)
+        case other(JSON)
+    }
+}
+
+extension Qdrant.Prefetch {
+    public enum Params: Hashable, Sendable, JSON.Coded {
+        indirect case searchParams(Qdrant.SearchParams)
+        indirect case any(JSON)
+        case other(JSON)
+    }
+}
+
+extension Qdrant.Prefetch {
+    public enum LookupFrom: Hashable, Sendable, JSON.Coded {
+        indirect case lookupLocation(Qdrant.LookupLocation)
         indirect case any(JSON)
         case other(JSON)
     }

@@ -3,15 +3,17 @@ public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ShardUpdateQueueInfo: Hashable, Sendable, JSON.Coded {
-        public var length: UInt
-        public var opNum: UInt?
-        public var deferredPoints: UInt?
+    public struct SegmentTelemetry: Hashable, Sendable, JSON.Coded {
+        public var info: Qdrant.SegmentInfo
+        public var config: Qdrant.SegmentConfig
+        public var vectorIndexSearches: [Qdrant.VectorIndexSearchesTelemetry]
+        public var payloadFieldIndices: [Qdrant.PayloadIndexTelemetry]
 
-        public init(length: UInt, opNum: UInt? = nil, deferredPoints: UInt? = nil) {
-            self.length = length
-            self.opNum = opNum
-            self.deferredPoints = deferredPoints
+        public init(info: Qdrant.SegmentInfo, config: Qdrant.SegmentConfig, vectorIndexSearches: [Qdrant.VectorIndexSearchesTelemetry], payloadFieldIndices: [Qdrant.PayloadIndexTelemetry]) {
+            self.info = info
+            self.config = config
+            self.vectorIndexSearches = vectorIndexSearches
+            self.payloadFieldIndices = payloadFieldIndices
         }
     }
 }

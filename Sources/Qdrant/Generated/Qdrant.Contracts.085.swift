@@ -2,16 +2,16 @@ public import Qdrant_Types
 
 extension Qdrant.Path.Collection.Points {
     public struct Payload: Sendable {
-        let contract: QdrantContracts.API
-        let collectionName: String
+        package let contract: QdrantContracts.API
+        package let collectionName: String
     }
 }
 
+extension Qdrant.Path.Collection.Points {
+    public var payload: Qdrant.Path.Collection.Points.Payload { .init(contract: contract, collectionName: collectionName) }
+}
+
 extension Qdrant.Path.Collection.Points.Payload {
-    public var delete: Qdrant.Path.Collection.Points.Payload.Delete { .init(contract: contract, collectionName: collectionName) }
-
-    public var clear: Qdrant.Path.Collection.Points.Payload.Clear { .init(contract: contract, collectionName: collectionName) }
-
     public func create(
         _ query: QdrantContracts.API.Collections.Points.Payload.Request.CreateQuery,
         _ request: QdrantContracts.API.Collections.Points.Payload.Request.Create

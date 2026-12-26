@@ -3,13 +3,17 @@ public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Slice: Hashable, Sendable, JSON.Coded {
-        public var total: UInt32
-        public var index: UInt32
+    public struct ValuesCount: Hashable, Sendable, JSON.Coded {
+        public var lt: UInt?
+        public var gt: UInt?
+        public var gte: UInt?
+        public var lte: UInt?
 
-        public init(total: UInt32, index: UInt32) {
-            self.total = total
-            self.index = index
+        public init(lt: UInt? = nil, gt: UInt? = nil, gte: UInt? = nil, lte: UInt? = nil) {
+            self.lt = lt
+            self.gt = gt
+            self.gte = gte
+            self.lte = lte
         }
     }
 }

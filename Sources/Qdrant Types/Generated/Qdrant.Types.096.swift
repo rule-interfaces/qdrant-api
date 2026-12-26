@@ -3,11 +3,11 @@ public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CollectionWarning: Hashable, Sendable, JSON.Coded {
-        public var message: String
+    public struct CollectionDescription: Hashable, Sendable, JSON.Coded {
+        public var name: String
 
-        public init(message: String) {
-            self.message = message
+        public init(name: String) {
+            self.name = name
         }
     }
 }

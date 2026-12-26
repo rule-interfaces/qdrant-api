@@ -5,10 +5,14 @@ public import Qdrant_Types
 
 extension Qdrant.Path.Collection {
     public struct Snapshot: Sendable {
-        let contract: QdrantContracts.API
-        let collectionName: String
-        let snapshotName: String
+        package let contract: QdrantContracts.API
+        package let collectionName: String
+        package let snapshotName: String
     }
+}
+
+extension Qdrant.Path.Collection {
+    public func snapshot(_ snapshotName: String) -> Qdrant.Path.Collection.Snapshot { .init(contract: contract, collectionName: collectionName, snapshotName: snapshotName) }
 }
 
 extension Qdrant.Path.Collection.Snapshot {

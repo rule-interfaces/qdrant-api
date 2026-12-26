@@ -2,8 +2,12 @@ public import Qdrant_Types
 
 extension Qdrant.Path.Cluster {
     public struct Telemetry: Sendable {
-        let contract: QdrantContracts.API
+        package let contract: QdrantContracts.API
     }
+}
+
+extension Qdrant.Path.Cluster {
+    public var telemetry: Qdrant.Path.Cluster.Telemetry { .init(contract: contract) }
 }
 
 extension Qdrant.Path.Cluster.Telemetry {

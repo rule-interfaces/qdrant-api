@@ -3,15 +3,17 @@ public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PeerQuotaUsage: Hashable, Sendable, JSON.Coded {
-        public var exceeded: Bool
-        public var residentMemoryPercent: Int64?
-        public var diskUsagePercent: Int64?
+    public struct QuotaConfig: Hashable, Sendable, JSON.Coded {
+        public var enabled: Bool?
+        public var maxResidentMemoryPercent: Int64?
+        public var maxDiskUsagePercent: Int64?
+        public var releaseMarginPercent: Int64?
 
-        public init(exceeded: Bool, residentMemoryPercent: Int64? = nil, diskUsagePercent: Int64? = nil) {
-            self.exceeded = exceeded
-            self.residentMemoryPercent = residentMemoryPercent
-            self.diskUsagePercent = diskUsagePercent
+        public init(enabled: Bool? = nil, maxResidentMemoryPercent: Int64? = nil, maxDiskUsagePercent: Int64? = nil, releaseMarginPercent: Int64? = nil) {
+            self.enabled = enabled
+            self.maxResidentMemoryPercent = maxResidentMemoryPercent
+            self.maxDiskUsagePercent = maxDiskUsagePercent
+            self.releaseMarginPercent = releaseMarginPercent
         }
     }
 }

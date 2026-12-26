@@ -2,9 +2,13 @@ public import Qdrant_Types
 
 extension Qdrant.Path.Cluster {
     public struct PeerStep: Sendable {
-        let contract: QdrantContracts.API
-        let peerId: Int64
+        package let contract: QdrantContracts.API
+        package let peerId: Int64
     }
+}
+
+extension Qdrant.Path.Cluster {
+    public func peer(_ peerId: Int64) -> Qdrant.Path.Cluster.PeerStep { .init(contract: contract, peerId: peerId) }
 }
 
 extension Qdrant.Path.Cluster.PeerStep {

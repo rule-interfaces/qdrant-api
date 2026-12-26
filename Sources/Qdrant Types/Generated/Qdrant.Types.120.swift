@@ -1,15 +1,20 @@
+public import Coder
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct QuotaUsage: Hashable, Sendable, JSON.Coded {
-        public var residentMemoryPercent: Int64?
-        public var diskUsagePercent: Int64?
+    public struct MessageSendErrors: Hashable, Sendable, JSON.Coded {
+        public var count: UInt
+        public var latestError: String?
+        public var latestErrorTimestamp: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
-        public init(residentMemoryPercent: Int64? = nil, diskUsagePercent: Int64? = nil) {
-            self.residentMemoryPercent = residentMemoryPercent
-            self.diskUsagePercent = diskUsagePercent
+        public init(count: UInt, latestError: String? = nil, latestErrorTimestamp: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil) {
+            self.count = count
+            self.latestError = latestError
+            self.latestErrorTimestamp = latestErrorTimestamp
         }
     }
 }

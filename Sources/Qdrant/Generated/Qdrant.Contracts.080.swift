@@ -4,9 +4,13 @@ public import Qdrant_Types
 
 extension Qdrant.Path.Collection.Snapshots {
     public struct Recover: Sendable {
-        let contract: QdrantContracts.API
-        let collectionName: String
+        package let contract: QdrantContracts.API
+        package let collectionName: String
     }
+}
+
+extension Qdrant.Path.Collection.Snapshots {
+    public var recover: Qdrant.Path.Collection.Snapshots.Recover { .init(contract: contract, collectionName: collectionName) }
 }
 
 extension Qdrant.Path.Collection.Snapshots.Recover {

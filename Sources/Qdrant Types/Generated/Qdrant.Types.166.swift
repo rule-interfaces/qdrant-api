@@ -3,13 +3,40 @@ public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FormulaQuery: Hashable, Sendable, JSON.Coded {
-        public var formula: Qdrant.Expression
-        public var defaults: JSON?
+    public struct FusionQuery: Hashable, Sendable, JSON.Coded {
+        public var fusion: Qdrant.FusionQuery.Fusion
 
-        public init(formula: Qdrant.Expression, defaults: JSON? = nil) {
-            self.formula = formula
-            self.defaults = defaults
+        public init(fusion: Qdrant.FusionQuery.Fusion) {
+            self.fusion = fusion
         }
+    }
+}
+
+extension Qdrant.FusionQuery.Fusion {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "rrf": .rrf
+            case "dbsf": .dbsf
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .rrf: "rrf"
+        case .dbsf: "dbsf"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Qdrant.FusionQuery {
+    public enum Fusion: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case rrf
+        case dbsf
+        case other(String)
     }
 }

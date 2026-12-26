@@ -3,22 +3,33 @@ public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DropShardingKeyOperation: Hashable, Sendable, JSON.Coded {
-        public var dropShardingKey: Qdrant.DropShardingKey
+    public struct MoveShardOperation: Hashable, Sendable, JSON.Coded {
+        public var moveShard: Qdrant.MoveShard
 
-        public init(dropShardingKey: Qdrant.DropShardingKey) {
-            self.dropShardingKey = dropShardingKey
+        public init(moveShard: Qdrant.MoveShard) {
+            self.moveShard = moveShard
         }
     }
 }
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RestartTransferOperation: Hashable, Sendable, JSON.Coded {
-        public var restartTransfer: Qdrant.RestartTransfer
+    public struct ReplicateShardOperation: Hashable, Sendable, JSON.Coded {
+        public var replicateShard: Qdrant.ReplicateShard
 
-        public init(restartTransfer: Qdrant.RestartTransfer) {
-            self.restartTransfer = restartTransfer
+        public init(replicateShard: Qdrant.ReplicateShard) {
+            self.replicateShard = replicateShard
+        }
+    }
+}
+
+extension Qdrant {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AbortTransferOperation: Hashable, Sendable, JSON.Coded {
+        public var abortTransfer: Qdrant.AbortShardTransfer
+
+        public init(abortTransfer: Qdrant.AbortShardTransfer) {
+            self.abortTransfer = abortTransfer
         }
     }
 }

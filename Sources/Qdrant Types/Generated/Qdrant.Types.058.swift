@@ -3,22 +3,35 @@ public import JSON_Macros
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DenseVectorNameConfig: Hashable, Sendable, JSON.Coded {
-        public var dense: Qdrant.DenseVectorConfig
+    public struct DeleteAliasOperation: Hashable, Sendable, JSON.Coded {
+        public var deleteAlias: Qdrant.DeleteAlias
 
-        public init(dense: Qdrant.DenseVectorConfig) {
-            self.dense = dense
+        public init(deleteAlias: Qdrant.DeleteAlias) {
+            self.deleteAlias = deleteAlias
         }
     }
 }
 
 extension Qdrant {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SparseVectorNameConfig: Hashable, Sendable, JSON.Coded {
-        public var sparse: Qdrant.SparseVectorConfig
+    public struct RenameAliasOperation: Hashable, Sendable, JSON.Coded {
+        public var renameAlias: Qdrant.RenameAlias
 
-        public init(sparse: Qdrant.SparseVectorConfig) {
-            self.sparse = sparse
+        public init(renameAlias: Qdrant.RenameAlias) {
+            self.renameAlias = renameAlias
+        }
+    }
+}
+
+extension Qdrant {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AliasDescription: Hashable, Sendable, JSON.Coded {
+        public var aliasName: String
+        public var collectionName: String
+
+        public init(aliasName: String, collectionName: String) {
+            self.aliasName = aliasName
+            self.collectionName = collectionName
         }
     }
 }

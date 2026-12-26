@@ -243,10 +243,10 @@ extension QdrantContracts.API.Collections.Request {
 extension QdrantContracts.API.Collections.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct FacetQuery: Hashable, Sendable, Form.Coded {
-        public var consistency: QdrantContracts.API.Collections.Request.FacetQuery.Consistency?
+        public var consistency: Qdrant.ReadConsistencyForm?
         public var timeout: Int64?
 
-        public init(consistency: QdrantContracts.API.Collections.Request.FacetQuery.Consistency? = nil, timeout: Int64? = nil) {
+        public init(consistency: Qdrant.ReadConsistencyForm? = nil, timeout: Int64? = nil) {
             self.consistency = consistency
             self.timeout = timeout
         }
@@ -1136,43 +1136,6 @@ extension QdrantContracts.API.Collections.Reply.Delete {
         indirect case usage(Qdrant.Usage)
         indirect case any(JSON)
         case other(JSON)
-    }
-}
-
-extension QdrantContracts.API.Collections.Request.FacetQuery.Consistency.Choice {
-    public var description: String { rawValue }
-}
-
-extension QdrantContracts.API.Collections.Request.FacetQuery.Consistency {
-    public static var fields: Qdrant.Choices<Self> {
-        .init(
-            read: { (node: Form.Node) throws(Form.Error) in
-                if let value = Qdrant.read(UInt.fields, node) { return .integer(value) }
-                if let value = Qdrant.read(QdrantContracts.API.Collections.Request.FacetQuery.Consistency.Choice.fields, node) { return .choice(value) }
-                throw .shape(path: [], expected: "one of 2 forms")
-            },
-            write: { (value: Self, node: inout Form.Node) throws(Form.Error) in
-                switch value {
-                case .integer(let value): try UInt.fields.serialize(value, into: &node)
-                case .choice(let value): try QdrantContracts.API.Collections.Request.FacetQuery.Consistency.Choice.fields.serialize(value, into: &node)
-                }
-            }
-        )
-    }
-}
-
-extension QdrantContracts.API.Collections.Request.FacetQuery.Consistency {
-    public enum Choice: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case majority
-        case quorum
-        case all
-    }
-}
-
-extension QdrantContracts.API.Collections.Request.FacetQuery {
-    public indirect enum Consistency: Hashable, Sendable, Form.Coded {
-        case integer(UInt)
-        case choice(QdrantContracts.API.Collections.Request.FacetQuery.Consistency.Choice)
     }
 }
 
