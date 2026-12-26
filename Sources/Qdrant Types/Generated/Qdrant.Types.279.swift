@@ -37,9 +37,9 @@ extension Qdrant.ShardCleanStatusTelemetry {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
+                if json.isString && [.string("started"), .string("done"), .string("cancelled")].contains(json) { return .choice(try Qdrant.ShardCleanStatusTelemetry.Choice.coder.parse(json: json)) }
                 if json.isObject && Qdrant.has(json, ["progress"]) { return .progress(try Qdrant.ShardCleanStatusTelemetry.Progress.coder.parse(json: json)) }
                 if json.isObject && Qdrant.has(json, ["failed"]) { return .failed(try Qdrant.ShardCleanStatusTelemetry.Failed.coder.parse(json: json)) }
-                if json.isString && [.string("started"), .string("done"), .string("cancelled")].contains(json) { return .choice(try Qdrant.ShardCleanStatusTelemetry.Choice.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in

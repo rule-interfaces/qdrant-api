@@ -35,9 +35,9 @@ extension Qdrant.TrackerStatus {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
+                if json.isString && [.string("optimizing"), .string("done")].contains(json) { return .choice(try Qdrant.TrackerStatus.Choice.coder.parse(json: json)) }
                 if json.isObject && Qdrant.has(json, ["cancelled"]) { return .cancelled(try Qdrant.TrackerStatus.Cancelled.coder.parse(json: json)) }
                 if json.isObject && Qdrant.has(json, ["error"]) { return .error(try Qdrant.TrackerStatus.Error.coder.parse(json: json)) }
-                if json.isString && [.string("optimizing"), .string("done")].contains(json) { return .choice(try Qdrant.TrackerStatus.Choice.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in

@@ -13,8 +13,8 @@ extension Qdrant.OptimizersStatus {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && Qdrant.has(json, ["error"]) { return .object(try Qdrant.OptimizersStatus.Object.coder.parse(json: json)) }
                 if json.isString && [.string("ok")].contains(json) { return .ok(try String.coder.parse(json: json)) }
+                if json.isObject && Qdrant.has(json, ["error"]) { return .object(try Qdrant.OptimizersStatus.Object.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in

@@ -12,8 +12,8 @@ extension Qdrant.IdfParams {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && Qdrant.has(json, ["corpus"]) { return .idfCorpusParams(try Qdrant.IdfCorpusParams.coder.parse(json: json)) }
                 if json.isString && [.string("global")].contains(json) { return .global(try String.coder.parse(json: json)) }
+                if json.isObject && Qdrant.has(json, ["corpus"]) { return .idfCorpusParams(try Qdrant.IdfCorpusParams.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
