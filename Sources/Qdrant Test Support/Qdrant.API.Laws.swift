@@ -1,7 +1,6 @@
 public import Qdrant
 
 extension Qdrant.API {
-    @frozen
     public enum Laws {}
 }
 

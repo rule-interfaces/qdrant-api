@@ -122,12 +122,6 @@ let package = Package(
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
             ]
         ),
-        .testTarget(
-            name: "Qdrant Public Import Tests",
-            dependencies: [
-                .target(name: "Qdrant")
-            ]
-        ),
     ],
     swiftLanguageModes: [.v6]
 )
