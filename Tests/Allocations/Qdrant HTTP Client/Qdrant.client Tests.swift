@@ -15,7 +15,7 @@
                 IETF.RFC.`9110`.Message.Response(status: .init(202), headers: [], content: [])
             }
             let origin = IETF.RFC.`3986`.URI(unchecked: "https://qdrant.example")
-            let key: Qdrant.APIKey = "secret"
+            let key: Qdrant.Key = "secret"
             Self.record("Qdrant.client(origin:key:over:)", expected: 8) {
                 do throws(IETF.RFC.`9110`.Field.Error) {
                     Benchmark.consume(try Qdrant.client(origin: origin, key: key, over: network))

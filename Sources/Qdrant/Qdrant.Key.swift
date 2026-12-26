@@ -1,7 +1,7 @@
 public import IETF_RFC_9110
 
 extension Qdrant {
-    @frozen public struct APIKey: RawRepresentable, Hashable, Sendable {
+    @frozen public struct Key: RawRepresentable, Hashable, Sendable {
         public let rawValue: String
 
         public init(rawValue: String) {
@@ -10,13 +10,13 @@ extension Qdrant {
     }
 }
 
-extension Qdrant.APIKey: ExpressibleByStringLiteral {
+extension Qdrant.Key: ExpressibleByStringLiteral {
     public init(stringLiteral value: String) {
         self.init(rawValue: value)
     }
 }
 
-extension Qdrant.APIKey: LosslessStringConvertible {
+extension Qdrant.Key: LosslessStringConvertible {
     public init(_ description: String) {
         self.init(rawValue: description)
     }
@@ -24,6 +24,6 @@ extension Qdrant.APIKey: LosslessStringConvertible {
     public var description: String { rawValue }
 }
 
-extension Qdrant.APIKey {
+extension Qdrant.Key {
     public static var field: IETF.RFC.`9110`.Field.Name { .init(unchecked: "api-key") }
 }

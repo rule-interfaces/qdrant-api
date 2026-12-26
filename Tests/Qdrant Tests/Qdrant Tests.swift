@@ -36,7 +36,7 @@
             let request = try #require(asked.withLock { $0.first })
             #expect(request.method == .put)
             #expect(request.target.reference == "https://qdrant.example:6333/collections/books/points?wait=true")
-            #expect(request.headers[Qdrant.APIKey.field].first?.text == "secret")
+            #expect(request.headers[Qdrant.Key.field].first?.text == "secret")
             #expect(request.headers[.contentType].first?.text == "application/json")
             #expect(Swift.String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self) == #"{"points":[{"id":42,"vector":[0.5,0.25]}]}"#)
         }
@@ -55,7 +55,7 @@
 
             let request = try #require(asked.withLock { $0.first })
             #expect(request.target.reference == "http://localhost:6333/healthz")
-            #expect(request.headers[Qdrant.APIKey.field].isEmpty)
+            #expect(request.headers[Qdrant.Key.field].isEmpty)
         }
     }
 #endif

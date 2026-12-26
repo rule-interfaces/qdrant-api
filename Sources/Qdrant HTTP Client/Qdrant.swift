@@ -6,10 +6,10 @@
     public import Qdrant
 
     extension Qdrant {
-        public static func client(origin: IETF.RFC.`3986`.URI, key: Qdrant.APIKey? = nil, over client: HTTP.Client) throws(IETF.RFC.`9110`.Field.Error) -> HTTP.Client {
+        public static func client(origin: IETF.RFC.`3986`.URI, key: Qdrant.Key? = nil, over client: HTTP.Client) throws(IETF.RFC.`9110`.Field.Error) -> HTTP.Client {
             var client = client.origin(origin)
             if let key {
-                client = client.header(IETF.RFC.`9110`.Field(name: Qdrant.APIKey.field, value: try .init(key.description)))
+                client = client.header(IETF.RFC.`9110`.Field(name: Qdrant.Key.field, value: try .init(key.description)))
             }
             return client
         }
