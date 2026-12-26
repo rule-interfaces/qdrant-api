@@ -1,4 +1,5 @@
 public import IETF_RFC_9110
+public import Qdrant_Types
 
 extension Qdrant {
     @frozen public enum Failure: Swift.Error, Hashable, Sendable {

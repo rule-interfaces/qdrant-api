@@ -48,13 +48,8 @@ let package = Package(
                 .product(name: "Coder", package: "coder"),
                 .product(name: "IETF RFC 3339", package: "ietf-rfc-3339"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
-                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "IETF RFC 9562", package: "ietf-rfc-9562"),
-                .product(name: "Byte", package: "byte"),
                 .product(name: "Form IETF RFC 4122", package: "form"),
-                .product(name: "HTTP", package: "http"),
-                .product(name: "HTTP Router", package: "http-router"),
-                .product(name: "HTTP Router Interface", package: "http-router"),
             ]
         ),
         .target(

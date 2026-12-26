@@ -1,5 +1,6 @@
 public import JSON
 public import JSON_Macros
+public import Qdrant_Types
 
 extension Qdrant.Failure.Explanation {
     @Coded(keys: .snake, nulls: .omitted)
