@@ -4,7 +4,7 @@ public import Qdrant_Types
 
 extension Qdrant.Failure {
     @Coded(keys: .snake, nulls: .omitted)
-    @frozen public struct Explanation: JSON.Coded, Hashable, Sendable {
+    @frozen public struct Explanation: JSON.Coded, Hashable {
         public var status: Status?
 
         public init(status: Status? = nil) {
