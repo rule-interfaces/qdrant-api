@@ -13,10 +13,18 @@ extension Qdrant.Path.Collection {
 
 extension Qdrant.Path.Collection.Points {
     public func create(
-        _ query: QdrantContracts.API.Collections.Points.Request.CreateQuery,
-        _ request: QdrantContracts.API.Collections.Points.Request.Create
+        ids: [Qdrant.ExtendedPointId],
+        consistency: Qdrant.ReadConsistencyForm? = nil,
+        timeout: Int64? = nil,
+        shardKey: QdrantContracts.API.Collections.Points.Request.Create.ShardKey? = nil,
+        withPayload: QdrantContracts.API.Collections.Points.Request.Create.WithPayload? = nil,
+        withVector: Qdrant.WithVector? = nil
     ) async throws(Qdrant.Failure) -> QdrantContracts.API.Collections.Points.Reply.Create {
-        try await self.contract.collections.points.create(collectionName: self.collectionName, query, request)
+        try await self.contract.collections.points.create(
+            collectionName: self.collectionName,
+            QdrantContracts.API.Collections.Points.Request.CreateQuery(consistency: consistency, timeout: timeout),
+            QdrantContracts.API.Collections.Points.Request.Create(ids: ids, shardKey: shardKey, withPayload: withPayload, withVector: withVector)
+        )
     }
 
     public func replace(

@@ -12,12 +12,8 @@ extension Qdrant.QueryInterface {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if true {
-                    do throws(JSON.Error) {
-                        return .vectorInput(try Qdrant.VectorInput.coder.parse(json: json))
-                    } catch {}
-                }
-                if true { return .query(try Qdrant.Query.coder.parse(json: json)) }
+                if json.isArray || json.isObject || json.isNumber || json.isString { return .vectorInput(try Qdrant.VectorInput.coder.parse(json: json)) }
+                if json.isObject { return .query(try Qdrant.Query.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in

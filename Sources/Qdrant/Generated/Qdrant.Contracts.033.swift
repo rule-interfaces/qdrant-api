@@ -307,6 +307,7 @@ extension QdrantContracts.API.Collections.Reply {
         public var status: String?
         public var result: Qdrant.CollectionInfo?
 
+        @inline(never)
         public init(usage: QdrantContracts.API.Collections.Reply.GetCollectionName.Usage? = nil, time: Double? = nil, status: String? = nil, result: Qdrant.CollectionInfo? = nil) {
             self.usage = usage
             self.time = time
@@ -640,11 +641,7 @@ extension QdrantContracts.API.Collections.Request.Replace.QuantizationConfig {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if true {
-                    do throws(JSON.Error) {
-                        return .quantizationConfig(try Qdrant.QuantizationConfig.coder.parse(json: json))
-                    } catch {}
-                }
+                if json.isObject { return .quantizationConfig(try Qdrant.QuantizationConfig.coder.parse(json: json)) }
                 if true { return .any(try JSON.coder.parse(json: json)) }
                 return .other(json)
             },
@@ -884,11 +881,7 @@ extension QdrantContracts.API.Collections.Request.Update.QuantizationConfig {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if true {
-                    do throws(JSON.Error) {
-                        return .quantizationConfigDiff(try Qdrant.QuantizationConfigDiff.coder.parse(json: json))
-                    } catch {}
-                }
+                if json.isObject || json.isString { return .quantizationConfigDiff(try Qdrant.QuantizationConfigDiff.coder.parse(json: json)) }
                 if true { return .any(try JSON.coder.parse(json: json)) }
                 return .other(json)
             },
@@ -1143,11 +1136,7 @@ extension QdrantContracts.API.Collections.Request.Facet.ShardKey {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if true {
-                    do throws(JSON.Error) {
-                        return .shardKeySelector(try Qdrant.ShardKeySelector.coder.parse(json: json))
-                    } catch {}
-                }
+                if json.isString || json.isNumber || json.isArray || json.isObject { return .shardKeySelector(try Qdrant.ShardKeySelector.coder.parse(json: json)) }
                 if true { return .any(try JSON.coder.parse(json: json)) }
                 return .other(json)
             },

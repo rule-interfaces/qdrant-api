@@ -119,11 +119,7 @@ extension Qdrant.TextIndexParams.Stopwords {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if true {
-                    do throws(JSON.Error) {
-                        return .stopwordsInterface(try Qdrant.StopwordsInterface.coder.parse(json: json))
-                    } catch {}
-                }
+                if json.isString || json.isObject { return .stopwordsInterface(try Qdrant.StopwordsInterface.coder.parse(json: json)) }
                 if true { return .any(try JSON.coder.parse(json: json)) }
                 return .other(json)
             },
@@ -193,11 +189,7 @@ extension Qdrant.TextIndexParams.Stemmer {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if true {
-                    do throws(JSON.Error) {
-                        return .stemmingAlgorithm(try Qdrant.StemmingAlgorithm.coder.parse(json: json))
-                    } catch {}
-                }
+                if json.isObject { return .stemmingAlgorithm(try Qdrant.StemmingAlgorithm.coder.parse(json: json)) }
                 if true { return .any(try JSON.coder.parse(json: json)) }
                 return .other(json)
             },
@@ -216,11 +208,7 @@ extension Qdrant.TextIndexParams.Scoring {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if true {
-                    do throws(JSON.Error) {
-                        return .textScoringInterface(try Qdrant.TextScoringInterface.coder.parse(json: json))
-                    } catch {}
-                }
+                if json.isBool || json.isObject { return .textScoringInterface(try Qdrant.TextScoringInterface.coder.parse(json: json)) }
                 if true { return .any(try JSON.coder.parse(json: json)) }
                 return .other(json)
             },

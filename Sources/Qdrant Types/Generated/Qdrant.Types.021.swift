@@ -15,7 +15,7 @@ extension Qdrant.WithPayloadInterface {
             read: { (json: JSON) throws(JSON.Error) in
                 if json.isBool { return .flag(try Bool.coder.parse(json: json)) }
                 if json.isArray { return .list(try JSON.Array(String.coder).parse(json: json)) }
-                if true { return .any(try Qdrant.PayloadSelector.coder.parse(json: json)) }
+                if json.isObject { return .any(try Qdrant.PayloadSelector.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in

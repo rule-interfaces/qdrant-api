@@ -13,9 +13,16 @@ extension Qdrant.Path.Collection {
 
 extension Qdrant.Path.Collection.Index {
     public func replace(
-        _ query: QdrantContracts.API.Collections.Index.Request.ReplaceQuery,
-        _ request: QdrantContracts.API.Collections.Index.Request.Replace
+        fieldName: String,
+        wait: Bool? = nil,
+        ordering: QdrantContracts.API.Collections.Index.Request.ReplaceQuery.Ordering? = nil,
+        timeout: Int64? = nil,
+        fieldSchema: QdrantContracts.API.Collections.Index.Request.Replace.FieldSchema? = nil
     ) async throws(Qdrant.Failure) -> QdrantContracts.API.Collections.Index.Reply.Replace {
-        try await self.contract.collections.index.replace(collectionName: self.collectionName, query, request)
+        try await self.contract.collections.index.replace(
+            collectionName: self.collectionName,
+            QdrantContracts.API.Collections.Index.Request.ReplaceQuery(wait: wait, ordering: ordering, timeout: timeout),
+            QdrantContracts.API.Collections.Index.Request.Replace(fieldName: fieldName, fieldSchema: fieldSchema)
+        )
     }
 }

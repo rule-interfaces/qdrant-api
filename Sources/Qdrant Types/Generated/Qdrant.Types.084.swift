@@ -45,11 +45,7 @@ extension Qdrant.QueryBatchError.PointId {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if true {
-                    do throws(JSON.Error) {
-                        return .extendedPointId(try Qdrant.ExtendedPointId.coder.parse(json: json))
-                    } catch {}
-                }
+                if json.isNumber || json.isString { return .extendedPointId(try Qdrant.ExtendedPointId.coder.parse(json: json)) }
                 if true { return .any(try JSON.coder.parse(json: json)) }
                 return .other(json)
             },

@@ -91,11 +91,7 @@ extension Qdrant.AppBuildTelemetry.LowMemoryMode {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if true {
-                    do throws(JSON.Error) {
-                        return .lowMemoryMode(try Qdrant.LowMemoryMode.coder.parse(json: json))
-                    } catch {}
-                }
+                if json.isString { return .lowMemoryMode(try Qdrant.LowMemoryMode.coder.parse(json: json)) }
                 if true { return .any(try JSON.coder.parse(json: json)) }
                 return .other(json)
             },

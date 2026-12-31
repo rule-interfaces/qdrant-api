@@ -20,11 +20,7 @@ extension Qdrant.WithLookup.WithPayload {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if true {
-                    do throws(JSON.Error) {
-                        return .withPayloadInterface(try Qdrant.WithPayloadInterface.coder.parse(json: json))
-                    } catch {}
-                }
+                if json.isBool || json.isArray || json.isObject { return .withPayloadInterface(try Qdrant.WithPayloadInterface.coder.parse(json: json)) }
                 if true { return .any(try JSON.coder.parse(json: json)) }
                 return .other(json)
             },
@@ -43,11 +39,7 @@ extension Qdrant.WithLookup.WithVectors {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if true {
-                    do throws(JSON.Error) {
-                        return .withVector(try Qdrant.WithVector.coder.parse(json: json))
-                    } catch {}
-                }
+                if json.isBool || json.isArray { return .withVector(try Qdrant.WithVector.coder.parse(json: json)) }
                 if true { return .any(try JSON.coder.parse(json: json)) }
                 return .other(json)
             },

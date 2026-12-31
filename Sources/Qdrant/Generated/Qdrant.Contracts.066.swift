@@ -14,9 +14,20 @@ extension Qdrant.Path.Quotas {
     public func get() async throws(Qdrant.Failure) -> QdrantContracts.API.Quotas.Reply.Get { try await self.contract.quotas.get() }
 
     public func replace(
-        _ query: QdrantContracts.API.Quotas.Request.ReplaceQuery,
-        _ request: QdrantContracts.API.Quotas.Request.Replace
+        wait: Bool? = nil,
+        enabled: Bool? = nil,
+        maxResidentMemoryPercent: Int64? = nil,
+        maxDiskUsagePercent: Int64? = nil,
+        releaseMarginPercent: Int64? = nil
     ) async throws(Qdrant.Failure) -> QdrantContracts.API.Quotas.Reply.Replace {
-        try await self.contract.quotas.replace(query, request)
+        try await self.contract.quotas.replace(
+            QdrantContracts.API.Quotas.Request.ReplaceQuery(wait: wait),
+            QdrantContracts.API.Quotas.Request.Replace(
+                enabled: enabled,
+                maxResidentMemoryPercent: maxResidentMemoryPercent,
+                maxDiskUsagePercent: maxDiskUsagePercent,
+                releaseMarginPercent: releaseMarginPercent
+            )
+        )
     }
 }

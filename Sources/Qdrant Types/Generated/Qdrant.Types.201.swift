@@ -20,11 +20,7 @@ extension Qdrant.DistributedShardTelemetry.Key {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if true {
-                    do throws(JSON.Error) {
-                        return .shardKey(try Qdrant.ShardKey.coder.parse(json: json))
-                    } catch {}
-                }
+                if json.isString || json.isNumber { return .shardKey(try Qdrant.ShardKey.coder.parse(json: json)) }
                 if true { return .any(try JSON.coder.parse(json: json)) }
                 return .other(json)
             },

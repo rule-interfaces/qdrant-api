@@ -22,11 +22,7 @@ extension Qdrant.DecayParamsExpression.Target {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if true {
-                    do throws(JSON.Error) {
-                        return .expression(try Qdrant.Expression.coder.parse(json: json))
-                    } catch {}
-                }
+                if json.isNumber || json.isString || json.isObject { return .expression(try Qdrant.Expression.coder.parse(json: json)) }
                 if true { return .any(try JSON.coder.parse(json: json)) }
                 return .other(json)
             },

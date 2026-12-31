@@ -42,11 +42,7 @@ extension Qdrant.OptimizersConfigDiff.MaxOptimizationThreads {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if true {
-                    do throws(JSON.Error) {
-                        return .maxOptimizationThreads(try Qdrant.MaxOptimizationThreads.coder.parse(json: json))
-                    } catch {}
-                }
+                if json.isString || json.isNumber { return .maxOptimizationThreads(try Qdrant.MaxOptimizationThreads.coder.parse(json: json)) }
                 if true { return .any(try JSON.coder.parse(json: json)) }
                 return .other(json)
             },

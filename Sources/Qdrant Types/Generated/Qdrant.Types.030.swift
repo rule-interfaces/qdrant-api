@@ -74,11 +74,7 @@ extension Qdrant.SearchParams.Idf {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if true {
-                    do throws(JSON.Error) {
-                        return .idfParams(try Qdrant.IdfParams.coder.parse(json: json))
-                    } catch {}
-                }
+                if json.isString || json.isObject { return .idfParams(try Qdrant.IdfParams.coder.parse(json: json)) }
                 if true { return .any(try JSON.coder.parse(json: json)) }
                 return .other(json)
             },

@@ -58,11 +58,7 @@ extension Qdrant.ScoredPoint.Vector {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if true {
-                    do throws(JSON.Error) {
-                        return .vectorStructOutput(try Qdrant.VectorStructOutput.coder.parse(json: json))
-                    } catch {}
-                }
+                if json.isArray || json.isObject { return .vectorStructOutput(try Qdrant.VectorStructOutput.coder.parse(json: json)) }
                 if true { return .any(try JSON.coder.parse(json: json)) }
                 return .other(json)
             },
@@ -81,11 +77,7 @@ extension Qdrant.ScoredPoint.ShardKey {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if true {
-                    do throws(JSON.Error) {
-                        return .shardKey(try Qdrant.ShardKey.coder.parse(json: json))
-                    } catch {}
-                }
+                if json.isString || json.isNumber { return .shardKey(try Qdrant.ShardKey.coder.parse(json: json)) }
                 if true { return .any(try JSON.coder.parse(json: json)) }
                 return .other(json)
             },
@@ -104,11 +96,7 @@ extension Qdrant.ScoredPoint.OrderValue {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if true {
-                    do throws(JSON.Error) {
-                        return .orderValue(try Qdrant.OrderValue.coder.parse(json: json))
-                    } catch {}
-                }
+                if json.isNumber { return .orderValue(try Qdrant.OrderValue.coder.parse(json: json)) }
                 if true { return .any(try JSON.coder.parse(json: json)) }
                 return .other(json)
             },

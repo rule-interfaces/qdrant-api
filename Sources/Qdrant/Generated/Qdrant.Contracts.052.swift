@@ -11,10 +11,10 @@ extension Qdrant.Path.Collections {
 }
 
 extension Qdrant.Path.Collections.Aliases {
-    public func create(
-        _ query: QdrantContracts.API.Collections.Aliases.Request.CreateQuery,
-        _ request: QdrantContracts.API.Collections.Aliases.Request.Create
-    ) async throws(Qdrant.Failure) -> QdrantContracts.API.Collections.Aliases.Reply.Create {
-        try await self.contract.collections.aliases.create(query, request)
+    public func create(actions: [Qdrant.AliasOperations], timeout: Int64? = nil) async throws(Qdrant.Failure) -> QdrantContracts.API.Collections.Aliases.Reply.Create {
+        try await self.contract.collections.aliases.create(
+            QdrantContracts.API.Collections.Aliases.Request.CreateQuery(timeout: timeout),
+            QdrantContracts.API.Collections.Aliases.Request.Create(actions: actions)
+        )
     }
 }

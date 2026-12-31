@@ -60,11 +60,7 @@ extension Qdrant.Prefetch.Query {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if true {
-                    do throws(JSON.Error) {
-                        return .queryInterface(try Qdrant.QueryInterface.coder.parse(json: json))
-                    } catch {}
-                }
+                if json.isArray || json.isObject || json.isNumber || json.isString { return .queryInterface(try Qdrant.QueryInterface.coder.parse(json: json)) }
                 if true { return .any(try JSON.coder.parse(json: json)) }
                 return .other(json)
             },

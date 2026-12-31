@@ -53,7 +53,7 @@ extension Qdrant.Expression {
                 if json.isObject && Qdrant.has(json, ["gauss_decay"]) { return .gaussDecayExpression(try Qdrant.GaussDecayExpression.coder.parse(json: json)) }
                 if json.isNumber { return .number(try Double.coder.parse(json: json)) }
                 if json.isString { return .text(try String.coder.parse(json: json)) }
-                if true { return .any(try Qdrant.Condition.coder.parse(json: json)) }
+                if json.isObject { return .any(try Qdrant.Condition.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in

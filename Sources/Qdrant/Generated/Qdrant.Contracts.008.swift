@@ -155,11 +155,7 @@ extension QdrantContracts.API.Collections.Index.Request.Replace.FieldSchema {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if true {
-                    do throws(JSON.Error) {
-                        return .payloadFieldSchema(try Qdrant.PayloadFieldSchema.coder.parse(json: json))
-                    } catch {}
-                }
+                if json.isString || json.isObject { return .payloadFieldSchema(try Qdrant.PayloadFieldSchema.coder.parse(json: json)) }
                 if true { return .any(try JSON.coder.parse(json: json)) }
                 return .other(json)
             },

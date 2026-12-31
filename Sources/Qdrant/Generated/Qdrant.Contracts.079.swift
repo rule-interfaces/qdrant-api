@@ -1,4 +1,6 @@
 public import HTTP
+public import HTTP_Router
+public import HTTP_Router_Multipart
 public import HTTP_Router_Reply
 public import Qdrant_Types
 
@@ -15,16 +17,28 @@ extension Qdrant.Path.Collection.Snapshots {
 
 extension Qdrant.Path.Collection.Snapshots.Upload {
     public func create(
-        _ query: QdrantContracts.API.Collections.Snapshots.Upload.Request.CreateQuery,
-        _ request: QdrantContracts.API.Collections.Snapshots.Upload.Request.Create
+        wait: Bool? = nil,
+        priority: QdrantContracts.API.Collections.Snapshots.Upload.Request.CreateQuery.Priority? = nil,
+        checksum: String? = nil,
+        snapshot: HTTP.Body.Multipart.File? = nil
     ) async throws(Qdrant.Failure) -> QdrantContracts.API.Collections.Snapshots.Upload.Reply.CreateReply {
-        try await self.contract.collections.snapshots.upload.create(collectionName: self.collectionName, query, request).body
+        try await self.contract.collections.snapshots.upload.create(
+            collectionName: self.collectionName,
+            QdrantContracts.API.Collections.Snapshots.Upload.Request.CreateQuery(wait: wait, priority: priority, checksum: checksum),
+            QdrantContracts.API.Collections.Snapshots.Upload.Request.Create(snapshot: snapshot)
+        ).body
     }
 
     public func createReply(
-        _ query: QdrantContracts.API.Collections.Snapshots.Upload.Request.CreateQuery,
-        _ request: QdrantContracts.API.Collections.Snapshots.Upload.Request.Create
+        wait: Bool? = nil,
+        priority: QdrantContracts.API.Collections.Snapshots.Upload.Request.CreateQuery.Priority? = nil,
+        checksum: String? = nil,
+        snapshot: HTTP.Body.Multipart.File? = nil
     ) async throws(Qdrant.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, QdrantContracts.API.Collections.Snapshots.Upload.Reply.CreateReply> {
-        try await self.contract.collections.snapshots.upload.create(collectionName: self.collectionName, query, request)
+        try await self.contract.collections.snapshots.upload.create(
+            collectionName: self.collectionName,
+            QdrantContracts.API.Collections.Snapshots.Upload.Request.CreateQuery(wait: wait, priority: priority, checksum: checksum),
+            QdrantContracts.API.Collections.Snapshots.Upload.Request.Create(snapshot: snapshot)
+        )
     }
 }

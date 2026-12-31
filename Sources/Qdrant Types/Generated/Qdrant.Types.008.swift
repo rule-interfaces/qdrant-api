@@ -48,7 +48,7 @@ extension Qdrant.PayloadFieldSchema {
                 if json.isString && [.string("keyword"), .string("integer"), .string("float"), .string("geo"), .string("text"), .string("bool"), .string("datetime"), .string("uuid")].contains(json) {
                     return .choice(try Qdrant.PayloadFieldSchema.Choice.coder.parse(json: json))
                 }
-                if true { return .any(try Qdrant.PayloadSchemaParams.coder.parse(json: json)) }
+                if json.isObject { return .any(try Qdrant.PayloadSchemaParams.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in

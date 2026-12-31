@@ -14,7 +14,7 @@ extension Qdrant.ShardKeySelector {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
                 if json.isObject && Qdrant.has(json, ["fallback", "target"]) { return .shardKeyWithFallback(try Qdrant.ShardKeyWithFallback.coder.parse(json: json)) }
-                if true { return .any(try Qdrant.ShardKey.coder.parse(json: json)) }
+                if json.isString || json.isNumber { return .any(try Qdrant.ShardKey.coder.parse(json: json)) }
                 if json.isArray { return .list(try JSON.Array(Qdrant.ShardKey.coder).parse(json: json)) }
                 return .other(json)
             },

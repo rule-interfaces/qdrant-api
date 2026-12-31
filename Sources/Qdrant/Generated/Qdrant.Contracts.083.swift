@@ -13,9 +13,17 @@ extension Qdrant.Path.Collection.Points {
 
 extension Qdrant.Path.Collection.Points.Vectors {
     public func replace(
-        _ query: QdrantContracts.API.Collections.Points.Vectors.Request.ReplaceQuery,
-        _ request: QdrantContracts.API.Collections.Points.Vectors.Request.Replace
+        points: [Qdrant.PointVectors],
+        wait: Bool? = nil,
+        ordering: QdrantContracts.API.Collections.Points.Vectors.Request.ReplaceQuery.Ordering? = nil,
+        timeout: Int64? = nil,
+        shardKey: QdrantContracts.API.Collections.Points.Vectors.Request.Replace.ShardKey? = nil,
+        updateFilter: QdrantContracts.API.Collections.Points.Vectors.Request.Replace.UpdateFilter? = nil
     ) async throws(Qdrant.Failure) -> QdrantContracts.API.Collections.Points.Vectors.Reply.Replace {
-        try await self.contract.collections.points.vectors.replace(collectionName: self.collectionName, query, request)
+        try await self.contract.collections.points.vectors.replace(
+            collectionName: self.collectionName,
+            QdrantContracts.API.Collections.Points.Vectors.Request.ReplaceQuery(wait: wait, ordering: ordering, timeout: timeout),
+            QdrantContracts.API.Collections.Points.Vectors.Request.Replace(points: points, shardKey: shardKey, updateFilter: updateFilter)
+        )
     }
 }

@@ -22,11 +22,7 @@ extension Qdrant.Filter.Should {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if true {
-                    do throws(JSON.Error) {
-                        return .condition(try Qdrant.Condition.coder.parse(json: json))
-                    } catch {}
-                }
+                if json.isObject { return .condition(try Qdrant.Condition.coder.parse(json: json)) }
                 if json.isArray { return .list(try JSON.Array(Qdrant.Condition.coder).parse(json: json)) }
                 if true { return .any(try JSON.coder.parse(json: json)) }
                 return .other(json)
@@ -66,11 +62,7 @@ extension Qdrant.Filter.Must {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if true {
-                    do throws(JSON.Error) {
-                        return .condition(try Qdrant.Condition.coder.parse(json: json))
-                    } catch {}
-                }
+                if json.isObject { return .condition(try Qdrant.Condition.coder.parse(json: json)) }
                 if json.isArray { return .list(try JSON.Array(Qdrant.Condition.coder).parse(json: json)) }
                 if true { return .any(try JSON.coder.parse(json: json)) }
                 return .other(json)
@@ -91,11 +83,7 @@ extension Qdrant.Filter.MustNot {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if true {
-                    do throws(JSON.Error) {
-                        return .condition(try Qdrant.Condition.coder.parse(json: json))
-                    } catch {}
-                }
+                if json.isObject { return .condition(try Qdrant.Condition.coder.parse(json: json)) }
                 if json.isArray { return .list(try JSON.Array(Qdrant.Condition.coder).parse(json: json)) }
                 if true { return .any(try JSON.coder.parse(json: json)) }
                 return .other(json)

@@ -16,16 +16,32 @@ extension Qdrant.Path.Collection.Shard.Snapshots {
 
 extension Qdrant.Path.Collection.Shard.Snapshots.Recover {
     public func replace(
-        _ query: QdrantContracts.API.Collections.Shards.Snapshots.Recover.Request.ReplaceQuery,
-        _ request: QdrantContracts.API.Collections.Shards.Snapshots.Recover.Request.Replace
+        location: Qdrant.ShardSnapshotLocation,
+        wait: Bool? = nil,
+        priority: QdrantContracts.API.Collections.Shards.Snapshots.Recover.Request.Replace.Priority? = nil,
+        checksum: String? = nil,
+        apiKey: String? = nil
     ) async throws(Qdrant.Failure) -> QdrantContracts.API.Collections.Shards.Snapshots.Recover.Reply.ReplaceReply {
-        try await self.contract.collections.shards.snapshots.recover.replace(collectionName: self.collectionName, shardId: self.shardId, query, request).body
+        try await self.contract.collections.shards.snapshots.recover.replace(
+            collectionName: self.collectionName,
+            shardId: self.shardId,
+            QdrantContracts.API.Collections.Shards.Snapshots.Recover.Request.ReplaceQuery(wait: wait),
+            QdrantContracts.API.Collections.Shards.Snapshots.Recover.Request.Replace(location: location, priority: priority, checksum: checksum, apiKey: apiKey)
+        ).body
     }
 
     public func replaceReply(
-        _ query: QdrantContracts.API.Collections.Shards.Snapshots.Recover.Request.ReplaceQuery,
-        _ request: QdrantContracts.API.Collections.Shards.Snapshots.Recover.Request.Replace
+        location: Qdrant.ShardSnapshotLocation,
+        wait: Bool? = nil,
+        priority: QdrantContracts.API.Collections.Shards.Snapshots.Recover.Request.Replace.Priority? = nil,
+        checksum: String? = nil,
+        apiKey: String? = nil
     ) async throws(Qdrant.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, QdrantContracts.API.Collections.Shards.Snapshots.Recover.Reply.ReplaceReply> {
-        try await self.contract.collections.shards.snapshots.recover.replace(collectionName: self.collectionName, shardId: self.shardId, query, request)
+        try await self.contract.collections.shards.snapshots.recover.replace(
+            collectionName: self.collectionName,
+            shardId: self.shardId,
+            QdrantContracts.API.Collections.Shards.Snapshots.Recover.Request.ReplaceQuery(wait: wait),
+            QdrantContracts.API.Collections.Shards.Snapshots.Recover.Request.Replace(location: location, priority: priority, checksum: checksum, apiKey: apiKey)
+        )
     }
 }

@@ -27,7 +27,7 @@ extension Qdrant.VectorInput {
                     } catch {}
                 }
                 if json.isArray { return .numberLists(try JSON.Array(JSON.Array(Double.coder)).parse(json: json)) }
-                if true { return .any(try Qdrant.ExtendedPointId.coder.parse(json: json)) }
+                if json.isNumber || json.isString { return .any(try Qdrant.ExtendedPointId.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in

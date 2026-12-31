@@ -16,6 +16,7 @@ extension Qdrant {
         public var indexName: String?
         public var filteredAcorn: Qdrant.OperationDurationStatistics?
 
+        @inline(never)
         public init(
             unfilteredPlain: Qdrant.OperationDurationStatistics,
             unfilteredHnsw: Qdrant.OperationDurationStatistics,

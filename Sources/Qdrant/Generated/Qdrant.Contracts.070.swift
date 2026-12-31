@@ -15,9 +15,23 @@ extension Qdrant.Path.Collection.Shards {
     public func get() async throws(Qdrant.Failure) -> QdrantContracts.API.Collections.Shards.Reply.Get { try await self.contract.collections.shards.get(collectionName: self.collectionName) }
 
     public func replace(
-        _ query: QdrantContracts.API.Collections.Shards.Request.ReplaceQuery,
-        _ request: QdrantContracts.API.Collections.Shards.Request.Replace
+        shardKey: Qdrant.ShardKey,
+        timeout: Int64? = nil,
+        shardsNumber: UInt32? = nil,
+        replicationFactor: UInt32? = nil,
+        placement: [UInt64]? = nil,
+        initialState: QdrantContracts.API.Collections.Shards.Request.Replace.InitialState? = nil
     ) async throws(Qdrant.Failure) -> QdrantContracts.API.Collections.Shards.Reply.Replace {
-        try await self.contract.collections.shards.replace(collectionName: self.collectionName, query, request)
+        try await self.contract.collections.shards.replace(
+            collectionName: self.collectionName,
+            QdrantContracts.API.Collections.Shards.Request.ReplaceQuery(timeout: timeout),
+            QdrantContracts.API.Collections.Shards.Request.Replace(
+                shardKey: shardKey,
+                shardsNumber: shardsNumber,
+                replicationFactor: replicationFactor,
+                placement: placement,
+                initialState: initialState
+            )
+        )
     }
 }

@@ -1,5 +1,7 @@
+public import Coder
 public import HTTP
 public import HTTP_Router_Reply
+public import IETF_RFC_3986
 public import Qdrant_Types
 
 extension Qdrant.Path.Collection.Snapshots {
@@ -15,16 +17,30 @@ extension Qdrant.Path.Collection.Snapshots {
 
 extension Qdrant.Path.Collection.Snapshots.Recover {
     public func replace(
-        _ query: QdrantContracts.API.Collections.Snapshots.Recover.Request.ReplaceQuery,
-        _ request: QdrantContracts.API.Collections.Snapshots.Recover.Request.Replace
+        location: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
+        wait: Bool? = nil,
+        priority: QdrantContracts.API.Collections.Snapshots.Recover.Request.Replace.Priority? = nil,
+        checksum: String? = nil,
+        apiKey: String? = nil
     ) async throws(Qdrant.Failure) -> QdrantContracts.API.Collections.Snapshots.Recover.Reply.ReplaceReply {
-        try await self.contract.collections.snapshots.recover.replace(collectionName: self.collectionName, query, request).body
+        try await self.contract.collections.snapshots.recover.replace(
+            collectionName: self.collectionName,
+            QdrantContracts.API.Collections.Snapshots.Recover.Request.ReplaceQuery(wait: wait),
+            QdrantContracts.API.Collections.Snapshots.Recover.Request.Replace(location: location, priority: priority, checksum: checksum, apiKey: apiKey)
+        ).body
     }
 
     public func replaceReply(
-        _ query: QdrantContracts.API.Collections.Snapshots.Recover.Request.ReplaceQuery,
-        _ request: QdrantContracts.API.Collections.Snapshots.Recover.Request.Replace
+        location: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
+        wait: Bool? = nil,
+        priority: QdrantContracts.API.Collections.Snapshots.Recover.Request.Replace.Priority? = nil,
+        checksum: String? = nil,
+        apiKey: String? = nil
     ) async throws(Qdrant.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, QdrantContracts.API.Collections.Snapshots.Recover.Reply.ReplaceReply> {
-        try await self.contract.collections.snapshots.recover.replace(collectionName: self.collectionName, query, request)
+        try await self.contract.collections.snapshots.recover.replace(
+            collectionName: self.collectionName,
+            QdrantContracts.API.Collections.Snapshots.Recover.Request.ReplaceQuery(wait: wait),
+            QdrantContracts.API.Collections.Snapshots.Recover.Request.Replace(location: location, priority: priority, checksum: checksum, apiKey: apiKey)
+        )
     }
 }

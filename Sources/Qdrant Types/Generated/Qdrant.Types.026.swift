@@ -54,11 +54,7 @@ extension Qdrant.QueryRequest.ShardKey {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if true {
-                    do throws(JSON.Error) {
-                        return .shardKeySelector(try Qdrant.ShardKeySelector.coder.parse(json: json))
-                    } catch {}
-                }
+                if json.isString || json.isNumber || json.isArray || json.isObject { return .shardKeySelector(try Qdrant.ShardKeySelector.coder.parse(json: json)) }
                 if true { return .any(try JSON.coder.parse(json: json)) }
                 return .other(json)
             },
@@ -98,11 +94,7 @@ extension Qdrant.QueryRequest.Query {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if true {
-                    do throws(JSON.Error) {
-                        return .queryInterface(try Qdrant.QueryInterface.coder.parse(json: json))
-                    } catch {}
-                }
+                if json.isArray || json.isObject || json.isNumber || json.isString { return .queryInterface(try Qdrant.QueryInterface.coder.parse(json: json)) }
                 if true { return .any(try JSON.coder.parse(json: json)) }
                 return .other(json)
             },
@@ -159,11 +151,7 @@ extension Qdrant.QueryRequest.WithVector {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if true {
-                    do throws(JSON.Error) {
-                        return .withVector(try Qdrant.WithVector.coder.parse(json: json))
-                    } catch {}
-                }
+                if json.isBool || json.isArray { return .withVector(try Qdrant.WithVector.coder.parse(json: json)) }
                 if true { return .any(try JSON.coder.parse(json: json)) }
                 return .other(json)
             },
@@ -182,11 +170,7 @@ extension Qdrant.QueryRequest.WithPayload {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if true {
-                    do throws(JSON.Error) {
-                        return .withPayloadInterface(try Qdrant.WithPayloadInterface.coder.parse(json: json))
-                    } catch {}
-                }
+                if json.isBool || json.isArray || json.isObject { return .withPayloadInterface(try Qdrant.WithPayloadInterface.coder.parse(json: json)) }
                 if true { return .any(try JSON.coder.parse(json: json)) }
                 return .other(json)
             },
@@ -224,11 +208,7 @@ extension Qdrant.QueryRequest.WithPrefetchScores {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if true {
-                    do throws(JSON.Error) {
-                        return .withPrefetchScores(try Bool.coder.parse(json: json))
-                    } catch {}
-                }
+                if json.isBool { return .withPrefetchScores(try Bool.coder.parse(json: json)) }
                 if true { return .any(try JSON.coder.parse(json: json)) }
                 return .other(json)
             },

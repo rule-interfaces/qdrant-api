@@ -75,11 +75,7 @@ extension Qdrant.Bm25Config.Stopwords {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if true {
-                    do throws(JSON.Error) {
-                        return .stopwordsInterface(try Qdrant.StopwordsInterface.coder.parse(json: json))
-                    } catch {}
-                }
+                if json.isString || json.isObject { return .stopwordsInterface(try Qdrant.StopwordsInterface.coder.parse(json: json)) }
                 if true { return .any(try JSON.coder.parse(json: json)) }
                 return .other(json)
             },
@@ -98,11 +94,7 @@ extension Qdrant.Bm25Config.Stemmer {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if true {
-                    do throws(JSON.Error) {
-                        return .stemmingAlgorithm(try Qdrant.StemmingAlgorithm.coder.parse(json: json))
-                    } catch {}
-                }
+                if json.isObject { return .stemmingAlgorithm(try Qdrant.StemmingAlgorithm.coder.parse(json: json)) }
                 if true { return .any(try JSON.coder.parse(json: json)) }
                 return .other(json)
             },

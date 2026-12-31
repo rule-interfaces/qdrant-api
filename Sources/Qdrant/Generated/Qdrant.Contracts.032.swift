@@ -232,11 +232,7 @@ extension QdrantContracts.API.Collections.Points.Request.Create.ShardKey {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if true {
-                    do throws(JSON.Error) {
-                        return .shardKeySelector(try Qdrant.ShardKeySelector.coder.parse(json: json))
-                    } catch {}
-                }
+                if json.isString || json.isNumber || json.isArray || json.isObject { return .shardKeySelector(try Qdrant.ShardKeySelector.coder.parse(json: json)) }
                 if true { return .any(try JSON.coder.parse(json: json)) }
                 return .other(json)
             },
@@ -255,11 +251,7 @@ extension QdrantContracts.API.Collections.Points.Request.Create.WithPayload {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if true {
-                    do throws(JSON.Error) {
-                        return .withPayloadInterface(try Qdrant.WithPayloadInterface.coder.parse(json: json))
-                    } catch {}
-                }
+                if json.isBool || json.isArray || json.isObject { return .withPayloadInterface(try Qdrant.WithPayloadInterface.coder.parse(json: json)) }
                 if true { return .any(try JSON.coder.parse(json: json)) }
                 return .other(json)
             },

@@ -146,11 +146,7 @@ extension Qdrant.DistributedReplicaTelemetry.ShardCleaningStatus {
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if true {
-                    do throws(JSON.Error) {
-                        return .shardCleanStatusTelemetry(try Qdrant.ShardCleanStatusTelemetry.coder.parse(json: json))
-                    } catch {}
-                }
+                if json.isString || json.isObject { return .shardCleanStatusTelemetry(try Qdrant.ShardCleanStatusTelemetry.coder.parse(json: json)) }
                 if true { return .any(try JSON.coder.parse(json: json)) }
                 return .other(json)
             },

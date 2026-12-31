@@ -134,11 +134,7 @@ extension QdrantContracts.API.Collections.Points.Vectors.Delete.Request.Create.S
     public static var coder: Qdrant.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if true {
-                    do throws(JSON.Error) {
-                        return .shardKeySelector(try Qdrant.ShardKeySelector.coder.parse(json: json))
-                    } catch {}
-                }
+                if json.isString || json.isNumber || json.isArray || json.isObject { return .shardKeySelector(try Qdrant.ShardKeySelector.coder.parse(json: json)) }
                 if true { return .any(try JSON.coder.parse(json: json)) }
                 return .other(json)
             },
