@@ -1,0 +1,11 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/qdrant/qdrant/master/docs/redoc/master/openapi.json",
+    "file": "Tests/Fixtures/openapi.json"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/qdrant/qdrant/master/LICENSE",
+    "file": "Tests/Fixtures/LICENSE",
+    "unchanged": true
+  }
+]

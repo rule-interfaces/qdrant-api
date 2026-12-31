@@ -6,7 +6,7 @@ Use this package when a program stores and searches vectors in Qdrant.
 
 Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
-The API description `Tests/Fixtures/openapi.json` keeps its vendor's licence, Apache 2.0 (`Tests/Fixtures/LICENSE`, with `Tests/Fixtures/NOTICE.md`). Our AGPL and commercial licence cover only what we add. It is `docs/redoc/master/openapi.json` of [qdrant/qdrant](https://github.com/qdrant/qdrant/blob/7e46cc0bd3f622c4774ed88905fe42d9b527518c/docs/redoc/master/openapi.json) at commit `7e46cc0`, unchanged, and `Sources/Qdrant/Generated` and `Sources/Qdrant Types/Generated` are generated from it.
+The API description `Tests/Fixtures/openapi.json` keeps its vendor's licence, Apache 2.0 (`Tests/Fixtures/LICENSE`, with `Tests/Fixtures/NOTICE.md`). Our AGPL and commercial licence cover only what we add. It is `docs/redoc/master/openapi.json` of [qdrant/qdrant](https://github.com/qdrant/qdrant/blob/master/docs/redoc/master/openapi.json), copied unchanged by the weekly update, and `Sources/Qdrant/Generated` and `Sources/Qdrant Types/Generated` are generated from it.
 
 ## Install
 
