@@ -41,13 +41,13 @@ extension Qdrant.Failure.Refusal: Coding {
             buffer.content = nil
             return
         }
-        var text: [UInt8] = []
+        let text: [Byte]
         do throws(JSON.Error) {
-            try Qdrant.Failure.Explanation.coder.serialize(Qdrant.Failure.Explanation(status: .init(error: reason)), into: &text)
+            text = try Qdrant.Failure.Explanation.coder.serialize(Qdrant.Failure.Explanation(status: .init(error: reason)))
         } catch {
             throw .unprintable
         }
-        buffer.content = text.map(Byte.init(bitPattern:))
+        buffer.content = text
     }
 }
 

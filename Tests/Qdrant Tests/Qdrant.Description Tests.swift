@@ -11,8 +11,7 @@ extension `Qdrant.Description Tests` {
         let input = text.utf8.map(Byte.init(bitPattern:))
         let id = try Qdrant.ExtendedPointId.coder.parse(input.span)
 
-        var bytes: [UInt8] = []
-        try Qdrant.ExtendedPointId.coder.serialize(id, into: &bytes)
+        let bytes: [Byte] = try Qdrant.ExtendedPointId.coder.serialize(id)
         #expect(Swift.String(decoding: bytes, as: UTF8.self) == text)
     }
 
@@ -23,8 +22,7 @@ extension `Qdrant.Description Tests` {
         let id = try Qdrant.ExtendedPointId.coder.parse(input.span)
 
         #expect(id == .integer(UInt64.max))
-        var bytes: [UInt8] = []
-        try Qdrant.ExtendedPointId.coder.serialize(id, into: &bytes)
+        let bytes: [Byte] = try Qdrant.ExtendedPointId.coder.serialize(id)
         #expect(Swift.String(decoding: bytes, as: UTF8.self) == text)
     }
 
@@ -35,8 +33,7 @@ extension `Qdrant.Description Tests` {
         let response = try Qdrant.CollectionsResponse.coder.parse(input.span)
 
         #expect(response.collections.map(\.name) == ["arxiv-title", "arxiv-abstract"])
-        var bytes: [UInt8] = []
-        try Qdrant.CollectionsResponse.coder.serialize(response, into: &bytes)
+        let bytes: [Byte] = try Qdrant.CollectionsResponse.coder.serialize(response)
         #expect(Swift.String(decoding: bytes, as: UTF8.self) == text)
     }
 
@@ -49,8 +46,7 @@ extension `Qdrant.Description Tests` {
         let input = text.utf8.map(Byte.init(bitPattern:))
         let vector = try Qdrant.VectorStruct.coder.parse(input.span)
 
-        var bytes: [UInt8] = []
-        try Qdrant.VectorStruct.coder.serialize(vector, into: &bytes)
+        let bytes: [Byte] = try Qdrant.VectorStruct.coder.serialize(vector)
         #expect(Swift.String(decoding: bytes, as: UTF8.self) == text)
     }
 
@@ -73,8 +69,7 @@ extension `Qdrant.Description Tests` {
         let alias = try Qdrant.AliasDescription.coder.parse(input.span)
 
         #expect(alias.aliasName == "blogs-title")
-        var bytes: [UInt8] = []
-        try Qdrant.AliasDescription.coder.serialize(alias, into: &bytes)
+        let bytes: [Byte] = try Qdrant.AliasDescription.coder.serialize(alias)
         #expect(Swift.String(decoding: bytes, as: UTF8.self) == text)
     }
 }
