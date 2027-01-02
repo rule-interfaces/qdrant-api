@@ -23,7 +23,7 @@
             let asked = Mutex<[HTTP.Router.Request]>([])
             let network = HTTP.Client.answered { request in
                 asked.withLock { $0.append(request) }
-                return HTTP.Router.Response(status: .ok, headers: [], content: #"{"time":0.002,"status":"ok","result":{"operation_id":0,"status":"completed"}}"#.utf8.map(Byte.init(bitPattern:)))
+                return HTTP.Router.Response(status: .ok, headers: [], content: [Byte](utf8: #"{"time":0.002,"status":"ok","result":{"operation_id":0,"status":"completed"}}"#))
             }
             let origin = IETF.RFC.`3986`.URI(unchecked: "https://qdrant.example:6333")
             let qdrant = Qdrant.Path(Qdrant.API(over: try Qdrant.client(origin: origin, key: "secret", over: network)))
@@ -38,7 +38,7 @@
             #expect(request.target.reference == "https://qdrant.example:6333/collections/books/points?wait=true")
             #expect(request.headers[Qdrant.Key.field].first?.text == "secret")
             #expect(request.headers[.contentType].first?.text == "application/json")
-            #expect(Swift.String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self) == #"{"points":[{"id":42,"vector":[0.5,0.25]}]}"#)
+            #expect(Swift.String(decoding: request.content ?? [], as: UTF8.self) == #"{"points":[{"id":42,"vector":[0.5,0.25]}]}"#)
         }
 
         @Test
@@ -47,7 +47,7 @@
             let asked = Mutex<[HTTP.Router.Request]>([])
             let network = HTTP.Client.answered { request in
                 asked.withLock { $0.append(request) }
-                return HTTP.Router.Response(status: .ok, headers: [], content: "healthz check passed".utf8.map(Byte.init(bitPattern:)))
+                return HTTP.Router.Response(status: .ok, headers: [], content: [Byte](utf8: "healthz check passed"))
             }
             let qdrant = Qdrant.API(over: try Qdrant.client(origin: IETF.RFC.`3986`.URI(unchecked: "http://localhost:6333"), over: network))
 

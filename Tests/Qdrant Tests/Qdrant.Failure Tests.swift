@@ -11,7 +11,7 @@ extension `Qdrant.Failure Tests` {
     @Test
     func `a refusal carries the words of Qdrant's error`() async {
         let api = Qdrant.API(sending: { _ in
-            HTTP.Router.Response(status: .notFound, headers: [], content: #"{"status":{"error":"Not found: Collection `x` doesn't exist!"},"time":0.001}"#.utf8.map(Byte.init(bitPattern:)))
+            HTTP.Router.Response(status: .notFound, headers: [], content: [Byte](utf8: #"{"status":{"error":"Not found: Collection `x` doesn't exist!"},"time":0.001}"#))
         })
 
         await #expect(throws: Qdrant.Failure.refused(.notFound, reason: "Not found: Collection `x` doesn't exist!")) {
@@ -41,7 +41,7 @@ extension `Qdrant.Failure Tests` {
     @Test
     func `an answer that cannot be read is unreadable`() async {
         let api = Qdrant.API(sending: { _ in
-            HTTP.Router.Response(status: .ok, headers: [], content: "not JSON".utf8.map(Byte.init(bitPattern:)))
+            HTTP.Router.Response(status: .ok, headers: [], content: [Byte](utf8: "not JSON"))
         })
 
         await #expect(throws: Qdrant.Failure.unreadable) {
